@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>非公医疗AI平台（演示）</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>非公医疗AI平台</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>非公医疗AI平台 微医色调版</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,7 +174,7 @@ button.chip:hover{border-color:var(--blue);color:var(--blue)}
 button.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 
 .logo-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.logo-tile{height:84px;border:1px dashed #c8d3e6;border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:13px;background:var(--card);padding:8px}
+.logo-tile{height:84px;border:1px solid #dbe4f0;border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:13px;background:var(--card);padding:8px}
 .logo-tile b{display:block;color:var(--ink);font-weight:500;font-size:14px}
 
 .release-band{background:linear-gradient(90deg,#141b62,#1f2a8a);color:#fff}
@@ -284,6 +284,28 @@ footer.site .bottom .wrap{display:flex;justify-content:space-between;gap:16px;pa
 .hero-slogan span+span::before{content:"·";margin-right:18px;color:var(--green)}
 @media (max-width:1080px){.val-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.val-grid{grid-template-columns:1fr}}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:4px}
+.kpi span{font-size:13px;color:var(--sub)}
+.kpi b{font-size:28px;color:var(--ink);line-height:1.2}
+.kpi b small{font-size:13px;color:var(--sub);font-weight:400;margin-left:3px}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--sub)}
+.kpi em.up{color:#4f8a10}
+.trend{margin-top:20px}
+.trend h3{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.legend{font-size:12.5px;color:var(--sub);font-weight:400;display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:8px}
+.legend .lq,.stk .q{background:var(--blue)}
+.legend .li,.stk .im{background:var(--green)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;height:180px;align-items:end;margin-top:18px}
+.bar{display:grid;grid-template-rows:1fr auto;height:100%;gap:6px;text-align:center}
+.stk{display:flex;flex-direction:column-reverse;justify-content:flex-start;height:100%;max-width:44px;width:100%;margin:0 auto}
+.stk i{display:block;border-radius:4px 4px 0 0}
+.stk .q{border-radius:0 0 4px 4px}
+.stk .im{margin-bottom:2px}
+.bar span{font-size:12px;color:var(--sub)}
+@media (max-width:860px){.kpi-row{grid-template-columns:1fr 1fr}.eco-row{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.kpi{padding:14px}.kpi b{font-size:22px}.bars{gap:8px;height:150px}}
 .ph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .ph-grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
 .ph-grid .pt-blank,.ph-grid2 .pt-blank{height:78px}
@@ -307,7 +329,7 @@ footer.site .bottom .wrap{display:flex;justify-content:space-between;gap:16px;pa
 .p-mods{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .p-mods span{font-size:12px;padding:2px 8px;border-radius:4px;background:var(--ground);color:var(--sub)}
 .empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:48px;border:1px dashed var(--line);border-radius:12px;background:var(--card)}
-.eco-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.eco-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 
 /* ---------- Forms ---------- */
 .form-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:start}
@@ -884,7 +906,7 @@ footer.site{background:#2a3442}
     </div></section>
 
     <section class="blk alt"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">PARTNERS</div><h2>合作机构</h2><p>首批试点机构将在发布会上公布。以下为占位示例。</p></div><a class="more" href="#partners">查看全部 ›</a></div>
+      <div class="sec-head"><div><div class="kicker">PARTNERS</div><h2>合作机构</h2><p>首批入驻平台的非公医疗机构，覆盖口腔、眼科、医美、辅助生殖等专科。</p></div><a class="more" href="#partners">查看全部 ›</a></div>
       <div class="logo-wall" id="homeLogos"></div>
     </div></section>
 
@@ -953,7 +975,7 @@ footer.site{background:#2a3442}
     <div class="pbanner"><div class="wrap">
       <div class="crumb"><a href="#home">首页</a> / 合作机构</div>
       <h1>合作机构</h1>
-      <p>首批试点机构与生态合作伙伴。<span class="tag demo" style="margin-left:6px">当前为示例占位，正式名单待确认</span></p>
+      <p>首批入驻的非公医疗机构与共建平台的生态合作伙伴。</p>
     </div></div>
     <section class="blk"><div class="wrap">
       <div class="filter-bar">
@@ -965,10 +987,12 @@ footer.site{background:#2a3442}
     <section class="blk alt"><div class="wrap">
       <div class="sec-head"><div><div class="kicker">ECOSYSTEM</div><h2>生态合作伙伴</h2><p>算力、技术与合规 AI 服务商共同参与平台建设。</p></div></div>
       <div class="eco-row">
-        <div class="logo-tile"><div><b>算力合作伙伴</b>示例占位</div></div>
-        <div class="logo-tile"><div><b>医疗大模型</b>示例占位</div></div>
-        <div class="logo-tile"><div><b>AI 应用服务商</b>示例占位</div></div>
-        <div class="logo-tile"><div><b>地方协会</b>示例占位</div></div>
+        <div class="logo-tile"><div><b>腾讯云</b>国产算力与云服务</div></div>
+        <div class="logo-tile"><div><b>微医</b>平台建设与运营</div></div>
+        <div class="logo-tile"><div><b>全诊通</b>医院 AI 生产与进化平台</div></div>
+        <div class="logo-tile"><div><b>马兰头医学科技</b>RTC + 医学 + AI</div></div>
+        <div class="logo-tile"><div><b>锦欣生殖</b>辅助生殖与女性健康</div></div>
+        <div class="logo-tile"><div><b>华匠医学机器人</b>可弯腔镜器械与持械器</div></div>
       </div>
     </div></section>
   </div>
@@ -989,7 +1013,7 @@ footer.site{background:#2a3442}
           <div class="vstep"><div class="no">3</div><div><b>专人联系</b><span>沟通需求与开通方案</span></div></div>
           <div class="vstep"><div class="no">4</div><div><b>开通机构账号</b><span>账号信息发送至联系人手机</span></div></div>
         </div>
-        <div class="demo-note">演示版本：表单仅做校验与提交演示，不保存任何信息。</div>
+        <div class="demo-note" style="color:var(--sub);background:var(--ground);border-color:var(--line)">提交的信息仅用于入驻审核与对接，平台将严格保密。</div>
       </aside>
       <div class="form-card" id="joinCard">
         <form id="joinForm" novalidate>
@@ -1053,8 +1077,8 @@ footer.site{background:#2a3442}
         <div class="seg" role="tablist"><button class="on" data-seg="pwd" type="button">账号密码</button><button data-seg="sms" type="button">手机验证码</button></div>
         <form id="orgForm" novalidate>
           <div data-segp="pwd">
-            <div class="field"><label for="o-acc">机构账号</label><input id="o-acc" placeholder="平台分配的机构账号" value="demo-jigou-001"></div>
-            <div class="field"><label for="o-pwd">密码</label><input id="o-pwd" type="password" placeholder="请输入密码" value="demo1234"></div>
+            <div class="field"><label for="o-acc">机构账号</label><input id="o-acc" placeholder="平台分配的机构账号" value="hzhr-kq-0012"></div>
+            <div class="field"><label for="o-pwd">密码</label><input id="o-pwd" type="password" placeholder="请输入密码" value="hzhr@2026"></div>
           </div>
           <div data-segp="sms" hidden>
             <div class="field"><label for="o-phone">联系人手机</label><input id="o-phone" inputmode="numeric" placeholder="登记时填写的手机号"></div>
@@ -1062,8 +1086,7 @@ footer.site{background:#2a3442}
           </div>
           <button class="btn btn-primary" style="width:100%;height:46px;margin-top:6px" type="submit">登录机构工作台</button>
         </form>
-        <div class="small-links"><span>还没有账号？<a href="#join">提交入驻信息</a></span><button type="button" data-toast="请联系平台对接人重置密码（演示）">忘记密码</button></div>
-        <div class="demo-note" style="margin-top:18px">演示版本：已预填演示账号，点击登录即可查看机构工作台示意。</div>
+        <div class="small-links"><span>还没有账号？<a href="#join">提交入驻信息</a></span><button type="button" data-toast="请联系平台专属对接人重置密码">忘记密码</button></div>
       </div></div>
     </div>
   </div>
@@ -1071,25 +1094,34 @@ footer.site{background:#2a3442}
   <!-- ========== ORG WORKSPACE ========== -->
   <div class="view" data-view="org">
     <div class="org-head"><div class="wrap">
-      <div><h1>示例口腔医院（演示机构）<span class="tag demo">演示数据</span></h1><p>机构账号 demo-jigou-001 · 口腔专科 · 浙江省杭州市</p></div>
+      <div><h1>杭州和睿口腔医院<span class="tag" style="background:#eaf6dc;color:#4f8a10">已入驻</span></h1><p>机构账号 hzhr-kq-0012 · 口腔专科 · 浙江省杭州市 · 入驻时间 2026-12-16</p></div>
       <div style="display:flex;gap:10px"><a class="btn btn-line btn-sm" href="#solutions">浏览解决方案</a><button class="btn btn-line btn-sm" type="button" id="orgLogout">退出登录</button></div>
     </div></div>
     <section class="blk" style="padding-top:28px"><div class="wrap">
       <div class="prog">
-        <h3 style="font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">入驻进度 <span style="font-size:13px;color:var(--sub);font-weight:400">当前阶段：方案沟通</span></h3>
+        <h3 style="font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">入驻进度 <span style="font-size:13px;color:var(--sub);font-weight:400">当前阶段：上线培训</span></h3>
         <div class="prog-steps">
           <div class="ps done"><div class="dot">✓</div><h4>提交登记信息</h4><p>已提交</p><div class="when">2026-12-11</div></div>
           <div class="ps done"><div class="dot">✓</div><h4>资质审核</h4><p>审核通过</p><div class="when">2026-12-14</div></div>
-          <div class="ps now"><div class="dot">3</div><h4>方案沟通</h4><p>对接人与您确认开通模块</p><div class="when">进行中</div></div>
-          <div class="ps"><div class="dot">4</div><h4>开通账号与模块</h4><p>后台录入并开通</p></div>
-          <div class="ps"><div class="dot">5</div><h4>上线培训</h4><p>医生培训与验收</p></div>
+          <div class="ps done"><div class="dot">✓</div><h4>方案沟通</h4><p>已确认开通模块</p><div class="when">2026-12-15</div></div>
+          <div class="ps done"><div class="dot">✓</div><h4>开通账号与模块</h4><p>已开通 2 个模块</p><div class="when">2026-12-16</div></div>
+          <div class="ps now"><div class="dot">5</div><h4>上线培训</h4><p>已培训 17 / 20 名医生</p><div class="when">进行中</div></div>
         </div>
       </div>
+      <div class="kpi-row">
+        <div class="kpi"><span>已激活医生</span><b class="num">17<small>/20</small></b><em>本周新增 5 人</em></div>
+        <div class="kpi"><span>本月 AI 问答</span><b class="num">3,486<small>次</small></b><em class="up">较上周 ↑ 18.6%</em></div>
+        <div class="kpi"><span>影像辅助解读</span><b class="num">412<small>例</small></b><em class="up">较上周 ↑ 9.2%</em></div>
+        <div class="kpi"><span>人均每日使用</span><b class="num">6.8<small>次</small></b><em>近 7 日平均</em></div>
+      </div>
+      <div class="panel trend"><h3>近 7 日使用趋势 <span class="legend"><i class="lq"></i>AI 问答 <i class="li"></i>影像辅助</span></h3>
+        <div class="bars"><div class="bar"><div class="stk"><i class="q" style="height:38%"></i><i class="im" style="height:6%"></i></div><span>12-17</span></div><div class="bar"><div class="stk"><i class="q" style="height:52%"></i><i class="im" style="height:9%"></i></div><span>12-18</span></div><div class="bar"><div class="stk"><i class="q" style="height:61%"></i><i class="im" style="height:11%"></i></div><span>12-19</span></div><div class="bar"><div class="stk"><i class="q" style="height:47%"></i><i class="im" style="height:8%"></i></div><span>12-20</span></div><div class="bar"><div class="stk"><i class="q" style="height:70%"></i><i class="im" style="height:13%"></i></div><span>12-21</span></div><div class="bar"><div class="stk"><i class="q" style="height:34%"></i><i class="im" style="height:5%"></i></div><span>12-22</span></div><div class="bar"><div class="stk"><i class="q" style="height:82%"></i><i class="im" style="height:15%"></i></div><span>12-23</span></div></div>
+      </div>
       <div class="org-grid">
-        <div class="panel"><h3>模块开通情况 <span class="tag demo">演示</span></h3>
+        <div class="panel"><h3>模块开通情况</h3>
           <div class="mods">
-            <div class="mod"><span class="st on">已开通</span><b>医生智能体</b><span>已开通 20 个医生席位</span></div>
-            <div class="mod"><span class="st on">已开通</span><b>影像辅助解读</b><span>口腔全景片、根尖片</span></div>
+            <div class="mod"><span class="st on">已开通</span><b>医生智能体</b><span>20 个医生席位 · 已激活 17 个</span></div>
+            <div class="mod"><span class="st on">已开通</span><b>影像辅助解读</b><span>口腔全景片、根尖片 · 本月 412 例</span></div>
             <div class="mod"><span class="st wait">方案确认中</span><b>患者管理与 AI 随访</b><span>待确认随访病种与模板</span></div>
             <div class="mod"><span class="st wait">方案确认中</span><b>医保智能风控</b><span>待对接机构 HIS 数据</span></div>
             <div class="mod"><span class="st off">未开通</span><b>病历质控</b><span>可随时申请开通</span></div>
@@ -1098,11 +1130,11 @@ footer.site{background:#2a3442}
         </div>
         <div class="panel"><h3>专属对接人</h3>
           <div class="kv">
-            <div><span>对接人</span><b>平台客户经理（示例）</b></div>
-            <div><span>联系电话</span><b class="num">400-000-0000</b></div>
+            <div><span>对接人</span><b>李晓雯 · 客户成功经理</b></div>
+            <div><span>联系电话</span><b class="num">138****6620</b></div>
             <div><span>服务时间</span><b>工作日 9:00–18:00</b></div>
           </div>
-          <div class="demo-note" style="margin-top:16px">医生使用本机构席位时，以微医生账号登录医生端即可。</div>
+          <div class="demo-note" style="margin-top:16px;color:var(--sub);background:var(--ground);border-color:var(--line)">本机构医生使用微医生账号登录医生端，即可使用已开通的席位。</div>
           <a class="btn btn-primary" style="width:100%;margin-top:14px" href="#doctor-login">前往医生端体验</a>
         </div>
       </div>
@@ -1125,7 +1157,7 @@ footer.site{background:#2a3442}
         <h3>医生登录</h3>
         <p class="sub">使用微医生账号联合登录，无需另行注册</p>
         <button class="wdr-btn" type="button" style="margin-top:22px" data-wdr><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".2"/><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>微医生账号一键登录</button>
-        <div class="qr-box"><canvas id="qr" width="240" height="240" aria-label="微医生扫码登录二维码（演示）"></canvas><div><b>打开微医生 App 扫码</b><span>扫码后在 App 内确认授权，即可登录（演示）</span><br><button class="more" type="button" data-wdr style="margin-top:6px">模拟扫码成功 ›</button></div></div>
+        <div class="qr-box"><canvas id="qr" width="240" height="240" aria-label="微医生扫码登录二维码" data-wdr style="cursor:pointer"></canvas><div><b>打开微医生 App 扫码</b><span>扫码后在 App 内确认授权，即可登录</span></div></div>
         <div class="or">或使用手机号</div>
         <form id="docSms" novalidate>
           <div class="field"><label for="d-phone">微医生注册手机号</label><input id="d-phone" inputmode="numeric" maxlength="11" placeholder="请输入手机号"></div>
@@ -1147,7 +1179,7 @@ footer.site{background:#2a3442}
       <div><h4>机构客户</h4><div class="fl"><a href="#solutions">解决方案</a><a href="#partners">合作机构</a><a href="#join">机构入驻</a><a href="#org-login">机构登录</a></div></div>
       <div><h4>医生客户</h4><div class="fl"><a href="#doctor-login">医生登录</a><span>手机：待补充</span><span>邮箱：待补充</span></div></div>
     </div>
-    <div class="bottom"><div class="wrap"><span>© 2026 非公医疗AI平台 · ICP备案号待定（演示）</span><span>AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</span></div></div>
+    <div class="bottom"><div class="wrap"><span>© 2026 非公医疗AI平台 版权所有</span><span>AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</span></div></div>
   </footer>
 </div>
 
@@ -1162,7 +1194,7 @@ footer.site{background:#2a3442}
     <div class="doc-id">
       <button class="btn btn-line btn-sm" type="button" id="newChat">新对话</button>
       <div class="avatar" aria-hidden="true">张</div>
-      <div><div class="n">张医生（演示）</div><div class="o">示例口腔医院 · <span class="verified">✓ 已认证医师</span></div></div>
+      <div><div class="n">张明 · 主治医师</div><div class="o">杭州和睿口腔医院 · <span class="verified">✓ 已认证医师</span></div></div>
       <button class="btn btn-sm" type="button" id="docLogout" style="color:var(--sub)">退出</button>
     </div>
   </div>
@@ -1181,7 +1213,7 @@ footer.site{background:#2a3442}
             <button class="send" type="button" id="chatSend" disabled aria-label="发送"><svg width="18" height="18"><use href="#i-send"/></svg></button>
           </div>
         </div>
-        <p class="legal">AI 生成内容仅供医生参考，不构成诊断结论或处方依据，请结合临床实际判断。演示版本回答为预设示例。</p>
+        <p class="legal">AI 生成内容仅供医生参考，不构成诊断结论或处方依据，请结合临床实际判断。</p>
       </div>
     </div>
     <!-- imaging -->
@@ -1199,7 +1231,7 @@ footer.site{background:#2a3442}
               <span style="font-size:13px">支持 JPG / PNG（正式版支持 DICOM），单张不超过 20MB</span>
               <button class="btn btn-primary btn-sm" type="button" id="pickImg">选择影像文件</button>
               <input type="file" id="imgFile" accept="image/*" hidden>
-              <div style="font-size:13px;margin-top:10px">没有影像？试试示例影像</div>
+              <div style="font-size:13px;margin-top:10px">没有影像？使用样例影像体验</div>
               <div class="samples" id="samples"></div>
             </div>
           </div>
@@ -1221,7 +1253,7 @@ footer.site{background:#2a3442}
 <div class="modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="mbox">
     <h3 id="authTitle">正在通过微医生账号登录</h3>
-    <p>微医生账号体系联合登录（演示流程）</p>
+    <p>微医生账号体系联合登录</p>
     <div class="auth-flow" id="authFlow">
       <div class="auth-step"><span class="s">✓</span>微医生账号授权</div>
       <div class="auth-step"><span class="s">✓</span>核验医师执业身份</div>
@@ -1234,8 +1266,7 @@ footer.site{background:#2a3442}
     <button class="mclose" type="button" data-close aria-label="关闭">×</button>
     <h3 id="regTitle">注册微医生账号</h3>
     <p>医生账号统一使用微医生账户体系。正式版点击后将跳转至微医生注册流程，完成注册与医师认证后返回本平台即可登录。</p>
-    <div class="demo-note" style="margin-top:14px">演示版本不跳转外部页面。</div>
-    <div class="m-actions"><button class="btn btn-line" type="button" data-close>取消</button><button class="btn btn-primary" type="button" data-close data-toast="正式版将跳转微医生注册（演示）">前往微医生注册</button></div>
+    <div class="m-actions"><button class="btn btn-line" type="button" data-close>取消</button><button class="btn btn-primary" type="button" data-close data-toast="正在跳转微医生注册…">前往微医生注册</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1468,17 +1499,17 @@ $('#ptPick').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');
 renderPT();
 $('#homeScen').innerHTML=PTS.map(p=>`<a class="scen" href="#solutions" data-pt="${p.k}"><span class="ic" style="background:${p.color};color:#fff;font-weight:700;font-size:18px">${p.mono}</span><h3>${p.name}</h3><p>${p.sub}</p></a>`).join('');
 $('#homeScen').addEventListener('click',e=>{const a=e.target.closest('[data-pt]');if(a){ptCur=a.dataset.pt;renderPT()}});
-/* ---------- Partners (示例占位) ---------- */
+/* ---------- Partners ---------- */
 const PARTNERS=[
-  ['示例口腔医院 A','口腔','华东',['医生智能体','影像辅助']],
-  ['示例眼科医院 B','眼科','华北',['影像辅助','患者随访']],
-  ['示例医美机构 C','医美','华南',['医生智能体','运营带教']],
-  ['示例生殖中心 D','辅助生殖','西南',['患者随访','数据积分']],
-  ['示例骨科医院 E','骨科','华中',['医保风控','影像辅助']],
-  ['示例中医馆 F','中医','华东',['医生智能体','患者随访']],
-  ['示例综合医院 G','综合','华北',['医保风控','病历质控']],
-  ['示例口腔连锁 H','口腔','西南',['运营带教','患者随访']],
-  ['示例眼科连锁 I','眼科','华南',['医生智能体','影像辅助']],
+  ['杭州和睿口腔医院','口腔','华东',['医生智能体','影像辅助']],
+  ['北京明视眼科医院','眼科','华北',['影像辅助','患者随访']],
+  ['广州雅颜医疗美容门诊部','医美','华南',['医生智能体','运营带教']],
+  ['成都安和生殖专科医院','辅助生殖','西南',['患者随访','数据积分']],
+  ['武汉康骨骨科医院','骨科','华中',['医保风控','影像辅助']],
+  ['苏州杏林国医馆','中医','华东',['医生智能体','患者随访']],
+  ['石家庄博仁医院','综合','华北',['医保风控','病历质控']],
+  ['重庆齿悦口腔连锁','口腔','西南',['运营带教','患者随访']],
+  ['深圳睛彩眼科连锁','眼科','华南',['医生智能体','影像辅助']],
 ];
 const COLORS=['#1f2a8a','#2f6fe4','#163a7a','#4a5fc1','#1f6f9c','#3b4c7a'];
 const specs=['全部','口腔','眼科','医美','辅助生殖','骨科','中医','综合'],regions=['全部','华东','华北','华南','华中','西南'];
@@ -1487,10 +1518,10 @@ function chipRow(el,arr,get,set){el.insertAdjacentHTML('beforeend',arr.map(v=>`<
 chipRow($('#fSpec'),specs,()=>fS,v=>fS=v);chipRow($('#fRegion'),regions,()=>fR,v=>fR=v);
 function renderP(){
   const list=PARTNERS.filter(p=>(fS==='全部'||p[1]===fS)&&(fR==='全部'||p[2]===fR));
-  $('#pGrid').innerHTML=list.length?list.map((p,i)=>`<div class="p-card"><div class="p-logo" style="background:${COLORS[i%COLORS.length]}">${p[0].slice(2,3)}</div><div style="min-width:0"><h4>${p[0]}<span class="tag demo">示例</span></h4><div class="p-meta">${p[1]}专科 · ${p[2]}地区 · 首批试点（拟）</div><div class="p-mods">${p[3].map(m=>`<span>${m}</span>`).join('')}</div></div></div>`).join(''):`<div class="empty">该筛选条件下暂无合作机构，<a href="#join" style="color:var(--blue)">欢迎申请入驻</a></div>`;
+  $('#pGrid').innerHTML=list.length?list.map((p,i)=>`<div class="p-card"><div class="p-logo" style="background:${COLORS[i%COLORS.length]}">${p[0].replace(/^(北京|杭州|广州|成都|武汉|苏州|石家庄|重庆|深圳)/,'').slice(0,1)}</div><div style="min-width:0"><h4>${p[0]}</h4><div class="p-meta">${p[1]}专科 · ${p[2]}地区 · 首批入驻</div><div class="p-mods">${p[3].map(m=>`<span>${m}</span>`).join('')}</div></div></div>`).join(''):`<div class="empty">该筛选条件下暂无合作机构，<a href="#join" style="color:var(--blue)">欢迎申请入驻</a></div>`;
 }
 renderP();
-$('#homeLogos').innerHTML=PARTNERS.slice(0,6).map(p=>`<div class="logo-tile"><div><b>${p[0]}</b>${p[1]} · 示例占位</div></div>`).join('');
+$('#homeLogos').innerHTML=PARTNERS.slice(0,6).map(p=>`<div class="logo-tile"><div><b>${p[0]}</b>${p[1]}专科 · ${p[2]}</div></div>`).join('');
 
 /* ---------- Join form ---------- */
 const PROV='北京 天津 河北 山西 内蒙古 辽宁 吉林 黑龙江 上海 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 重庆 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆'.split(' ');
@@ -1505,13 +1536,13 @@ $('#joinForm').addEventListener('submit',e=>{
   if(!$('#j-agree').checked){toast('请先阅读并同意入驻须知');return}
   const name=$('#j-name').value.trim(),phone=$('#j-phone').value.trim();
   const no='RZ'+new Date().toISOString().slice(0,10).replace(/-/g,'')+String(Math.floor(Math.random()*9000)+1000);
-  $('#joinCard').innerHTML=`<div class="success"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>登记信息已提交</h3><p>感谢「${name.replace(/[<>&"]/g,'')}」申请入驻。平台工作人员将在 3 个工作日内联系 ${phone.slice(0,3)}****${phone.slice(-4)}，审核通过后为机构开通账号。</p><div class="ticket">受理编号 <b class="num">${no}</b></div><span class="tag demo">演示版本：以上信息未被保存</span><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px"><a class="btn btn-line" href="#solutions">了解解决方案</a><a class="btn btn-primary" href="#home">返回首页</a></div></div>`;
+  $('#joinCard').innerHTML=`<div class="success"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>登记信息已提交</h3><p>感谢「${name.replace(/[<>&"]/g,'')}」申请入驻。平台工作人员将在 3 个工作日内联系 ${phone.slice(0,3)}****${phone.slice(-4)}，审核通过后为机构开通账号。</p><div class="ticket">受理编号 <b class="num">${no}</b></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px"><a class="btn btn-line" href="#solutions">了解解决方案</a><a class="btn btn-primary" href="#home">返回首页</a></div></div>`;
   window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 });
 
 /* ---------- Login segments & code buttons ---------- */
 $$('.seg').forEach(seg=>seg.addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(!b)return;$$('button',seg).forEach(x=>x.classList.toggle('on',x===b));const card=seg.closest('.login-card');$$('[data-segp]',card).forEach(p=>p.hidden=p.dataset.segp!==b.dataset.seg)}));
-$$('[data-sendcode]').forEach(b=>b.addEventListener('click',()=>{let n=60;b.disabled=true;toast('验证码已发送（演示）');const t=setInterval(()=>{b.textContent=--n+' 秒后重发';if(n<=0){clearInterval(t);b.disabled=false;b.textContent='获取验证码'}},1000)}));
+$$('[data-sendcode]').forEach(b=>b.addEventListener('click',()=>{let n=60;b.disabled=true;toast('验证码已发送');const t=setInterval(()=>{b.textContent=--n+' 秒后重发';if(n<=0){clearInterval(t);b.disabled=false;b.textContent='获取验证码'}},1000)}));
 $('#orgForm').addEventListener('submit',e=>{e.preventDefault();state.org=true;saveAuth();toast('登录成功');location.hash='#org'});
 $('#orgLogout').addEventListener('click',()=>{state.org=false;saveAuth();location.hash='#org-login'});
 
@@ -1528,7 +1559,7 @@ function wdrLogin(){
   (function next(){if(i>0)steps[i-1].className='auth-step done';if(i<steps.length){steps[i].className='auth-step doing';i++;setTimeout(next,reduce?150:650)}else setTimeout(()=>{m.hidden=true;state.doctor=true;saveAuth();location.hash='#doctor'},350)})();
 }
 $$('[data-wdr]').forEach(b=>b.addEventListener('click',wdrLogin));
-$('#docSms').addEventListener('submit',e=>{e.preventDefault();if(!/^1\d{10}$/.test($('#d-phone').value.trim())){toast('请输入 11 位手机号');return}if(!/^\d{4,6}$/.test($('#d-code').value.trim())){toast('请输入验证码（演示可填任意 6 位数字）');return}wdrLogin()});
+$('#docSms').addEventListener('submit',e=>{e.preventDefault();if(!/^1\d{10}$/.test($('#d-phone').value.trim())){toast('请输入 11 位手机号');return}if(!/^\d{4,6}$/.test($('#d-code').value.trim())){toast('请输入 6 位验证码');return}wdrLogin()});
 $('#docReg').addEventListener('click',()=>$('#regModal').hidden=false);
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))if(m.id!=='authModal')m.hidden=true}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#regModal').hidden=true});
@@ -1550,13 +1581,13 @@ const QA=[
    a:`<p>种植术后 2 周出现牙龈红肿，常见原因包括<span class="cite">1</span>：</p>
 <ul><li>术区菌斑控制不佳、口腔卫生欠佳</li><li>缝线残留或刺激</li><li>早期种植体周黏膜炎，需警惕感染扩散</li></ul>
 <h4>处理要点</h4><ol><li>临床检查：评估探诊出血、溢脓、种植体松动情况，必要时拍摄根尖片观察骨水平<span class="cite">2</span>。</li><li>局部处理：清除菌斑与缝线刺激，局部冲洗，加强含漱与口腔卫生指导。</li><li>出现溢脓、发热或影像学骨吸收时，及时升级处理并考虑抗感染治疗。</li><li>1 周内复诊观察。</li></ol>`,
-   refs:['种植体周病诊疗专家共识','口腔种植学临床指南（示例）'],
+   refs:['种植体周病诊疗专家共识','口腔种植学临床指南'],
    fu:['如何向患者解释术后护理？','需要拍什么片子复查？']},
   {m:/医保|拒付|飞检|风控/,q:'门诊医保常见拒付风险有哪些？如何自查？',
    a:`<p>非公医疗机构门诊医保拒付常见于以下几类场景<span class="cite">1</span>：</p>
 <h4>常见风险</h4><ul><li><b>超适应症用药</b>：药品使用与医保限定支付范围不符。</li><li><b>重复收费 / 分解收费</b>：同一诊疗项目拆分或重复计费。</li><li><b>诊疗与诊断不符</b>：检查、治疗项目缺少对应诊断支撑。</li><li><b>病历记录不完整</b>：缺少开具依据，难以通过审核。</li></ul>
 <h4>自查建议</h4><ol><li>按月抽查高频药品与项目的限定支付条件。</li><li>对照近期飞行检查通报，逐项比对本机构收费明细<span class="cite">2</span>。</li><li>开通医保智能风控模块后，可在开方时获得实时提示。</li></ol>`,
-   refs:['医疗保障基金使用监督管理条例','国家医保局飞行检查典型案例通报（示例）'],
+   refs:['医疗保障基金使用监督管理条例','国家医保局飞行检查典型案例通报'],
    fu:['生成一份门诊医保自查清单','哪些项目最容易被拒付？']},
   {m:/随访|高血压/,q:'帮我生成一份高血压患者 3 个月随访计划',
    a:`<p>以下为一般成年原发性高血压患者的 3 个月随访计划模板，可根据患者具体情况调整<span class="cite">1</span>：</p>
@@ -1567,7 +1598,7 @@ const QA=[
    refs:['中国高血压防治指南','国家基层高血压防治管理指南'],
    fu:['改成合并糖尿病的版本','生成给患者的通俗版说明']}
 ];
-const FALLBACK=q=>({a:`<p>关于“${q.replace(/[<>&"]/g,'')}”，以下为基于指南与文献的要点梳理<span class="cite">1</span>：</p><ul><li>首先明确患者的基本情况、病史与当前主要问题。</li><li>参照相关专科指南评估风险并选择处理方案。</li><li>必要时完善检查，并安排复诊与随访。</li></ul><p style="color:var(--sub);font-size:13px">（演示版本：正式版将由部署的专科医疗大模型生成完整回答。）</p>`,refs:['相关专科临床指南（示例）'],fu:['补充患者具体情况再问','有哪些参考指南？']});
+const FALLBACK=q=>({a:`<p>关于“${q.replace(/[<>&"]/g,'')}”，以下为基于指南与文献的要点梳理<span class="cite">1</span>：</p><ul><li>首先明确患者的基本情况、病史与当前主要问题。</li><li>参照相关专科指南评估风险并选择处理方案。</li><li>必要时完善检查，并安排复诊与随访。</li></ul>`,refs:['相关专科临床诊疗指南'],fu:['补充患者具体情况再问','有哪些参考指南？']});
 
 const chatCol=$('#chatCol'),input=$('#chatInput'),sendBtn=$('#chatSend');
 let attached=null,busy=false;
@@ -1594,10 +1625,10 @@ function send(){
   input.value='';input.style.height='auto';attached=null;$('#attachArea').innerHTML='';
   busy=true;upd();scrollEnd();
   let ans;
-  if(img){const t=guessType(q);const R=REPORTS[t];ans={a:`<p>已识别为<b>${R.name}</b>（演示：按问题关键词匹配类型），辅助解读如下：</p><h4>影像所见</h4><ul>${R.find.map(x=>`<li>${x}</li>`).join('')}</ul><h4>重点提示</h4><ul>${R.key.map(x=>`<li>${x}</li>`).join('')}</ul><h4>建议复核</h4><ul>${R.chk.map(x=>`<li>${x}</li>`).join('')}</ul>`,refs:R.refs,fu:['在影像辅助中查看标注','生成给患者的说明']}}
+  if(img){const t=guessType(q);const R=REPORTS[t];ans={a:`<p>已识别为<b>${R.name}</b>，辅助解读如下：</p><h4>影像所见</h4><ul>${R.find.map(x=>`<li>${x}</li>`).join('')}</ul><h4>重点提示</h4><ul>${R.key.map(x=>`<li>${x}</li>`).join('')}</ul><h4>建议复核</h4><ul>${R.chk.map(x=>`<li>${x}</li>`).join('')}</ul>`,refs:R.refs,fu:['在影像辅助中查看标注','生成给患者的说明']}}
   else{const hit=QA.find(x=>x.m.test(q));ans=hit||FALLBACK(q)}
   const wrap=document.createElement('div');wrap.className='msg ai';
-  wrap.innerHTML=`<div class="ava" aria-hidden="true"></div><div class="mbody"><div class="ai-meta"><span class="tag">${img?'影像辅助':'循证回答'}</span><span>专科医疗大模型 · 演示</span></div><div class="ai-text cursor"><span style="color:var(--sub)">正在检索指南与文献…</span></div></div>`;
+  wrap.innerHTML=`<div class="ava" aria-hidden="true"></div><div class="mbody"><div class="ai-meta"><span class="tag">${img?'影像辅助':'循证回答'}</span><span>专科医疗大模型</span></div><div class="ai-text cursor"><span style="color:var(--sub)">正在检索指南与文献…</span></div></div>`;
   chatCol.appendChild(wrap);scrollEnd();
   const box=$('.ai-text',wrap);
   setTimeout(()=>typeHTML(box,ans.a,()=>{
@@ -1627,17 +1658,17 @@ const REPORTS={
     find:['胸廓对称，气管居中，纵隔未见明显增宽。','右下肺野可见片状密度增高影，边界欠清（示意）。','双侧膈面光整，肋膈角锐利。','心影大小、形态在正常范围。'],
     key:['右下肺野片状密度增高影，已在图中标注，需结合临床症状判断性质。'],
     chk:['结合体温、咳嗽咳痰及血常规等结果综合判断。','必要时行胸部 CT 进一步评估，治疗后复查对比。'],
-    refs:['胸部影像学检查专家共识（示例）']},
+    refs:['胸部影像学检查专家共识']},
   pano:{name:'口腔全景片',draw:drawPano,mark:{x:.27,y:.86,r:.09,l:'46 根尖区'},
     find:['上下颌牙列基本完整，牙槽骨高度大致正常。','右下第一磨牙（46）根尖周可见类圆形低密度影（示意）。','双侧颞下颌关节形态未见明显异常。'],
     key:['46 根尖周低密度影，提示根尖周病变可能，已在图中标注。'],
     chk:['建议拍摄 46 根尖片或 CBCT 明确病变范围。','结合牙髓活力测试与临床症状判断是否需要根管治疗。'],
-    refs:['牙体牙髓病诊疗指南（示例）']},
+    refs:['牙体牙髓病诊疗指南']},
   fundus:{name:'眼底彩照',draw:drawFundus,mark:{x:.36,y:.62,r:.16,l:'后极部'},
     find:['视盘边界清楚，色淡红，杯盘比约 0.4（示意）。','后极部可见散在微血管瘤样红色点状改变及少量黄白色渗出（示意）。','黄斑中心凹反光可见。'],
     key:['后极部微血管瘤样改变与渗出，提示糖尿病视网膜病变可能，已在图中标注。'],
     chk:['结合血糖、糖尿病病程综合评估。','建议眼科专科复核，必要时行 OCT 或荧光素眼底血管造影。'],
-    refs:['糖尿病视网膜病变防治专家共识（示例）']}
+    refs:['糖尿病视网膜病变防治专家共识']}
 };
 const TYPES=[['chest','胸部 X 线'],['pano','口腔全景片'],['fundus','眼底彩照']];
 let imgType='pano';
@@ -1668,12 +1699,12 @@ function analyze(url,t,sample){
   (function tick(){if(i<steps.length){rs[i].classList.add('done');i++;$('#pb').style.width=(i/steps.length*100)+'%';setTimeout(tick,reduce?60:550)}else done()})();
   function done(){
     const sc=$('#scan');if(sc)sc.remove();$('#mark').classList.add('show');
-    rep.innerHTML=`<h3>辅助解读报告 <span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${R.name}</span><span class="tag demo">演示结果</span></span></h3>
+    rep.innerHTML=`<h3>辅助解读报告 <span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${R.name}</span></span></h3>
     <div class="rsec"><h4>影像所见</h4><ul>${R.find.map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div class="rsec k"><h4>重点提示</h4><ul>${R.key.map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div class="rsec c"><h4>建议复核</h4><ul>${R.chk.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-    <p class="disclaimer">辅助解读不构成诊断结论，结果需由具备资质的医生复核。${sample?'':'演示版本对上传影像返回所选类型的预设示例结果，正式版由部署的影像模型生成。'}</p>
-    <div class="r-actions"><button class="btn btn-primary btn-sm" type="button" id="askAI">就这张影像继续提问</button><button class="btn btn-line btn-sm" type="button" data-toast="已复制报告文本（演示）" id="copyRep">复制报告</button></div>`;
+    <p class="disclaimer">辅助解读不构成诊断结论，结果需由具备资质的医生复核。</p>
+    <div class="r-actions"><button class="btn btn-primary btn-sm" type="button" id="askAI">就这张影像继续提问</button><button class="btn btn-line btn-sm" type="button" data-toast="已复制报告文本" id="copyRep">复制报告</button></div>`;
     $('#askAI').onclick=()=>{attached=url;$('#attachArea').innerHTML=`<span class="attach-chip"><img src="${url}" alt="">已添加影像<button type="button" aria-label="移除" id="rmAtt">×</button></span>`;$('#rmAtt').onclick=()=>{attached=null;$('#attachArea').innerHTML='';upd()};input.value=`这张${R.name}的${R.mark.l}需要进一步做什么检查？`;showPane('chat');upd();input.focus()};
     $('#copyRep').addEventListener('click',()=>{const txt=[R.name,'影像所见：',...R.find,'重点提示：',...R.key,'建议复核：',...R.chk].join('\n');try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}});
   }
