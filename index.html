@@ -284,6 +284,19 @@ footer.site .bottom .wrap{display:flex;justify-content:space-between;gap:16px;pa
 .hero-slogan span+span::before{content:"·";margin-right:18px;color:var(--green)}
 @media (max-width:1080px){.val-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.val-grid{grid-template-columns:1fr}}
+.agent-pane{overflow-y:auto}
+.agent-launch{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px;gap:14px}
+.agent-card{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 36px;text-align:center;box-shadow:0 18px 40px rgba(13,37,82,.07)}
+.agent-ic{width:68px;height:68px;margin:0 auto 16px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#3b7ddd,#7ab928)}
+.agent-card h2{font-size:24px;color:var(--navy)}
+.agent-card p{color:var(--sub);margin-top:8px;font-size:14.5px}
+.agent-feats{list-style:none;padding:0;margin:18px 0 22px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.agent-feats li{font-size:13px;padding:4px 12px;border-radius:999px;background:var(--ground);color:var(--ink)}
+.agent-go{width:100%;height:50px;font-size:16px;gap:8px;justify-content:center}
+.agent-meta{margin-top:14px;font-size:12.5px;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.agent-meta button{color:var(--blue);font-size:12.5px}
+.agent-env{font-size:12px;color:#4f8a10;background:#eaf6dc;border-radius:999px;padding:1px 8px}
+@media (max-width:640px){.agent-card{padding:28px 20px}}
 .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:4px}
 .kpi span{font-size:13px;color:var(--sub)}
@@ -1188,7 +1201,7 @@ footer.site{background:#2a3442}
   <div class="app-top">
     <a class="brand" href="#home" aria-label="返回平台首页"><svg class="brand-mark" style="width:34px;height:34px"><use href="#logo"/></svg><span class="brand-text brand-name">非公医疗AI平台</span></a>
     <div class="app-tabs" role="tablist">
-      <button class="on" data-pane="chat" type="button"><svg width="16" height="16"><use href="#i-chat"/></svg>AI 对话</button>
+      <button class="on" data-pane="agent" type="button" id="agentTab"><svg width="16" height="16"><use href="#i-chat"/></svg>医生智能体</button>
       <button data-pane="imaging" type="button"><svg width="16" height="16"><use href="#i-scan"/></svg>影像辅助</button>
     </div>
     <div class="doc-id">
@@ -1200,7 +1213,21 @@ footer.site{background:#2a3442}
   </div>
   <div class="app-body">
     <!-- chat -->
-    <div class="pane on" data-pane="chat">
+    <!-- agent: 测试环境医生智能体 -->
+    <div class="pane on agent-pane" data-pane="agent">
+      <div class="agent-launch">
+        <div class="agent-card">
+          <div class="agent-ic"><svg width="34" height="34"><use href="#i-chat"/></svg></div>
+          <h2>医生智能体</h2>
+          <p>基于专科医疗大模型的临床助手：循证问答、病历辅助、诊疗建议，回答附参考来源。</p>
+          <ul class="agent-feats"><li>循证问答</li><li>病历辅助</li><li>专科知识</li><li>多轮追问</li></ul>
+          <a class="btn btn-primary agent-go" id="agentOpen" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-send"/></svg>打开医生智能体</a>
+          <div class="agent-meta"><span class="agent-env">测试环境</span>将在新窗口打开 · <button type="button" id="agentOffline">使用离线演示</button></div>
+        </div>
+        <p class="legal">AI 生成内容仅供医生参考，不构成诊断结论或处方依据，请结合临床实际判断。</p>
+      </div>
+    </div>
+    <div class="pane" data-pane="chat">
       <div class="chat-scroll" id="chatScroll"><div class="chat-col" id="chatCol"></div></div>
       <div class="composer-wrap">
         <div class="composer">
@@ -1293,6 +1320,7 @@ function route(){
   if(v==='doctor-login'&&state.doctor){location.replace('#doctor');return}
   if(v==='org-login'&&state.org){location.replace('#org');return}
   const isApp=v==='doctor';
+  if(isApp&&typeof agentInit==='function') agentInit();
   $('#site').hidden=isApp;
   $('#docApp').classList.toggle('on',isApp);
   $$('.view').forEach(el=>el.classList.toggle('on',el.dataset.view===v));
@@ -1301,7 +1329,7 @@ function route(){
   const orgLink=$('[data-nav="org-login"]'),hdrOrg=$('#hdrOrg');
   orgLink.textContent=hdrOrg.textContent=state.org?'机构工作台':'机构登录';
   if(!isApp) window.scrollTo(0,0);
-  if(isApp&&!matchMedia('(max-width:640px)').matches) setTimeout(()=>$('#chatInput').focus(),50);
+  if(isApp&&!matchMedia('(max-width:640px)').matches&&$('.pane.on')&&$('.pane.on').dataset.pane==='chat') setTimeout(()=>$('#chatInput').focus(),50);
 }
 window.addEventListener('hashchange',route);
 $('#menuBtn').addEventListener('click',()=>$('#nav').classList.toggle('open'));
@@ -1568,6 +1596,17 @@ $('#docLogout').addEventListener('click',()=>{state.doctor=false;saveAuth();loca
 /* ---------- Doctor app: tabs ---------- */
 function showPane(p){$$('.app-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.pane===p));$$('.pane').forEach(el=>el.classList.toggle('on',el.dataset.pane===p))}
 $('.app-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-pane]');if(b)showPane(b.dataset.pane)});
+/* ---------- 医生智能体：测试环境 ---------- */
+// 测试环境地址，有效期 7 天（约至 2026-12-08）。过期后替换 AGENT_URL 即可；为空或过期时自动回退到离线演示对话。
+const AGENT_URL='https://openapi.guahao-test.com/med-work/chat?version=MQ==&hzlx=MQ==&aac001=MjEwMDEzMDc1NjA=&ysbm=RDQ2OTAyNjAwMTgzOA==&ysmc=JUU3JThFJThCJUU2JUI1JUI3JUU3JThGJUEw&mtbz=NA==&rtbz=MQ==&zzbz=MQ==&rtbm=MQ==&kh=MTMxMTgyMTk5MDA3MTM2MDI1&sfzh=MzQwMzIzMTk5NDAzMDE3MTMx&yybm=SDEyMDEwMTAwNDU2&yymc=JUU1JUE0JUE5JUU2JUI0JUE1JUU1JUJFJUFFJUU1JThDJUJCJUU1JTkyJThDJUU1JUI5JUIzJUU1JThDJUJCJUU5JTk5JUEy&xm=JUU1JTg4JTk4JUU3JUEzJThB&xb=MQ==&nl=MzI=&djsj=MQ==&xz=MzEw&ksmc=JUU1JTg2JTg1JUU3JUE3JTkx&jzsxh=MjAyMTA5MDkwMDAx&mzsxh=MjAyMTA5MDkwMDAx&timestamp=MTc5NjA4ODI0MDU3MA==&sign=M0U2NTgzMDczOEQzRENFMEE0NjJEQ0QwMzlBMERCOTk=&appkey=aGFpbmFuX3Rlc3Q=&method=Z3VhaGFvLmNvbW1vbi50aW1lc3RhbXA=&sqbm=MzQwMDAw&WeiYiToken=ZXlKMGVYQWlPaUpLVjFRaUxDSmhiR2NpT2lKSVV6STFOaUo5LmV5SmxlSEFpT2pFM09UWTJPVE13TkRBMk9ETXNJbWxoZENJNk1UYzVOakE0T0RJME1EWTRNeXdpYW5ScElqb2lZMkZoTVdKak1XRXRORGt3WlMwMFlUUTRMV0pqWXpndE1EYzVNbU15T0RkaFpqRXpJaXdpYzNWaUlqb2lNMFUyTlRnek1EY3pPRVF6UkVORk1FRTBOakpFUTBRd016bEJNRVJDT1RraWZRLkRKbmU0LWV6LS1lTlplYkc4OGpDaWFxcHJTU09qT3BuejJfeWstME9SRHM=&idenNo=MzQwMzIzMTk5NDAzMDE3MTMx&doctNo=RDQ2OTAyNjAwMTgzOA==&doctName=JUU3JThFJThCJUU2JUI1JUI3JUU3JThGJUEw&hospNo=SDEyMDEwMTAwNDU2&hospName=JUU1JUE0JUE5JUU2JUI0JUE1JUU1JUJFJUFFJUU1JThDJUJCJUU1JTkyJThDJUU1JUI5JUIzJUU1JThDJUJCJUU5JTk5JUEy&jgtVersion=VjMuMi40&jgtExeParamsSign=MSYxJjIxMDAxMzA3NTYwJkQ0NjkwMjYwMDE4Mzgm546L5rW354%2BgJjQmMSYxJjEmMTMxMTgyMTk5MDA3MTM2MDI1JjM0MDMyMzE5OTQwMzAxNzEzMSZIMTIwMTAxMDA0NTYm5aSp5rSl5b6u5Yy75ZKM5bmz5Yy76ZmiJuWImOejiiYyJjM1JjEmMzEwJuWGheenkSYyMDIxMDkwOTAwMDEmMjAyMTA5MDkwMDAxJjE3OTYwODgyNDA1NzAmM0U2NTgzMDczOEQzRENFMEE0NjJEQ0QwMzlBMERCOTkmaGFpbmFuX3Rlc3QmZ3VhaGFvLmNvbW1vbi50aW1lc3RhbXAmMzQwMDAw';
+const AGENT_EXPIRES=Date.UTC(2026,11,8,8,0);
+const agentLive=()=>!!AGENT_URL&&Date.now()<AGENT_EXPIRES;
+$('#agentOpen').href=AGENT_URL||'#';
+function agentInit(){
+  if(!agentLive()){const t=$('#agentTab');t.dataset.pane='chat';t.lastChild.textContent='AI 对话';showPane('chat');return}
+}
+$('#agentOffline').addEventListener('click',()=>{const t=$('#agentTab');t.dataset.pane='chat';t.lastChild.textContent='AI 对话（离线）';showPane('chat')});
+
 
 /* ---------- Chat ---------- */
 const QA=[
@@ -1718,7 +1757,7 @@ function resetImg(){drop.innerHTML=dropInit;
   $('#report').innerHTML=`<h3>辅助解读报告 <span class="tag">AI 生成</span></h3><div class="report-empty"><p>上传影像后将在此生成结构化报告。</p><p class="disclaimer">辅助解读不构成诊断结论，结果需由具备资质的医生复核。</p></div>`;
 }
 
-$('#askbar').addEventListener('submit',e=>{e.preventDefault();const q=$('#askq').value.trim();if(state.doctor){location.hash='#doctor';if(q){setTimeout(()=>{input.value=q;send()},120)}}else{toast('请先使用微医生账号登录后提问');location.hash='#doctor-login'}});
+$('#askbar').addEventListener('submit',e=>{e.preventDefault();const q=$('#askq').value.trim();if(state.doctor){location.hash='#doctor';if(q&&!agentLive()){setTimeout(()=>{input.value=q;send()},120)}}else{toast('请先使用微医生账号登录后提问');location.hash='#doctor-login'}});
 route();
 })();
 </script>
