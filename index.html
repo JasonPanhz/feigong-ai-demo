@@ -1,5 +1,139 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>非公医疗AI平台</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.steps.s3{grid-template-columns:repeat(3,1fr)}
+.steps.s4{grid-template-columns:repeat(4,1fr)}
+.cap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cap .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue)}
+.cap h3{font-size:17px}
+.cap p{font-size:13.5px;color:var(--sub);line-height:1.65}
+.cap.data .ic{background:#eef6e2;color:#5f9a1c}
+.gov-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.gov{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--card);min-width:0}
+.gov b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.gov span{font-size:13.5px;color:var(--sub)}
+.join-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--blue-soft);border:1px solid #cfe0f7;border-radius:14px;padding:24px 28px;margin-top:28px}
+.join-cta h3{font-size:19px;color:var(--navy)}
+.join-cta p{font-size:14px;color:var(--sub);margin-top:4px}
+.pt-lock{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border:1.5px dashed #c6d2e6;border-radius:10px;padding:14px 16px;background:#fbfcfe}
+.pt-lock .lk{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue)}
+.pt-lock .rows{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
+.pt-lock .rows span{color:var(--sub);margin-right:6px}
+.pt-lock .rows i{font-style:normal;letter-spacing:.08em;color:#9aa8bb}
+.pt-lock small{display:block;font-size:12.5px;color:var(--sub);margin-top:4px}
+.login-tip{font-size:12.5px;color:var(--sub);background:var(--ground);border-radius:8px;padding:8px 12px;margin:14px 0 0}
+@media (max-width:1080px){.cap-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.steps.s3,.steps.s4{grid-template-columns:1fr}.gov-row{grid-template-columns:1fr}.pt-lock{grid-template-columns:auto 1fr}.pt-lock .btn{grid-column:1/-1}}
+@media (max-width:560px){.cap-grid{grid-template-columns:1fr 1fr}}
+
+.tbd{font-style:normal;font-size:11px;color:#b26a00;background:#fff4e0;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-ctas .btn{height:48px;padding:0 26px;font-size:16px}
+.hero-ctas .btn-line{background:rgba(255,255,255,.9)}
+.mcard{background:rgba(255,255,255,.98);color:var(--ink);border-radius:14px;box-shadow:0 30px 60px rgba(3,12,35,.25);padding:18px;display:grid;gap:12px;min-width:0}
+.mcard .mh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}
+.mcard .mh b{color:var(--ink);font-weight:600}
+.need{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.need b{display:block;font-size:14px;margin-bottom:6px}
+.need .tg{display:flex;gap:6px;flex-wrap:wrap}
+.need .tg span{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--blue)}
+.marrow{text-align:center;font-size:12px;color:var(--sub)}
+.rec{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.rec i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
+.rec b{display:block;font-size:13.5px}
+.rec span{color:var(--sub)}
+.rec em{font-style:normal;font-size:12px;color:#4f8a10;background:#eaf6dc;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo-card{border-radius:16px;padding:30px;display:flex;flex-direction:column;gap:14px;min-width:0;border:1px solid var(--line);background:var(--card)}
+.duo-card.need-side{background:linear-gradient(160deg,#eef5ff,#fff 60%)}
+.duo-card.supply-side{background:linear-gradient(160deg,#f1f8e6,#fff 60%)}
+.duo-card .who{font-size:13px;letter-spacing:.08em;color:var(--blue);font-weight:600}
+.duo-card.supply-side .who{color:#5f9a1c}
+.duo-card h3{font-size:22px;color:var(--navy)}
+.duo-card p{color:var(--sub)}
+.duo-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.duo-card li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.duo-card li svg{flex-shrink:0;margin-top:5px}
+.duo-card .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.duo-mid{display:flex;justify-content:center;margin:-6px 0 22px;font-size:13px;color:var(--sub)}
+.duo-mid span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
+.exp{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
+.exp>*{min-width:0}
+.exp-form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:16px}
+.exp-form h3{font-size:17px;color:var(--navy)}
+.exp-form .lbl{font-size:13.5px;font-weight:500;margin-bottom:8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13.5px;background:#fff}
+.pick button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.exp-out{display:grid;gap:12px}
+.exp-out .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.exp-out .hd h3{font-size:17px;color:var(--navy)}
+.exp-out .hd span{font-size:13px;color:var(--sub)}
+.sol-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:14px;min-width:0}
+.sol-card .pt-mono{flex:none}
+.sol-card h4{margin:0;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sol-card .by{font-size:12.5px;color:var(--sub);font-weight:400}
+.sol-card p{font-size:13.5px;color:var(--sub);margin-top:4px}
+.sol-card .why{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sol-card .why span{font-size:12px;background:var(--blue-soft);color:var(--blue);border-radius:4px;padding:1px 8px}
+.sol-card .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--sub)}
+.sol-card .ft button{color:var(--blue);font-size:13px}
+.prev-wrap{display:grid;gap:12px}
+.prev-tag{font-size:12.5px;color:var(--sub)}
+.hit{background:#f1f8e6;border:1px solid #d7ebbd;border-radius:12px;padding:16px 18px}
+.hit b{font-size:26px;color:#4f8a10;font-family:var(--f-num)}
+.hit p{font-size:13.5px;color:var(--ink);margin-top:2px}
+.hit .names{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hit .names span{font-size:12px;background:#fff;border:1px solid #d7ebbd;border-radius:4px;padding:1px 8px;color:var(--sub)}
+.exp-form input,.exp-form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:0 12px;height:40px;background:#fff;min-width:0}
+.exp-form textarea{height:70px;padding:8px 12px;resize:vertical}
+.exp-form input:focus,.exp-form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,228,.15)}
+@media (max-width:860px){.duo,.exp{grid-template-columns:1fr}}
+
+body[data-v="home"] footer.site,body[data-v="home"] .m-tabbar{display:none}
+body[data-v="home"] [data-nav="med"],body[data-v="home"] [data-nav="supply"],body[data-v="med"] [data-nav="supply"],body[data-v="supply"] [data-nav="med"]{display:none}
+.hdr-join{display:none!important}
+body[data-v="med"] .hdr-join.med,body[data-v="supply"] .hdr-join.sp{display:inline-flex!important}
+.askbar{display:none!important}
+.home1{position:relative;min-height:calc(100vh - 172px);min-height:calc(100dvh - 172px);display:flex;align-items:center;overflow:hidden;background:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(160deg,#e6f0fd,#cfe2fb 55%,#e9f4dc)}
+.home1 #heroNet{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.home1 .wrap{position:relative;width:100%;text-align:center;padding-block:40px 44px;display:flex;flex-direction:column;align-items:center}
+.home1 .eyebrow{color:var(--blue);font-weight:500}
+.home1 h1{font-size:clamp(30px,4.4vw,52px);line-height:1.25;color:var(--navy);margin-top:14px;letter-spacing:.03em}
+.home1 h1 em{font-style:normal;color:var(--blue)}
+.home1 .hero-slogan{justify-content:center}
+.home1 .lead{margin-top:16px;color:var(--sub);font-size:16px;max-width:40em}
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:24px;margin-top:34px;justify-content:center;width:100%}
+.entry{position:relative;display:flex;align-items:center;gap:16px;text-align:left;background:#fff;border:2px solid transparent;border-radius:16px;padding:22px 24px;box-shadow:0 14px 34px rgba(31,79,158,.14);transition:transform .18s,border-color .18s,box-shadow .18s}
+.entry:hover,.entry:focus-visible{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 20px 40px rgba(31,79,158,.2)}
+.entry.sp:hover,.entry.sp:focus-visible{border-color:var(--green)}
+.entry .ei{flex:0 0 56px;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--blue)}
+.entry.sp .ei{background:var(--green)}
+.entry b{display:block;font-size:20px;color:var(--ink)}
+.entry small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.entry .go{margin-left:auto;font-size:22px;color:var(--blue)}
+.entry.sp .go{color:var(--green)}
+.entry .tip{position:absolute;left:50%;top:calc(100% + 12px);transform:translate(-50%,4px);width:300px;max-width:80vw;background:var(--ink);color:#fff;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.65;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5;text-align:left}
+.entry .tip::before{content:"";position:absolute;left:50%;top:-6px;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.entry:hover .tip,.entry:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.home1 .sig{margin-top:40px;font-size:13px;color:var(--sub)}
+.home1 .sig b{color:var(--navy);font-weight:500}
+@media (hover:none),(max-width:640px){.entry{flex-wrap:wrap}.entry .tip{position:static;transform:none;opacity:1;width:100%;max-width:none;background:var(--ground);color:var(--sub);padding:10px 12px;margin-top:4px}.entry .tip::before{display:none}}
+@media (max-width:640px){.entries{grid-template-columns:1fr}.home1{min-height:auto}}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gg-col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;min-width:0}
+.gg-col h3{font-size:19px;color:var(--navy);display:flex;align-items:center;gap:10px}
+.gg-col h3 i{font-style:normal;font-size:12px;font-weight:500;border-radius:999px;padding:2px 10px;background:var(--blue-soft);color:var(--blue)}
+.gg-col.give h3 i{background:#eef6e2;color:#5f9a1c}
+.gg-col ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+.gg-col li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.gg-col li .n{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 13px var(--f-num);background:var(--blue-soft);color:var(--blue)}
+.gg-col.give li .n{background:#eef6e2;color:#5f9a1c}
+.gg-col li b{display:block;font-size:15px}
+.gg-col li span{font-size:13.5px;color:var(--sub)}
+.gg-note{margin-top:16px;font-size:13px;color:var(--sub);text-align:center}
+@media (max-width:860px){.gg{grid-template-columns:1fr}}
+
+</style>
 <title>非公医疗AI平台 微医色调版</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -879,6 +1013,446 @@ footer.site{background:#2a3442}
   .role-switch a{flex:1;justify-content:center;padding:8px 6px;font-size:13.5px}
   .pb-links{flex-direction:column;gap:8px}
 }
+/* ===== v7 页头：细长导航条 ===== */
+.masthead,header.navbar.site{display:none!important}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:70;height:64px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(31,79,158,.08)}
+.topbar .tb{height:64px;display:flex;align-items:center;gap:28px}
+.tb-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tb-brand svg{width:32px;height:32px}
+.tb-brand b{display:block;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:.02em;line-height:1.15}
+.tb-brand small{display:block;font-size:11px;color:var(--sub);letter-spacing:.08em;line-height:1.2}
+.tb-nav{display:flex;align-items:center;gap:4px;height:100%}
+.tb-nav a{white-space:nowrap;position:relative;height:100%;display:flex;align-items:center;padding:0 14px;font-size:15px;color:var(--sub);transition:color .15s}
+.tb-nav a:hover{color:var(--ink)}
+.tb-nav a.on{color:var(--ink);font-weight:600}
+.tb-nav a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:var(--blue)}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.tb-date{display:none;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px;background:rgba(255,255,255,.06)}
+.tb-date i{width:7px;height:7px;border-radius:50%;background:#8be04e;box-shadow:0 0 0 4px rgba(139,224,78,.18)}
+.tb-cta{height:38px;padding:0 18px;border-radius:999px;background:var(--green);color:#fff;font-size:14px;font-weight:500;align-items:center;gap:6px}
+.tb-cta:hover{background:var(--green-d)}
+body[data-v="home"] .topbar{position:absolute;left:0;right:0;background:transparent;border-bottom-color:rgba(255,255,255,.1);backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-v="home"] .tb-brand b{color:#fff}
+body[data-v="home"] .tb-brand small{color:rgba(255,255,255,.65)}
+body[data-v="home"] .tb-nav{display:none}
+body[data-v="home"] .tb-date{display:inline-flex}
+/* 角色页 banner：与首页同一视觉语言 */
+.pbanner{background:radial-gradient(700px 300px at 85% 10%,rgba(56,140,255,.4),transparent 65%),linear-gradient(150deg,#06143a 0%,#0b2a6e 55%,#1250b8 100%);color:#fff;position:relative;overflow:hidden}
+.pbanner::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/44px 44px;mask-image:linear-gradient(90deg,transparent,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%)}
+body[data-v="supply"] .pbanner{background:radial-gradient(700px 300px at 85% 10%,rgba(122,185,40,.35),transparent 65%),linear-gradient(150deg,#06143a 0%,#0b2a6e 55%,#1250b8 100%)}
+.pbanner .wrap{padding-block:52px 56px}
+.pbanner h1{color:#fff;text-shadow:0 6px 30px rgba(0,10,40,.35);font-size:36px}
+.pbanner p{color:rgba(228,236,255,.78)}
+.pbanner .crumb{color:rgba(228,236,255,.6)}.pbanner .crumb a:hover{color:#fff}
+.pbanner .pb-links a{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--green);color:#fff;font-weight:500}
+.pbanner .pb-links a:hover{background:var(--green-d)}
+
+/* ===== v7 首屏 ===== */
+.hx{position:relative;min-height:100vh;min-height:100dvh;color:#fff;overflow:hidden;background:
+ radial-gradient(900px 520px at 78% 30%,rgba(56,140,255,.35),transparent 65%),
+ radial-gradient(700px 480px at 8% 95%,rgba(122,185,40,.22),transparent 60%),
+ linear-gradient(150deg,#06143a 0%,#0b2a6e 48%,#1250b8 100%);display:flex;flex-direction:column}
+.hx::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px;mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%)}
+.hx #heroNet{position:absolute;inset:0;width:100%;height:100%;opacity:.45;mask-image:radial-gradient(ellipse at 60% 45%,#000 45%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 60% 45%,#000 45%,transparent 85%);mix-blend-mode:normal}
+.hx-main{position:relative;flex:1;display:flex;align-items:center;padding-top:76px}
+.hx-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;width:100%}
+.hx-grid>*{min-width:0}
+.hx-pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.06em;color:#cfe0ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px 6px 8px}
+.hx-pill b{font-weight:600;color:#06143a;background:#8be04e;border-radius:999px;padding:1px 9px;font-size:12px;letter-spacing:.02em}
+.hx h1{margin-top:22px;font-size:clamp(34px,4.1vw,56px);line-height:1.18;font-weight:700;letter-spacing:.02em;text-shadow:0 6px 30px rgba(0,10,40,.35)}
+.hx h1 em{font-style:normal;background:linear-gradient(90deg,#7fd0ff,#9be35a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hx-chips span{font-size:13.5px;letter-spacing:.08em;color:#e4ecff;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:4px 12px;background:rgba(255,255,255,.04)}
+.hx-lead{margin-top:18px;font-size:16px;line-height:1.8;color:rgba(228,236,255,.78);max-width:31em}
+.hx-entries{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;max-width:600px}
+.hx-entry{position:relative;display:flex;flex-direction:column;gap:14px;padding:20px 20px 18px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .22s,background .22s,border-color .22s,box-shadow .22s;color:#fff}
+.hx-entry:hover,.hx-entry:focus-visible{transform:translateY(-4px);background:#fff;border-color:#fff;box-shadow:0 24px 50px rgba(0,10,40,.45);color:var(--ink);outline:none}
+.hx-entry .top{display:flex;align-items:center;justify-content:space-between}
+.hx-entry .ei{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#9be35a,#5f9a1c);box-shadow:0 8px 20px rgba(122,185,40,.35)}
+.hx-entry.med .ei{background:linear-gradient(135deg,#6fb4ff,#2b62d9);box-shadow:0 8px 20px rgba(59,125,221,.4)}
+.hx-entry .arr{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);transition:all .22s}
+.hx-entry:hover .arr,.hx-entry:focus-visible .arr{background:var(--green);border-color:var(--green);color:#fff;transform:translateX(3px)}
+.hx-entry.med:hover .arr,.hx-entry.med:focus-visible .arr{background:var(--blue);border-color:var(--blue)}
+.hx-entry b{font-size:21px;font-weight:700;letter-spacing:.02em}
+.hx-entry small{display:block;font-size:13px;opacity:.7;margin-top:2px}
+.hx-pop{position:absolute;left:0;right:0;bottom:calc(100% + 14px);background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 24px 50px rgba(0,10,40,.4);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:6}
+.hx-pop::after{content:"";position:absolute;left:32px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.hx-entry:hover .hx-pop,.hx-entry:focus-visible .hx-pop{opacity:1;transform:none}
+.hx-pop h5{margin:0;font-size:12px;letter-spacing:.1em;color:#5f9a1c;font-weight:600}
+.hx-entry.med .hx-pop h5{color:var(--blue)}
+.hx-pop p{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.6}
+.hx-pop ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.hx-pop li{display:flex;gap:8px;font-size:13.5px;line-height:1.5}
+.hx-pop li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;margin-top:7px;background:#7ab928}
+.hx-entry.med .hx-pop li::before{background:var(--blue)}
+/* 示意图 */
+.hub{position:relative;width:100%;max-width:580px;justify-self:end}
+.hub svg{display:block;width:100%;height:auto;overflow:visible}
+.hub .ring{transform-origin:290px 230px;animation:hubPulse 3.2s ease-out infinite}
+.hub .ring.r2{animation-delay:1.6s}
+@keyframes hubPulse{0%{transform:scale(.85);opacity:.55}100%{transform:scale(1.55);opacity:0}}
+.hub .orbit{transform-origin:290px 230px;animation:hubSpin 40s linear infinite}
+@keyframes hubSpin{to{transform:rotate(360deg)}}
+.hub .flow{stroke-dasharray:4 7;animation:hubDash 1.6s linear infinite}
+@keyframes hubDash{to{stroke-dashoffset:-22}}
+/* 数据条 */
+.hx-foot{position:relative;padding-bottom:26px}
+.hx-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hx-stat{padding:18px 24px;border-left:1px solid rgba(255,255,255,.1);min-width:0}
+.hx-stat:first-child{border-left:0}
+.hx-stat .v{font-family:var(--f-num);font-size:30px;font-weight:700;line-height:1.1;color:#fff}
+.hx-stat .v small{font-family:var(--f-body);font-size:14px;font-weight:500;margin-left:4px;color:rgba(228,236,255,.75)}
+.hx-stat .k{font-size:13px;color:rgba(228,236,255,.65);margin-top:4px}
+.hx-sig{margin-top:16px;display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;font-size:13px;color:rgba(228,236,255,.6)}
+.hx-sig b{color:rgba(255,255,255,.88);font-weight:500;margin-right:8px}
+@media (max-width:1080px){.hx-grid{grid-template-columns:1fr}.hub{justify-self:center;max-width:520px}.hx-main{padding-block:96px 32px}}
+@media (max-width:860px){.hx-stats{grid-template-columns:1fr 1fr}.hx-stat:nth-child(3){border-left:0}.hx-stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}}
+@media (max-width:640px){
+  .topbar,.topbar .tb{height:56px}.topbar .tb{gap:10px}
+  .tb-brand small{display:none}.tb-brand b{font-size:16px}
+  .tb-nav a{padding:0 8px;font-size:14px}.tb-nav a.on::after{left:8px;right:8px}
+  .topbar .tb-cta,body[data-v] .topbar .hdr-join{display:none!important}.tb-nav a{white-space:nowrap}.pbanner h1{font-size:26px;line-height:1.35}.pbanner .wrap{padding-block:36px 40px}.pbanner .pb-links{align-items:flex-start}.tb-date{font-size:12px;padding:4px 10px}
+  .m-tabbar{display:none!important}#site{padding-bottom:0!important}
+  .hx-main{padding-block:84px 24px}
+  .hx h1{font-size:31px}
+  .hx-entries{grid-template-columns:1fr}
+  .hx-pop{position:static;opacity:1;transform:none;box-shadow:none;background:rgba(255,255,255,.08);color:#fff;margin-top:2px;padding:12px 14px;pointer-events:auto}
+  .hx-pop::after{display:none}.hx-pop h5{display:none}.hx-pop p{color:rgba(228,236,255,.75);margin:0}.hx-pop ul{display:none}
+  .hx-entry:hover .hx-pop{background:var(--ground)}.hx-entry:hover .hx-pop p{color:var(--sub)}
+  .hub{max-width:100%}
+  .hx-stat{padding:14px 16px}.hx-stat .v{font-size:24px}
+}
+@media (hover:none) and (min-width:641px){.hx-pop{position:static;opacity:1;transform:none;box-shadow:none;margin-top:2px}.hx-pop::after{display:none}}
+@media (min-width:1081px) and (max-height:820px){.hx-main{padding-top:80px;padding-bottom:18px}.hx h1{font-size:42px;margin-top:14px}.hx-chips{margin-top:14px}.hx-lead{margin-top:12px;font-size:15px}.hx-entries{margin-top:20px}.hx-entry{padding:15px 18px;gap:10px}.hx-entry .ei{width:42px;height:42px}.hub{max-width:480px}.hx-stat{padding:12px 22px}.hx-stat .v{font-size:25px}.hx-sig{margin-top:10px}.hx-foot{padding-bottom:14px}}
+@media (prefers-reduced-motion:reduce){.hub .ring,.hub .orbit,.hub .flow{animation:none}}
+
+
+/* ===================== v8 支付宝式结构 · 微医色系 ===================== */
+.topbar{display:none!important}
+/* ---- 门户 ---- */
+.portal{position:relative;height:calc(100vh - 96px);height:calc(100dvh - 96px);min-height:600px;overflow:hidden;color:#fff;
+ background:linear-gradient(180deg,#123f8c 0%,#2a66c6 38%,#5d9be6 62%,#a9d0f7 78%,#e3f1ff 86%)}
+.portal .scene{position:absolute;inset:0;width:100%;height:100%}
+.portal #heroNet{position:absolute;left:0;right:0;top:0;height:60%;width:100%;opacity:.35;mask-image:radial-gradient(ellipse 60% 85% at 50% 0%,#000 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 60% 85% at 50% 0%,#000 35%,transparent 100%)}
+.p-top{position:absolute;left:0;right:0;top:0;z-index:3}
+.p-top .wrap{max-width:1360px;height:76px;display:flex;align-items:center;justify-content:space-between}
+.p-brand{display:flex;align-items:center;gap:10px;color:#fff}
+.p-brand svg{width:34px;height:34px}
+.p-brand b{font-size:18px;letter-spacing:.04em}
+.p-brand i{font-style:normal;font-size:11px;border:1px solid rgba(255,255,255,.55);border-radius:3px;padding:0 5px;line-height:17px;margin-left:4px;opacity:.85}
+.p-top .r{font-size:13.5px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:8px}
+.p-top .r b{color:#fff;font-weight:600}
+.p-top .r i{width:7px;height:7px;border-radius:50%;background:#9be35a;box-shadow:0 0 0 4px rgba(155,227,90,.25)}
+.p-center{position:absolute;left:0;right:0;top:25%;z-index:3;text-align:center;padding:0 16px}
+.p-slogan{font-size:clamp(36px,5.2vw,74px);font-weight:700;letter-spacing:.16em;line-height:1.2;text-shadow:0 8px 40px rgba(6,30,80,.45);margin:0}
+.p-slogan em{font-style:normal;color:#c9f29b}
+.p-sub{margin-top:18px;font-size:clamp(15px,1.4vw,19px);letter-spacing:.42em;color:rgba(255,255,255,.88);text-indent:.42em}
+.p-roles{margin-top:44px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.p-role{position:relative;display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px 0 22px;border-radius:6px;background:var(--blue);color:#fff;font-size:18px;font-weight:600;letter-spacing:.06em;box-shadow:0 10px 28px rgba(10,40,100,.35);transition:transform .18s,background .18s,box-shadow .18s}
+.p-role.sp{background:var(--green)}
+.p-role .ri{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);display:grid;place-items:center}
+.p-role .ra{opacity:.0;margin-left:-6px;transition:opacity .18s,margin .18s}
+.p-role:hover,.p-role:focus-visible{transform:translateY(-3px);background:#2f6fd0;box-shadow:0 16px 36px rgba(10,40,100,.45);outline:none}
+.p-role.sp:hover,.p-role.sp:focus-visible{background:var(--green-d)}
+.p-role:hover .ra,.p-role:focus-visible .ra{opacity:1;margin-left:0}
+.p-tip{position:absolute;top:calc(100% + 14px);left:50%;width:300px;transform:translate(-50%,6px);background:#fff;color:var(--ink);border-radius:10px;padding:14px 16px;text-align:left;font-size:13.5px;font-weight:400;letter-spacing:0;line-height:1.65;box-shadow:0 18px 40px rgba(10,40,100,.3);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}
+.p-tip::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.p-tip b{display:block;font-size:14px;color:var(--blue);margin-bottom:4px}
+.p-role.sp .p-tip b{color:var(--green-d)}
+.p-tip span{color:var(--sub)}
+.p-role:hover .p-tip,.p-role:focus-visible .p-tip{opacity:1;transform:translate(-50%,0)}
+.p-guide{margin:0;font-size:12.5px;color:#666}
+.p-foot{height:96px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12.5px;color:#555;text-align:center;padding:0 16px}
+.p-foot nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:8px}
+.p-foot nav a,.p-foot nav span{padding:0 9px;border-left:1px solid #ccc;line-height:1}
+.p-foot nav>:first-child{border-left:0}
+.p-foot nav a:hover{color:var(--blue)}
+.p-foot small{font-size:12px;color:#888}
+/* ---- 子站页头 ---- */
+.sh{display:none;position:sticky;top:0;z-index:70;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 4px 16px rgba(20,50,100,.05)}
+body:not([data-v="home"]) .sh{display:block}
+.sh .in{max-width:1360px;margin:0 auto;height:60px;display:flex;align-items:stretch;padding-left:24px}
+.sh-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;color:var(--ink)}
+.sh-brand svg{width:28px;height:28px}
+.sh-brand b{font-size:16px;font-weight:700;color:var(--blue);letter-spacing:.02em}
+.sh-brand .sep{width:1px;height:18px;background:#d5dbe5;margin:0 4px}
+.sh-brand .site{font-size:17px;color:var(--ink)}
+.sh-nav{display:flex;align-items:stretch;margin-left:44px;gap:4px}
+.sh-nav a{position:relative;display:flex;align-items:center;padding:0 18px;font-size:15.5px;color:#333;white-space:nowrap}
+.sh-nav a:hover{color:var(--blue)}
+.sh-nav a.on{color:var(--blue)}
+.sh-nav a.on::after{content:"";position:absolute;left:50%;bottom:10px;width:30px;height:3px;border-radius:2px;background:var(--blue);transform:translateX(-50%)}
+.sh-r{margin-left:auto;display:flex;align-items:stretch}
+.sh-swap{display:flex;align-items:center;gap:6px;padding:0 22px;font-size:14px;color:var(--sub);border-left:1px solid #edf0f5}
+.sh-swap:hover{color:var(--blue)}
+.sh-join{display:flex;align-items:center;padding:0 34px;background:var(--blue);color:#fff;font-size:15.5px;letter-spacing:.04em}
+.sh-join:hover{background:#2f6fd0}
+.sh [data-for]{display:none!important}
+body[data-v="supply"] .sh [data-for="sp"],body:not([data-v="supply"]) .sh [data-for="med"]{display:flex!important}
+/* ---- 轮播 ---- */
+.bn{position:relative;height:500px;overflow:hidden;color:#fff;background:#1f4f9e}
+.bn-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s;pointer-events:none}
+.bn-slide.on{opacity:1;pointer-events:auto}
+.bn-slide .bg{position:absolute;inset:0}
+.bn-slide .waves{position:absolute;inset:0;width:100%;height:100%}
+.bn-slide .wrap{position:relative;height:calc(100% - 140px);display:flex;align-items:center;justify-content:space-between;gap:40px}
+.bn-copy{max-width:600px}
+.bn-copy h2{font-size:46px;font-weight:700;letter-spacing:.04em;line-height:1.25;text-shadow:0 6px 24px rgba(5,25,70,.35)}
+.bn-copy p{margin-top:14px;font-size:19px;color:rgba(255,255,255,.88);line-height:1.6}
+.bn-copy .btn-w{margin-top:30px;display:inline-flex;align-items:center;justify-content:center;height:52px;min-width:150px;padding:0 28px;background:#fff;color:var(--blue);font-size:16px;font-weight:600;border-radius:4px;box-shadow:0 8px 20px rgba(5,25,70,.2);transition:transform .15s}
+.bn-copy .btn-w:hover{transform:translateY(-2px)}
+.bn-art{flex-shrink:0;width:400px;filter:drop-shadow(0 24px 40px rgba(5,25,70,.35));transform:translateY(8px);transition:transform .9s}
+.bn-slide.on .bn-art{transform:none}
+.bn-art svg{display:block;width:100%;height:auto}
+.bn-bar{position:absolute;left:0;right:0;bottom:44px;height:96px;background:linear-gradient(180deg,rgba(8,32,80,.25),rgba(8,32,80,.55));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:3}
+.bn-bar .wrap{height:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+.bn-bar button{position:relative;text-align:center;color:#fff;padding:14px 12px;min-width:0;transition:background .2s}
+.bn-bar button b{display:block;font-size:17px;font-weight:600;letter-spacing:.03em}
+.bn-bar button span{display:block;font-size:13px;color:rgba(255,255,255,.75);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn-bar button:hover{background:rgba(255,255,255,.08)}
+.bn-bar button.on{background:rgba(255,255,255,.16)}
+.bn-bar button::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:#9be35a}
+.bn-bar button.on::before{animation:bnProg 5.5s linear forwards}
+.bn.paused .bn-bar button.on::before{animation-play-state:paused}
+@keyframes bnProg{to{width:100%}}
+.bn-notice{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(6,26,66,.72);z-index:3;font-size:14px}
+.bn-notice .wrap{height:100%;display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.9)}
+.bn-notice b{color:#fff;font-weight:600;flex-shrink:0}
+.bn-notice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---- 区块标题 ---- */
+.s8{padding:84px 0;background:#fff}
+.s8.alt{background:var(--ground)}
+.s8 h2.ct{text-align:center;font-size:34px;font-weight:700;color:var(--ink);letter-spacing:.04em}
+.s8 p.cs{text-align:center;color:var(--sub);font-size:15.5px;margin-top:10px}
+/* 图标卡 */
+.ic4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.ic4 .c{position:relative;background:#fff;border:1px solid #e8edf4;border-radius:8px;padding:44px 26px 36px;text-align:center;transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden}
+.s8.alt .ic4 .c{border-color:#fff}
+.ic4 .c::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--blue);transform:scaleX(0);transition:transform .25s}
+.ic4 .c:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(31,79,158,.12)}
+.ic4 .c:hover::before{transform:none}
+.ic4 .ico{width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:var(--blue-soft)}
+.ic4 .ico svg{width:38px;height:38px}
+.ic4 h3{margin-top:24px;font-size:21px;font-weight:600;color:var(--ink)}
+.ic4 p{margin-top:12px;font-size:14px;line-height:1.75;color:var(--sub)}
+.ic4 .tags{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.ic4 .tags span{font-size:12px;color:var(--blue);background:var(--blue-soft);border-radius:3px;padding:2px 8px}
+/* 图片卡 */
+.im4{display:grid;grid-template-columns:1fr 1fr;margin-top:48px;border-radius:8px;overflow:hidden;box-shadow:0 20px 50px rgba(31,79,158,.12)}
+.im4 .c{position:relative;height:270px;display:flex;flex-direction:column;justify-content:center;padding:0 48px;color:#fff;overflow:hidden}
+.im4 .c .art{position:absolute;right:-50px;top:50%;width:260px;height:260px;transform:translateY(-50%);opacity:.16;transition:transform .5s,opacity .3s}
+.im4 .c:hover .art{transform:translateY(-50%) scale(1.08) rotate(-4deg);opacity:.32}
+.im4 .c::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,24,60,.35),transparent 70%);pointer-events:none}
+.im4 h3{position:relative;z-index:1;font-size:30px;font-weight:700;letter-spacing:.04em}
+.im4 p{position:relative;z-index:1;margin-top:14px;font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.88);max-width:25em}
+.im4 .c:nth-child(1){background:radial-gradient(420px 260px at 85% 30%,rgba(120,180,255,.5),transparent 70%),linear-gradient(135deg,#183f84,#2c66c4)}
+.im4 .c:nth-child(2){background:radial-gradient(420px 260px at 85% 30%,rgba(155,227,90,.45),transparent 70%),linear-gradient(135deg,#1f4f9e,#3b7ddd)}
+.im4 .c:nth-child(3){background:radial-gradient(420px 260px at 85% 30%,rgba(155,227,90,.35),transparent 70%),linear-gradient(135deg,#2f6a2c,#5f9a1c 55%,#7ab928)}
+.im4 .c:nth-child(4){background:radial-gradient(420px 260px at 85% 30%,rgba(140,200,255,.5),transparent 70%),linear-gradient(135deg,#123a7a,#1f4f9e)}
+/* 原有区块统一风格 */
+.view[data-view="med"] .sec-head,.view[data-view="supply"] .sec-head{border-bottom:0;justify-content:center;text-align:center}
+.view[data-view="med"] .sec-head .kicker,.view[data-view="supply"] .sec-head .kicker{display:none}
+.view[data-view="med"] .sec-head h2,.view[data-view="supply"] .sec-head h2{font-size:34px;color:var(--ink);letter-spacing:.04em}
+.view[data-view="med"] .sec-head p,.view[data-view="supply"] .sec-head p{margin-inline:auto}
+.view[data-view="med"] section.blk,.view[data-view="supply"] section.blk{padding-block:84px}
+.view[data-view="med"] section.blk:not(.alt),.view[data-view="supply"] section.blk:not(.alt){background:#fff}
+.view[data-view="med"] section.blk.alt,.view[data-view="supply"] section.blk.alt{background:var(--ground)}
+/* ---- 页脚 ---- */
+footer.site.f8{background:var(--ground);color:var(--sub);border-top:1px solid #e6ebf2}
+footer.site.f8 .cols{max-width:1200px;margin:0 auto;padding:56px var(--gut) 40px;display:grid;grid-template-columns:repeat(4,1fr) 1.1fr;gap:28px}
+footer.site.f8 h4{color:#4a5568;font-size:17px;font-weight:500;margin:0 0 22px}
+footer.site.f8 .fl{display:grid;gap:14px;font-size:14px;color:#8a96a8}
+footer.site.f8 .fl a:hover{color:var(--blue)}
+footer.site.f8 .mob{border-left:1px solid #dfe5ee;padding-left:36px;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+footer.site.f8 .mob .box{width:118px;height:118px;border-radius:10px;background:#fff;border:1px solid #e3e8f0;display:grid;place-items:center;color:var(--blue)}
+footer.site.f8 .mob .box svg{width:52px;height:52px}
+footer.site.f8 .mob small{margin-top:12px;font-size:13px;color:#8a96a8}
+footer.site.f8 .btm{text-align:center;font-size:12.5px;color:#9aa5b5;padding:22px var(--gut) 28px;line-height:2;border-top:1px solid #e6ebf2}
+footer.site.f8 .btm nav{display:flex;justify-content:center;flex-wrap:wrap}
+footer.site.f8 .btm nav>*{padding:0 14px;border-left:1px solid #cfd6e0;line-height:1}
+footer.site.f8 .btm nav>:first-child{border-left:0}
+footer.site.f8 .btm a:hover{color:var(--blue)}
+/* ---- 响应式 ---- */
+@media (max-width:1180px){.sh-nav a{padding:0 12px;font-size:15px}.sh-nav{margin-left:24px}body[data-v] .sh .sh-swap{display:none!important}.bn-art{width:360px}}
+@media (max-width:980px){.sh-nav{display:none}.bn-art{display:none}.ic4{grid-template-columns:1fr 1fr}footer.site.f8 .cols{grid-template-columns:1fr 1fr}footer.site.f8 .mob{display:none}}
+@media (max-width:640px){
+  #site{padding-bottom:0!important}
+  .portal{height:calc(100dvh - 130px);min-height:540px}
+  .p-top .wrap{height:60px}.p-brand b{font-size:16px}.p-brand i{display:none}
+  .p-top .r span{display:none}
+  .p-center{top:19%}
+  .p-slogan{letter-spacing:.08em;font-size:34px}
+  .p-sub{letter-spacing:.2em;text-indent:.2em;font-size:14px}
+  .p-roles{flex-direction:column;align-items:stretch;gap:14px;margin-top:36px;padding:0 12px}
+  .p-role{justify-content:flex-start;height:58px}
+  .p-role .ra{opacity:1;margin-left:auto}
+  .p-tip{display:none}
+  .p-guide{font-size:11.5px;line-height:1.6}
+  .p-foot{height:130px}
+  .sh .in{height:54px;padding-left:16px}
+  .sh-brand>b,.sh-brand .sep{display:none}.sh-brand .site{font-size:16px;font-weight:600}
+  .sh-nav{display:flex;position:absolute;left:0;right:0;top:54px;height:44px;margin:0;background:#fff;border-top:1px solid #eef1f5;overflow-x:auto;scrollbar-width:none;padding:0 6px;box-shadow:0 4px 10px rgba(20,50,100,.05)}
+  .sh-nav::-webkit-scrollbar{display:none}
+  .sh-nav a{font-size:14px;padding:0 12px}.sh-nav a.on::after{bottom:4px;width:22px}
+  .sh{margin-bottom:44px}
+  .sh-join{padding:0 18px;font-size:14px;white-space:nowrap}
+  body[data-v] .sh .sh-swap{display:none!important}
+  .bn{height:420px}
+  .bn-slide .wrap{height:calc(100% - 118px);align-items:flex-start;padding-top:44px}
+  .bn-copy h2{font-size:28px}.bn-copy p{font-size:15px}.bn-copy .btn-w{height:44px;margin-top:22px;font-size:15px}
+  .bn-bar{bottom:38px;height:80px}
+  .bn-bar .wrap{padding:0;overflow-x:auto;grid-template-columns:repeat(4,44%);scrollbar-width:none}
+  .bn-bar .wrap::-webkit-scrollbar{display:none}
+  .bn-bar button b{font-size:14.5px}.bn-bar button span{font-size:12px}
+  .bn-notice{height:38px;font-size:12.5px}
+  .s8,.view[data-view="med"] section.blk,.view[data-view="supply"] section.blk{padding-block:52px}
+  .s8 h2.ct,.view[data-view="med"] .sec-head h2,.view[data-view="supply"] .sec-head h2{font-size:24px}
+  .ic4{gap:12px;margin-top:28px}.ic4 .c{padding:26px 12px 22px}.ic4 .ico{width:56px;height:56px}.ic4 .ico svg{width:28px;height:28px}.ic4 h3{font-size:17px;margin-top:14px}.ic4 p{font-size:13px}.ic4 .tags{display:none}
+  .im4{grid-template-columns:1fr;margin-top:28px}.im4 .c{height:200px;padding:0 24px}.im4 h3{font-size:23px}.im4 p{font-size:13.5px}.im4 .c .art{width:200px;height:200px}
+  footer.site.f8 .cols{padding:36px var(--gut) 20px;gap:24px}
+  footer.site.f8 h4{font-size:15px;margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){.bn-slide{transition:none}.bn-bar button.on::before{animation:none;width:100%}}
+
+
+/* ===================== v9 白底清爽版 ===================== */
+.sh,.portal,.p-foot{display:none!important}
+body{background:#fff}
+/* 门户 */
+.pw{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.pw::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(59,125,221,.10),rgba(59,125,221,0) 70%)}
+.pw::after{content:"";position:absolute;width:620px;height:620px;left:-260px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(122,185,40,.10),rgba(122,185,40,0) 70%)}
+.pw #heroNet{position:absolute;inset:0;width:100%;height:100%;opacity:.28;mask-image:radial-gradient(ellipse 45% 55% at 82% 18%,#000,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 45% 55% at 82% 18%,#000,transparent 80%)}
+.pw-top{position:relative;z-index:2}
+.pw-top .wrap{height:72px;display:flex;align-items:center;justify-content:space-between}
+.pw-brand{display:flex;align-items:center;gap:10px}
+.pw-brand svg{width:32px;height:32px}
+.pw-brand b{font-size:17px;color:var(--ink);letter-spacing:.02em}
+.pw-top .r{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sub)}
+.pw-top .r i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(122,185,40,.15)}
+.pw-main{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 16px 40px}
+.pw-tag{display:inline-block;font-size:13px;letter-spacing:.12em;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:5px 16px}
+.pw h1{margin-top:26px;font-size:clamp(32px,4.2vw,54px);font-weight:700;color:var(--ink);letter-spacing:.06em;line-height:1.3}
+.pw h1 em{font-style:normal;color:var(--blue)}
+.pw-sub{margin-top:16px;font-size:16px;color:var(--sub);letter-spacing:.3em;text-indent:.3em}
+.pw-roles{margin-top:56px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.pw-role{position:relative;width:320px;display:flex;align-items:center;gap:16px;padding:22px 22px;text-align:left;background:#fff;border:1px solid #e3e9f1;border-radius:14px;box-shadow:0 4px 14px rgba(31,79,158,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+.pw-role .ri{flex-shrink:0;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:var(--green-d);background:#eef7e3}
+.pw-role.med .ri{color:var(--blue);background:var(--blue-soft)}
+.pw-role b{display:block;font-size:19px;color:var(--ink);letter-spacing:.02em}
+.pw-role small{display:block;font-size:13px;color:var(--sub);margin-top:3px}
+.pw-role .ra{margin-left:auto;color:#b5c0cf;transition:color .2s,transform .2s}
+.pw-role:hover,.pw-role:focus-visible{transform:translateY(-4px);border-color:var(--green);box-shadow:0 18px 36px rgba(31,79,158,.10);outline:none}
+.pw-role.med:hover,.pw-role.med:focus-visible{border-color:var(--blue)}
+.pw-role:hover .ra,.pw-role:focus-visible .ra{color:var(--green);transform:translateX(3px)}
+.pw-role.med:hover .ra,.pw-role.med:focus-visible .ra{color:var(--blue)}
+.pw-tip{position:absolute;left:0;right:0;top:calc(100% + 12px);background:#fff;border:1px solid #e3e9f1;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.7;color:var(--sub);box-shadow:0 14px 30px rgba(31,79,158,.10);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:4}
+.pw-tip::before{content:"";position:absolute;top:-7px;left:38px;width:12px;height:12px;background:#fff;border-left:1px solid #e3e9f1;border-top:1px solid #e3e9f1;transform:rotate(45deg)}
+.pw-role:hover .pw-tip,.pw-role:focus-visible .pw-tip{opacity:1;transform:none}
+.pw-foot{position:relative;z-index:2;text-align:center;font-size:12.5px;color:#98a3b3;padding:0 16px 26px;line-height:1.9}
+.pw-foot b{color:var(--sub);font-weight:500}
+/* 角色页页头 */
+.rh{display:none;position:sticky;top:0;z-index:70;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #edf1f6}
+body:not([data-v="home"]) .rh{display:block}
+.rh .wrap{height:64px;display:flex;align-items:center;gap:36px}
+.rh-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.rh-brand svg{width:28px;height:28px}
+.rh-brand b{font-size:16px;color:var(--ink)}
+.rh-brand .sep{width:1px;height:16px;background:#d9dfe8}
+.rh-brand .site{font-size:15px;color:var(--sub)}
+.rh-nav{display:flex;align-items:center;gap:2px;height:100%}
+.rh-nav a{position:relative;height:100%;display:flex;align-items:center;padding:0 14px;font-size:15px;color:#4a5568;white-space:nowrap}
+.rh-nav a:hover{color:var(--blue)}
+.rh-nav a.on{color:var(--blue);font-weight:500}
+.rh-nav a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--blue);border-radius:2px}
+.rh-r{margin-left:auto;display:flex;align-items:center;gap:18px}
+.rh-swap{font-size:14px;color:var(--sub);align-items:center;gap:6px}
+.rh-swap:hover{color:var(--blue)}
+.rh-join{height:38px;padding:0 20px;border-radius:999px;background:var(--green);color:#fff;font-size:14.5px;align-items:center}
+.rh-join:hover{background:var(--green-d)}
+.rh [data-for]{display:none!important}
+body[data-v="supply"] .rh [data-for="sp"],body:not([data-v="supply"]) .rh [data-for="med"]{display:flex!important}
+/* 角色页首屏 */
+.rhero{padding:76px 0 72px;background:linear-gradient(180deg,#f6f9fd,#fff)}
+.rhero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.rhero .wrap>*{min-width:0}
+.rtag{display:inline-block;font-size:13px;letter-spacing:.08em;border-radius:999px;padding:4px 14px;color:var(--green-d);background:#eef7e3}
+.rhero.med .rtag{color:var(--blue);background:var(--blue-soft)}
+.rhero h1{margin-top:20px;font-size:44px;line-height:1.3;font-weight:700;color:var(--ink);letter-spacing:.03em}
+.rhero h1 em{font-style:normal;color:var(--blue)}
+.rhero p.lead{margin-top:16px;font-size:16.5px;line-height:1.85;color:var(--sub);max-width:30em}
+.rhero .acts{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.b-g{display:inline-flex;align-items:center;height:46px;padding:0 26px;border-radius:999px;background:var(--green);color:#fff;font-size:15.5px;font-weight:500}
+.b-g:hover{background:var(--green-d)}
+.b-o{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:999px;border:1px solid #cfdaea;color:var(--blue);font-size:15.5px;background:#fff}
+.b-o:hover{border-color:var(--blue)}
+.rfacts{margin-top:40px;display:flex;gap:36px;flex-wrap:wrap}
+.rfacts div{font-size:13px;color:var(--sub)}
+.rfacts b{display:block;font-family:var(--f-num);font-size:26px;color:var(--ink);font-weight:700;line-height:1.2}
+.rfacts b small{font-family:var(--f-body);font-size:13px;color:var(--sub);font-weight:500;margin-left:3px}
+.rart{position:relative;justify-self:end;width:100%;max-width:480px}
+.rart::before{content:"";position:absolute;inset:-36px -20px -36px 30px;border-radius:28px;background:linear-gradient(135deg,#eaf2fd,#f2f8ea)}
+.rart .win{position:relative;border-radius:14px;border:1px solid #e3e9f1;box-shadow:0 24px 48px rgba(31,79,158,.12);overflow:hidden;background:#fff}
+.rart svg{display:block;width:100%;height:auto}
+/* 价值 */
+.rv{padding:84px 0;background:#f7f9fc}
+.rv h2,.view[data-view="med"] .sec-head h2,.view[data-view="supply"] .sec-head h2{text-align:center;font-size:30px;font-weight:700;color:var(--ink);letter-spacing:.04em}
+.rv .cs{text-align:center;margin-top:10px;font-size:15px;color:var(--sub)}
+.rv-grid{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.rv-col{border:1px solid #e8edf3;border-radius:14px;padding:30px 32px 26px;background:#fff}
+.rv-col h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:var(--ink)}
+.rv-col h3 i{font-style:normal;font-size:12px;font-weight:500;border-radius:4px;padding:2px 8px;color:var(--blue);background:var(--blue-soft)}
+.rv-col.give h3 i{color:var(--green-d);background:#eef7e3}
+.rv-col ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:20px}
+.rv-col li{display:flex;gap:14px}
+.rv-col li .ico{flex-shrink:0;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--blue);background:var(--blue-soft)}
+.rv-col.give li .ico{color:var(--green-d);background:#eef7e3}
+.rv-col li b{display:block;font-size:15.5px;color:var(--ink);font-weight:600}
+.rv-col li span{display:block;font-size:14px;color:var(--sub);margin-top:3px;line-height:1.65}
+.rv-note{margin-top:22px;text-align:center;font-size:13.5px;color:#8a96a8}
+/* 原有区块：白底 + 极浅灰交替，去掉英文小标 */
+.view[data-view="med"] .sec-head,.view[data-view="supply"] .sec-head{border-bottom:0;justify-content:center;text-align:center}
+.view[data-view="med"] .sec-head .kicker,.view[data-view="supply"] .sec-head .kicker{display:none}
+.view[data-view="med"] .sec-head p,.view[data-view="supply"] .sec-head p{margin-inline:auto}
+.view[data-view="med"] section.blk,.view[data-view="supply"] section.blk{padding-block:80px;background:#fff}
+.view[data-view="med"] section.blk.alt,.view[data-view="supply"] section.blk.alt{background:#f7f9fc}
+.view[data-view="med"] .join-cta,.view[data-view="supply"] .join-cta{background:#f7f9fc;border-color:#e8edf3}
+/* 页脚 */
+footer.site.f9{background:#fff;border-top:1px solid #edf1f6;color:#8a96a8;font-size:13px}
+footer.site.f9 .top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:30px 18px}
+footer.site.f9 .fb{display:flex;align-items:center;gap:10px;color:var(--ink)}
+footer.site.f9 .fb svg{width:26px;height:26px}
+footer.site.f9 .fb b{font-size:15px}
+footer.site.f9 nav{display:flex;gap:22px;flex-wrap:wrap}
+footer.site.f9 nav a:hover{color:var(--blue)}
+footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
+/* 响应式 */
+@media (max-width:1100px){body[data-v] .rh .rh-swap{display:none!important}.rh .wrap{gap:20px}.rh-nav a{padding:0 10px}}
+@media (max-width:900px){.rhero .wrap{grid-template-columns:1fr}.rart{justify-self:center;max-width:440px;margin-top:20px}.rv-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  #site{padding-bottom:0!important}
+  .pw-top .wrap{height:60px}.pw-top .r span{display:none}
+  .pw h1{font-size:30px;letter-spacing:.03em}
+  .pw-sub{font-size:13.5px;letter-spacing:.12em;text-indent:.12em}
+  .pw-roles{margin-top:36px;flex-direction:column;align-items:stretch;gap:14px}
+  .pw-role{width:auto;padding:18px}
+  .pw-tip{display:none}
+  .rh .wrap{height:54px;gap:10px}
+  .rh-brand>b,.rh-brand .sep{display:none}.rh-brand .site{font-size:16px;color:var(--ink);font-weight:600}
+  .rh-nav{position:absolute;left:0;right:0;top:54px;height:44px;background:#fff;border-top:1px solid #f0f3f7;border-bottom:1px solid #edf1f6;overflow-x:auto;scrollbar-width:none;padding:0 6px}
+  .rh-nav::-webkit-scrollbar{display:none}
+  .rh{margin-bottom:44px}
+  .rh-join{height:34px;padding:0 16px;font-size:13.5px}
+  .rhero{padding:40px 0 44px}
+  .rhero h1{font-size:28px}
+  .rhero p.lead{font-size:15px}
+  .rfacts{gap:22px;margin-top:28px}.rfacts b{font-size:21px}
+  .rart{display:none}
+  .rv,.view[data-view="med"] section.blk,.view[data-view="supply"] section.blk{padding-block:48px}
+  .rv h2,.view[data-view="med"] .sec-head h2,.view[data-view="supply"] .sec-head h2{font-size:23px}
+  .rv-grid{margin-top:28px;gap:14px}.rv-col{padding:22px 18px}
+}
+
 </style>
 
 <!-- ======= SVG symbols ======= -->
@@ -907,25 +1481,38 @@ footer.site{background:#2a3442}
 
 <!-- ================= SITE ================= -->
 <div id="site">
+  <header class="rh"><div class="wrap">
+    <a class="rh-brand" href="#home" title="返回平台首页"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b><i class="sep"></i><span class="site" data-for="sp">医疗服务商</span><span class="site" data-for="med">医疗机构</span></a>
+    <nav class="rh-nav" data-for="sp"><a href="#supply" data-go="spValue" data-site="supply">平台价值</a><a href="#supply" data-go="prevSec" data-site="supply">上架体验</a><a href="#supply" data-go="spDemand" data-site="supply">需求广场</a><a href="#supply" data-go="spJoin" data-site="supply">入驻流程</a></nav><nav class="rh-nav" data-for="med"><a href="#med" data-go="medValue" data-site="med">平台价值</a><a href="#med" data-go="matchSec" data-site="med">方案匹配</a><a href="#med" data-go="ptSec" data-site="med">服务商方案</a><a href="#med" data-go="medJoin" data-site="med">入驻流程</a></nav>
+    <div class="rh-r"><a class="rh-swap" data-for="sp" href="#med"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>切换为医疗机构</a><a class="rh-swap" data-for="med" href="#supply"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>切换为医疗服务商</a><a class="rh-join" data-for="sp" href="#join-sp">申请入驻</a><a class="rh-join" data-for="med" href="#join">申请入驻</a></div>
+  </div></header>
+  <header class="sh"><div class="in">
+    <a class="sh-brand" href="#home" title="返回平台门户"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b><i class="sep"></i><span class="site" data-for="sp">医疗服务商平台</span><span class="site" data-for="med">医疗机构服务</span></a>
+    <nav class="sh-nav" data-for="sp" aria-label="子站导航"><a href="#supply" data-go="spTop" data-site="supply">首页</a><a href="#supply" data-go="spOffer" data-site="supply">平台能力</a><a href="#supply" data-go="spGain" data-site="supply">服务商权益</a><a href="#supply" data-go="prevSec" data-site="supply">方案上架</a><a href="#supply" data-go="spDemand" data-site="supply">需求广场</a><a href="#supply" data-go="spJoin" data-site="supply">入驻流程</a></nav><nav class="sh-nav" data-for="med" aria-label="子站导航"><a href="#med" data-go="medTop" data-site="med">首页</a><a href="#med" data-go="medGet" data-site="med">平台服务</a><a href="#med" data-go="matchSec" data-site="med">方案匹配</a><a href="#med" data-go="ptSec" data-site="med">服务商方案</a><a href="#med" data-go="medGive" data-site="med">参与共建</a><a href="#med" data-go="medJoin" data-site="med">入驻流程</a></nav>
+    <div class="sh-r">
+      <a class="sh-swap" data-for="sp" href="#med"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>我是医疗机构</a><a class="sh-swap" data-for="med" href="#supply"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>我是医疗服务商</a>
+      <a class="sh-join" data-for="sp" href="#join-sp">申请入驻</a><a class="sh-join" data-for="med" href="#join">申请入驻</a>
+    </div>
+  </div></header>
+
   <div class="masthead"><div class="wrap">
     <a class="brand" href="#home" aria-label="非公医疗AI平台 首页">
       <svg class="brand-mark"><use href="#logo"/></svg>
-      <span><span class="brand-name">非公医疗AI平台</span><span class="brand-sub">AI PLATFORM FOR NON-GOVERNMENT MEDICAL INSTITUTIONS</span><span class="brand-by">指导单位：中国非公立医疗机构协会 医疗人工智能分会　·　建设运营：微医云</span></span>
+      <span><span class="brand-name">非公医疗AI平台</span><span class="brand-sub">AI PLATFORM FOR NON-GOVERNMENT MEDICAL INSTITUTIONS</span><span class="brand-by">指导单位：中国非公立医疗机构协会人工智能与机器人分会　·　建设运营：微医云</span></span>
     </a>
     <button class="m-menu" id="mMenu" type="button" aria-label="打开菜单"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    <form class="askbar" id="askbar" role="search"><svg width="18" height="18" style="color:#9aa8bb"><use href="#i-chat"/></svg><input id="askq" placeholder="向医生智能体提问，如：种植牙术后牙龈红肿怎么处理" aria-label="向 AI 助手提问"><button type="submit">AI 提问</button></form>
+    <form class="askbar" id="askbar" role="search"><svg width="18" height="18" style="color:#9aa8bb"><use href="#i-scan"/></svg><input id="askq" placeholder="搜索解决方案，如：病历质控、医保风控" aria-label="搜索解决方案"><button type="submit">搜索</button></form>
   </div></div>
   <header class="navbar site"><div class="wrap">
     <nav class="main" id="nav">
       <a href="#home" data-nav="home">首页</a>
-      <a href="#solutions" data-nav="solutions">解决方案</a>
-      <a href="#partners" data-nav="partners">入驻机构</a>
-      <a href="#join" data-nav="join">申请入驻</a>
-      <a href="#org-login" data-nav="org-login">机构登录</a>
+      <a href="#med" data-nav="med">医疗机构</a>
+      <a href="#supply" data-nav="supply">医疗服务商</a>
+      <a href="#org-login" data-nav="org-login" style="display:none">机构登录</a>
     </nav>
     <div class="hdr-actions">
-      <a class="btn btn-line btn-sm" href="#org-login" id="hdrOrg">机构登录</a>
-      <a class="btn btn-primary btn-sm" href="#doctor-login">医生登录</a>
+      <a class="btn btn-line btn-sm" href="#org-login" id="hdrOrg" style="display:none">机构登录</a>
+      <a class="btn btn-primary btn-sm hdr-join med" href="#join">医疗机构入驻申请</a><a class="btn btn-primary btn-sm hdr-join sp" href="#join-sp">医疗服务商入驻申请</a>
     </div>
     <button class="menu-btn" id="menuBtn" aria-label="打开菜单"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div></header>
@@ -933,253 +1520,142 @@ footer.site{background:#2a3442}
   <main>
   <!-- ========== HOME ========== -->
   <div class="view" data-view="home">
-    <section class="hero">
+    <div class="pw">
       <canvas id="heroNet" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <div>
-          <div class="eyebrow"><span class="dot"></span>2026.12.11 正式发布 · 开放式非公 AI 医联体</div>
-          <h1>让每一家非公医疗机构<br>都<em>用得起、用得好</em> AI</h1>
-          <div class="hero-slogan"><span>智能提效</span><span>合规护航</span><span>生态共享</span><span>行业共建</span></div>
-          <p class="lead">协会指导、微医云建设运营。服务机构在平台上架解决方案，非公医疗机构入驻选购，医生直接使用医生智能体与影像辅助解读。</p>
-          <div class="role-ctas" aria-label="按用户类型进入">
-            <button class="role-btn" type="button" data-role="med"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 21V7l8-4 8 4v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v6M9 11h6M3 21h18M10 21v-3h4v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>医疗机构</button>
-            <button class="role-btn" type="button" data-role="sp"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M10.5 12.5v2h3v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>服务机构</button>
-            <button class="role-btn" type="button" data-role="doc"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="7.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 21c.6-4.2 3.6-6.8 7.5-6.8s6.9 2.6 7.5 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15.5v3M10.5 17h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>医生</button>
-          </div>
-          <p class="note">已入驻机构请从「机构登录」进入；医生可个人注册，也可由所属医疗机构开通账号。</p>
+      <div class="pw-top"><div class="wrap">
+        <a class="pw-brand" href="#home"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b></a>
+        <div class="r"><i></i><span>2026.12.11 成都 · </span>平台建设启动</div>
+      </div></div>
+      <div class="pw-main"><div>
+        <span class="pw-tag">非公医疗 AI 公共服务平台</span>
+        <h1>让 AI 走进<em>每一家</em><br>非公医疗机构</h1>
+        <p class="pw-sub">智能提效 · 合规护航 · 生态共享 · 行业共建</p>
+        <div class="pw-roles">
+          <a class="pw-role sp" href="#supply"><span class="ri"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M10.5 12.5v2h3v-2"/></svg></span><span><b>我是医疗服务商</b><small>上架方案 · 对接需求</small></span><span class="ra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            <span class="pw-tip" role="tooltip">AI 技术企业、专科医疗集团、运营服务商、医疗设备企业。方案审核后上架，面向全国非公医疗机构展示。</span></a>
+          <a class="pw-role med" href="#med"><span class="ri"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l8-4 8 4v14"/><path d="M12 8v6M9 11h6M3 21h18M10 21v-3h4v3"/></svg></span><span><b>我是医疗机构</b><small>找方案 · 用服务</small></span><span class="ra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            <span class="pw-tip" role="tooltip">民营医院、专科医院、门诊部、诊所与连锁医疗集团。按专科匹配 AI 方案，入驻后直接对接医疗服务商。</span></a>
         </div>
-        <div class="hero-card" aria-label="医生端 AI 助手示意">
-          <div class="hc-top"><b>医生智能体</b><span class="tag">已认证医师可用</span></div>
-          <div class="hc-body">
-            <div class="bubble-q">种植牙术后 2 周牙龈红肿，常见原因和处理要点？</div>
-            <div class="bubble-a">常见原因包括术区菌斑控制不佳、缝线刺激及早期种植体周黏膜炎<span class="cite">1</span>。处理建议：
-              <ul><li>评估探诊出血与溢脓，必要时拍摄根尖片</li><li>加强局部清洁与含漱，复诊观察</li></ul>
-            </div>
-            <div class="mini-xray"><canvas id="miniPano" width="220" height="168"></canvas><div style="font-size:13px"><b style="display:block">影像辅助 · 口腔全景片</b><span style="color:var(--sub)">已标注 1 处需复核区域，生成结构化解读</span></div></div>
-            <p class="disclaimer">AI 输出仅供医生参考，不构成诊断结论。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="facts"><div class="wrap">
-      <div class="fact"><div class="v">2万<small>余家</small></div><div class="k">协会可触达的全国非公立医疗机构</div></div>
-      <div class="fact"><div class="v">6<small>大专科</small></div><div class="k">口腔 · 医美 · 辅助生殖 · 眼科 · 骨科 · 中医</div></div>
-      <div class="fact"><div class="v">3<small>层架构</small></div><div class="k">公共算力 · 数据要素 · 平台应用</div></div>
-      <div class="fact"><div class="v">4<small>位一体</small></div><div class="k">数据 · 患者 · 学科 · AI 能力闭环</div></div>
-    </div></div>
-
-    <section class="blk" id="roleSec"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">FOR WHOM</div><h2>三类用户，一个平台</h2><p>服务机构提供方案，医疗机构入驻选购，医生直接使用 AI 能力。</p></div></div>
-      <div class="eco-flow" aria-label="平台角色关系">
-        <div class="ef-top"><b>平台指导与建设运营</b><span>中国非公立医疗机构协会 医疗人工智能分会 · 微医云</span></div>
-        <div class="ef-row">
-          <button class="ef-node" type="button" data-role="sp"><span class="ef-ic sp"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M10.5 12.5v2h3v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><b>服务机构</b><span>上架解决方案与服务</span></button>
-          <div class="ef-arrow"><span>提供方案</span></div>
-          <button class="ef-node" type="button" data-role="med"><span class="ef-ic med"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 21V7l8-4 8 4v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v6M9 11h6M3 21h18M10 21v-3h4v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>医疗机构</b><span>入驻平台 · 选购服务</span></button>
-          <div class="ef-arrow"><span>开通席位</span></div>
-          <button class="ef-node" type="button" data-role="doc"><span class="ef-ic doc"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="7.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 21c.6-4.2 3.6-6.8 7.5-6.8s6.9 2.6 7.5 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15.5v3M10.5 17h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><b>医生</b><span>机构医生 · 个人医生</span></button>
-        </div>
-      </div>
-      <div class="role-tabs" role="tablist">
-        <button class="on" type="button" data-rt="med"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 21V7l8-4 8 4v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v6M9 11h6M3 21h18M10 21v-3h4v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>医疗机构</button>
-        <button type="button" data-rt="sp"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M10.5 12.5v2h3v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>服务机构</button>
-        <button type="button" data-rt="doc"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="7.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 21c.6-4.2 3.6-6.8 7.5-6.8s6.9 2.6 7.5 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15.5v3M10.5 17h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>医生</button>
-      </div>
-      <div class="role-panel on" data-rp="med">
-        <div class="rp-copy">
-          <div class="who">医疗机构 · 平台的需求方</div>
-          <h3>入驻平台，按需选购 AI 与运营服务</h3>
-          <p class="rp-desc">民营医院、专科医院、门诊部、诊所、连锁医疗集团等非公立医疗机构。</p>
-          <ul>
-            <li><svg width="16" height="16" style="color:var(--blue)"><use href="#ck"/></svg>按专科与规模选购服务机构的解决方案，订阅或按需调用，免重资产投入</li>
-            <li><svg width="16" height="16" style="color:var(--blue)"><use href="#ck"/></svg>为本院医生开通医生智能体席位，医生登录后自动关联机构</li>
-            <li><svg width="16" height="16" style="color:var(--blue)"><use href="#ck"/></svg>协会背书，平台工作人员全程对接入驻、选购与上线</li>
-          </ul>
-          <div class="acts"><a class="btn btn-red" href="#join">申请入驻</a><a class="btn btn-line" href="#solutions">选购解决方案</a><a class="btn btn-line" href="#org-login">医疗机构登录</a></div>
-        </div>
-        <div class="rp-flow"><h4>使用路径</h4><ol class="rflow">
-          <li><b>提交入驻信息</b><span>填写机构信息与意向服务</span></li>
-          <li><b>资质审核 · 开通账号</b><span>平台审核后开通机构账号</span></li>
-          <li><b>选购服务</b><span>与服务机构沟通方案并开通</span></li>
-          <li><b>开通医生席位</b><span>本院医生登录即用</span></li>
-        </ol></div>
-      </div>
-      <div class="role-panel" data-rp="sp">
-        <div class="rp-copy">
-          <div class="who">服务机构 · 平台的方案提供方</div>
-          <h3>上架解决方案，服务全国非公医疗机构</h3>
-          <p class="rp-desc">为非公医疗机构提供解决方案和服务的机构：AI 技术企业、专科医疗集团、运营服务商、医疗设备企业等。</p>
-          <ul>
-            <li><svg width="16" height="16" style="color:var(--blue)"><use href="#ck"/></svg>方案经平台审核后上架，面向协会全国会员机构展示</li>
-            <li><svg width="16" height="16" style="color:var(--blue)"><use href="#ck"/></svg>承接医疗机构的选购意向，平台撮合对接、统一结算</li>
-            <li><svg width="16" height="16" style="color:var(--blue)"><use href="#ck"/></svg>共享平台公共算力、数据要素与医生智能体能力</li>
-          </ul>
-          <div class="acts"><a class="btn btn-red" href="#join-sp">申请成为服务机构</a><a class="btn btn-line" href="#solutions">查看已上架方案</a><a class="btn btn-line" href="#sp-login">服务机构登录</a></div>
-        </div>
-        <div class="rp-flow"><h4>入驻路径</h4><ol class="rflow">
-          <li><b>提交机构与方案信息</b><span>机构资质与拟上架方案</span></li>
-          <li><b>资质与方案审核</b><span>平台核验资质、备案与合规性</span></li>
-          <li><b>方案上架</b><span>在解决方案页展示</span></li>
-          <li><b>承接医疗机构需求</b><span>在工作台跟进意向与签约</span></li>
-        </ol></div>
-      </div>
-      <div class="role-panel" data-rp="doc">
-        <div class="rp-copy">
-          <div class="who">医生 · 平台的使用者</div>
-          <h3>个人注册，或随所属机构开通</h3>
-          <p class="rp-desc">医生统一使用微医生账号体系登录，医师执业身份已认证。</p>
-          <ul>
-            <li><svg width="16" height="16" style="color:var(--blue)"><use href="#ck"/></svg>循证问答：临床问题随问随答，答案附参考来源</li>
-            <li><svg width="16" height="16" style="color:var(--blue)"><use href="#ck"/></svg>影像辅助：上传影像，获得结构化辅助解读</li>
-            <li><svg width="16" height="16" style="color:var(--blue)"><use href="#ck"/></svg>AI 输出仅供参考，不构成诊断结论</li>
-          </ul>
-          <div class="acts"><a class="btn btn-red" href="#doctor-login">医生登录</a><button class="btn btn-line" type="button" data-reg>个人注册</button></div>
-        </div>
-        <div class="rp-flow"><h4>两种使用方式</h4>
-          <div class="doc-ways">
-            <div class="dw"><b>个人医生</b><p>自行注册微医生账号并完成医师认证，登录即可使用个人版医生智能体。</p></div>
-            <div class="dw"><b>机构医生</b><p>所属医疗机构入驻并开通席位后，医生登录自动关联机构，使用机构已选购的服务。</p></div>
-          </div>
-        </div>
-      </div>
-    </div></section>
-
-    <section class="blk alt"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">SOLUTIONS</div><h2>服务机构解决方案</h2><p>首批入驻的服务机构，为非公医疗机构提供 AI 与运营解决方案。</p></div><a class="more" href="#solutions">全部解决方案 ›</a></div>
-      <div class="scen-grid" id="homeScen"></div>
-    </div></section>
-
-    <section class="blk"><div class="wrap arch">
-      <div class="arch-copy">
-        <div class="kicker">ARCHITECTURE</div>
-        <h2>三层架构，一个开放平台</h2>
-        <p>协会统筹、专委会指导、专业团队建设运营。机构以“订阅制”或“按需调用”方式获取 AI 能力；数据全程脱敏、调用留痕、可审计可回溯。</p>
-        <div class="chips"><span class="chip">临床推理</span><span class="chip">循证决策</span><span class="chip">多模态医学理解</span><span class="chip">全周期管理</span><span class="chip">三层校验机制</span></div>
-      </div>
-      <div class="layers">
-        <div class="layer"><div class="ln">平台应用层</div><div class="lc"><b>场景赋能的业务服务载体</b>服务机构上架方案 · 医生智能体 · 医保风控 · 患者管理 · 医疗机构选购使用</div></div>
-        <div class="layer"><div class="ln">数据要素层</div><div class="lc"><b>价值释放的数据资产中枢</b>脱敏数据接入 → 数据产品化 → 数据积分兑换服务</div></div>
-        <div class="layer"><div class="ln">公共算力层</div><div class="lc"><b>开放共享的 AI 动力引擎</b>国产化算力 + 医疗大模型，口腔、医美、眼科等专科模型</div></div>
-      </div>
-    </div></section>
-
-    <section class="blk alt"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">PARTNERS</div><h2>入驻医疗机构</h2><p>首批入驻平台的非公医疗机构，覆盖口腔、眼科、医美、辅助生殖等专科。</p></div><a class="more" href="#partners">查看全部 ›</a></div>
-      <div class="logo-wall" id="homeLogos"></div>
-    </div></section>
-
-    <section class="blk" id="valueSec"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">VALUE</div><h2>平台价值</h2><p>智能提效、合规护航、生态共享、行业共建，为非公医疗机构带来看得见的价值。</p></div></div>
-      <div class="val-grid"><div class="val-card"><div class="val-k"><span class="val-no">01</span>智能提效</div><h3>节省人力，降本增效</h3><p>预问诊、病历整理、患者管理，重复性高、重人力的活，全都交给AI。</p></div><div class="val-card"><div class="val-k"><span class="val-no">02</span>合规护航</div><h3>质控兜底，合规无忧</h3><p>门诊开单开方，AI即时纠偏，风险前置，医院少挨罚、少纠纷。</p></div><div class="val-card"><div class="val-k"><span class="val-no">03</span>生态共享</div><h3>入驻生态，流量直达</h3><p>入驻共享平台生态圈，承接全国就医需求，患者直接挂号，号源直达。</p></div><div class="val-card"><div class="val-k"><span class="val-no">04</span>行业共建</div><h3>协会牵头，官方背书</h3><p>由中国非公医疗机构协会牵头建设，行业级平台、规范可靠、合规放心。</p></div></div>
-    </div></section>
-
-    <section class="blk" id="bizSec"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">COOPERATION</div><h2>招商合作</h2><p>招商方式与联系方式待补充。</p></div></div>
-      <div class="ph-grid2"><div class="pt-slot"><h4>招商方式<span class="todo">待补充</span></h4><div class="pt-blank"></div></div><div class="pt-slot"><h4>联系方式<span class="todo">待补充</span></h4><div class="pt-contact"><div><span>手机</span><i></i></div><div><span>邮箱</span><i></i></div></div></div></div>
-    </div></section>
-
-    <div class="release-band"><div class="wrap">
-      <div class="date-box"><div class="d num">12.11</div><div class="m">2026 非公医疗行业发展大会<br>医疗人工智能分论坛</div></div>
-      <div style="flex:1;min-width:240px"><h3>非公医疗 AI 平台 正式发布</h3><p>中国非公立医疗机构协会 医疗人工智能分会 与 微医云 共同发布，现场开放机构入驻登记与医生端体验。</p></div>
-      <a class="btn btn-red" href="#join">现场登记入驻</a>
-    </div></div>
+      </div></div>
+      <div class="pw-foot"><b>指导单位</b>　中国非公立医疗机构协会人工智能与机器人分会　　<b>建设运营</b>　微医云<br>© 2026 非公医疗AI平台　AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</div>
+    </div>
   </div>
 
-  <!-- ========== SOLUTIONS ========== -->
-  <div class="view" data-view="solutions">
-    <div class="pbanner"><div class="wrap">
-      <div class="crumb"><a href="#home">首页</a> / 解决方案</div>
-      <h1>服务机构解决方案</h1>
-      <p>由入驻平台的服务机构提供，医疗机构可按需选购。轻量接入、按需付费，从入驻到上线运营，平台工作人员全程对接。</p>
-      <div class="pb-links"><a href="#join">医疗机构：申请入驻并选购 ›</a><a href="#join-sp">服务机构：申请上架方案 ›</a></div>
-    </div></div>
-    <section class="blk" id="ptSec"><div class="wrap">
+  <!-- ========== MED (需求方) ========== -->
+  <div class="view" data-view="med">
+    <section class="rhero med" id="medTop"><div class="wrap">
+      <div><span class="rtag">医疗机构</span><h1>按专科找方案，<br><em>用得起、用得好</em> AI</h1><p class="lead">面向民营医院、专科医院、门诊部、诊所与连锁医疗集团。选择专科和想解决的问题，平台为您匹配医疗服务商方案。</p><div class="acts"><a class="b-g" href="#join">申请入驻</a><a class="b-o" href="#med" data-go="matchSec" data-site="med">体验方案匹配</a></div>
+        <div class="rfacts"><div><b>4<small>类</small></b>首批智能体</div><div><b>6<small>大</small></b>主流专科</div><div><b>一对一<small></small></b>试点跟进</div></div></div>
+      <div class="rart"><div class="win"><svg viewBox="0 0 440 300"><rect x="0" y="0" width="440" height="300" rx="14" fill="#fff"/><rect x="0" y="0" width="440" height="34" rx="14" fill="#eef3fb"/><rect x="0" y="20" width="440" height="14" fill="#eef3fb"/><circle cx="20" cy="17" r="4.5" fill="#f3b5b5"/><circle cx="36" cy="17" r="4.5" fill="#f5d9a0"/><circle cx="52" cy="17" r="4.5" fill="#bfe3a0"/><text x="220" y="22" text-anchor="middle" font-size="11" fill="#8a96a8">四类首批智能体</text><path d="M220 170 L80 90" stroke="#c9d9f2" stroke-width="2" stroke-dasharray="4 5"/><path d="M220 170 L360 90" stroke="#c9d9f2" stroke-width="2" stroke-dasharray="4 5"/><path d="M220 170 L80 250" stroke="#c9d9f2" stroke-width="2" stroke-dasharray="4 5"/><path d="M220 170 L360 250" stroke="#c9d9f2" stroke-width="2" stroke-dasharray="4 5"/><circle cx="220" cy="170" r="92" fill="#f2f7ff" opacity=".9"/><circle cx="220" cy="170" r="50" fill="#3b7ddd"/><text x="220" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">公共算力</text><text x="220" y="184" text-anchor="middle" font-size="11" fill="#dbe8ff">医疗大模型</text><rect x="28" y="73" width="104" height="34" rx="17" fill="#fff" stroke="#7ab928" stroke-width="1.5"/><text x="80" y="95" text-anchor="middle" font-size="12.5" fill="#1f2d3d">患者管理</text><rect x="308" y="73" width="104" height="34" rx="17" fill="#fff" stroke="#3b7ddd" stroke-width="1.5"/><text x="360" y="95" text-anchor="middle" font-size="12.5" fill="#1f2d3d">医生智能体</text><rect x="28" y="233" width="104" height="34" rx="17" fill="#fff" stroke="#3b7ddd" stroke-width="1.5"/><text x="80" y="255" text-anchor="middle" font-size="12.5" fill="#1f2d3d">医保智能体</text><rect x="308" y="233" width="104" height="34" rx="17" fill="#fff" stroke="#7ab928" stroke-width="1.5"/><text x="360" y="255" text-anchor="middle" font-size="12.5" fill="#1f2d3d">运营智能体</text></svg></div></div>
+    </div></section>
+    <section class="rv" id="medValue"><div class="wrap">
+      <h2>您能获得什么，需要提供什么</h2><p class="cs">找到合适的方案、直接对接，并参与共建</p>
+      <div class="rv-grid">
+        <div class="rv-col get"><h3>您可以获得<i>获得的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></span><div><b>找到合适的 AI 方案</b><span>按专科和想解决的问题匹配方案，少走弯路。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l4-4 4 2 3-3 3 1 4 4-6 6-3-1-3 2-6-5z"/><path d="M11 10l3 3M9 14l2 2"/></svg></span><div><b>直接对接医疗服务商</b><span>入驻后可查看医疗服务商联系方式，双方自主洽谈。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M9.5 14h5M12 11.5v5"/></svg></span><div><b>共享平台公共能力</b><span>公共算力与医疗大模型共建共用，降低使用门槛和成本。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.8 3 6"/></svg></span><div><b>试点一对一跟进</b><span>首批试点机构由平台工作人员跟进对接、培训与上线。</span></div></li></ul></div>
+        <div class="rv-col give"><h3>您需要提供<i>提供的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>机构信息与资质</b><span>机构基本信息、执业资质与联系人，用于入驻审核。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></span><div><b>真实需求与场景</b><span>说明想解决的问题和使用场景，便于精准匹配。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>参与试点与反馈</b><span>试点期间配合使用，反馈效果与改进意见。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>规范的数据接入</b><span>如需接入院内数据，按平台规范脱敏，数据安全可控。</span></div></li></ul></div>
+      </div>
+      <p class="rv-note">平台由中国非公立医疗机构协会人工智能与机器人分会指导、微医云建设运营，规则公开、供需直连。</p>
+    </div></section>
+    <section class="blk" id="matchSec"><div class="wrap">
+      <div class="sec-head"><div><div class="kicker">TRY IT</div><h2>方案匹配体验</h2><p>选几个条件，看看平台能为您推荐哪些方案。</p></div></div>
+      <div class="exp">
+        <div class="exp-form">
+          <h3>您的机构情况</h3>
+          <div><div class="lbl">主要专科</div><div class="pick" id="mSpec"><button type="button" data-sp="口腔" class="on">口腔</button><button type="button" data-sp="眼科">眼科</button><button type="button" data-sp="医美">医美</button><button type="button" data-sp="辅助生殖">辅助生殖</button><button type="button" data-sp="骨科">骨科</button><button type="button" data-sp="中医">中医</button><button type="button" data-sp="综合">综合</button></div></div>
+          <div><div class="lbl">想解决的问题（可多选）</div><div class="pick" id="mProb"><button type="button" data-pb="病历质控" class="on">病历质控</button><button type="button" data-pb="医保合规" class="on">医保合规</button><button type="button" data-pb="患者管理">患者管理</button><button type="button" data-pb="医生能力提升">医生能力提升</button><button type="button" data-pb="经营提效">经营提效</button><button type="button" data-pb="数据治理">数据治理</button></div></div>
+          <p class="prev-tag" id="mKw" hidden></p>
+        </div>
+        <div class="exp-out"><div class="hd"><h3>为您推荐</h3><span id="mCount"></span></div><div id="mList" class="exp-out"></div></div>
+      </div>
+    </div></section>
+    <section class="blk alt" id="ptSec"><div class="wrap">
+      <div class="sec-head"><div><div class="kicker">SOLUTIONS</div><h2>医疗服务商方案</h2><p>首批医疗服务商及其方案详情。联系方式在医疗机构入驻完成后可查看。</p></div></div>
       <div class="pt-pick" id="ptPick" role="tablist"></div>
       <div class="pt-panel" id="ptPanel"></div>
     </div></section>
-    <section class="blk alt"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">SPECIALTIES</div><h2>聚焦非公主流专科</h2><p>针对专科诊疗场景适配的专属模型，解决通用模型适配性不足的问题。</p></div></div>
-      <div class="spec-grid">
-        <div class="spec"><h4>口腔</h4><p>种植与正畸方案辅助、全景片辅助解读、术后随访</p></div>
-        <div class="spec"><h4>医美</h4><p>术前评估与知情告知、合规话术、术后管理</p></div>
-        <div class="spec"><h4>辅助生殖</h4><p>周期管理、检验报告解读、患者长程随访</p></div>
-        <div class="spec"><h4>眼科</h4><p>眼底照相辅助解读、屈光与慢病随访</p></div>
-        <div class="spec"><h4>骨科</h4><p>影像辅助、康复计划生成、耗材合规核查</p></div>
-        <div class="spec"><h4>中医</h4><p>辨证辅助、方药知识检索、体质调理随访</p></div>
-      </div>
-    </div></section>
-    <section class="blk"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">PRICING MODEL</div><h2>灵活的合作方式</h2></div></div>
-      <div class="model-grid">
-        <div class="model"><h4>平台入驻</h4><p>年度平台使用费，含基础账号、算力基础额度与基础应用调用权限，按机构规模分级。</p></div>
-        <div class="model"><h4>AI 模块订阅</h4><p>预问诊、智能分诊、AI 随访、病历辅助等模块按年订阅；可定制嵌入机构公众号或小程序。</p></div>
-        <div class="model"><h4>按效果付费</h4><p>医保智能风控模块可按实际减少的拒付金额约定比例结算，价值与收益直接挂钩。</p></div>
-        <div class="model"><h4>运营带教</h4><p>患者管理 SOP、AI 工具培训、专病运营方案与医生 IP 打造，按年度或项目制服务。</p></div>
-      </div>
-    </div></section>
-    <section class="blk alt"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">HOW TO JOIN</div><h2>医疗机构入驻流程</h2><p>医疗机构在线提交信息，账号由平台审核后统一开通。</p></div><a class="btn btn-primary" href="#join">开始提交</a></div>
+        <section class="blk" id="medJoin"><div class="wrap">
+      <div class="sec-head"><div><div class="kicker">HOW TO JOIN</div><h2>医疗机构入驻流程</h2><p>先试点、再推广。首批试点机构由平台工作人员一对一跟进。</p></div></div>
       <div class="steps">
-        <div class="step"><div class="no">1</div><h4>在线提交信息</h4><p>填写机构基本信息与意向模块</p></div>
-        <div class="step"><div class="no">2</div><h4>资质审核</h4><p>平台核验机构资质与数据条件</p></div>
-        <div class="step"><div class="no">3</div><h4>方案沟通</h4><p>专属对接人沟通需求与方案</p></div>
-        <div class="step"><div class="no">4</div><h4>开通账号</h4><p>后台录入信息并开通机构账号</p></div>
-        <div class="step"><div class="no">5</div><h4>上线培训</h4><p>数据接入、医生培训与验收</p></div>
+        <div class="step"><div class="no">1</div><h4>提交入驻申请</h4><p>填写机构基本信息与意向服务</p></div>
+        <div class="step"><div class="no">2</div><h4>专人联系</h4><p>了解机构现状与核心诉求</p></div>
+        <div class="step"><div class="no">3</div><h4>资质审核</h4><p>平台核验机构资质，完成入驻</p></div>
+        <div class="step"><div class="no">4</div><h4>对接方案</h4><p>查看医疗服务商联系方式，直接洽谈</p></div>
+        <div class="step"><div class="no">5</div><h4>试点上线</h4><p>系统对接、人员培训与开通</p></div>
       </div>
+      <div class="join-cta"><div><h3>医疗机构入驻申请</h3><p>约 3 分钟完成，平台工作人员将在 3 个工作日内与您联系。</p></div><a class="btn btn-red" href="#join">提交入驻申请</a></div>
     </div></section>
   </div>
 
-  <!-- ========== PARTNERS ========== -->
-  <div class="view" data-view="partners">
-    <div class="pbanner"><div class="wrap">
-      <div class="crumb"><a href="#home">首页</a> / 入驻机构</div>
-      <h1>入驻机构</h1>
-      <p>首批入驻平台的医疗机构，以及为医疗机构提供解决方案的服务机构。</p>
-    </div></div>
-    <section class="blk"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">MEDICAL INSTITUTIONS</div><h2>医疗机构</h2><p>入驻平台、选购服务的非公立医疗机构。</p></div><a class="more" href="#join">申请入驻 ›</a></div>
+  <!-- ========== SUPPLY (供给方) ========== -->
+  <div class="view" data-view="supply">
+    <section class="rhero sp" id="spTop"><div class="wrap">
+      <div><span class="rtag">医疗服务商</span><h1>上架方案，<br>对接<em>全国非公医疗机构</em></h1><p class="lead">面向 AI 技术企业、专科医疗集团、运营服务商与医疗设备企业。方案经统一审核后上架，入驻医疗机构可直接联系您。</p><div class="acts"><a class="b-g" href="#join-sp">申请入驻</a><a class="b-o" href="#supply" data-go="prevSec" data-site="supply">体验方案上架</a></div>
+        <div class="rfacts"><div><b>2.6万<small>家</small></b>全国非公立医院</div><div><b>6<small>大</small></b>主流专科</div><div><b>4<small>类</small></b>首批智能体</div></div></div>
+      <div class="rart"><div class="win"><svg viewBox="0 0 440 300"><rect x="0" y="0" width="440" height="300" rx="14" fill="#fff"/><rect x="0" y="0" width="440" height="34" rx="14" fill="#eef3fb"/><rect x="0" y="20" width="440" height="14" fill="#eef3fb"/><circle cx="20" cy="17" r="4.5" fill="#f3b5b5"/><circle cx="36" cy="17" r="4.5" fill="#f5d9a0"/><circle cx="52" cy="17" r="4.5" fill="#bfe3a0"/><text x="220" y="22" text-anchor="middle" font-size="11" fill="#8a96a8">方案上架</text><rect x="20" y="54" width="400" height="64" rx="10" fill="#f6f9fd" stroke="#e3eaf5"/><rect x="34" y="66" width="40" height="40" rx="10" fill="#3b7ddd" opacity=".9"/><text x="88" y="82" font-size="14" font-weight="600" fill="#1f2d3d">AI 门诊病历生成与质控</text><text x="88" y="102" font-size="11.5" fill="#8a96a8">口腔 · 眼科</text><rect x="344" y="74" width="62" height="24" rx="12" fill="#eaf6dc"/><text x="375" y="90" text-anchor="middle" font-size="11.5" fill="#5f9a1c">已上架</text><rect x="20" y="130" width="400" height="64" rx="10" fill="#f6f9fd" stroke="#e3eaf5"/><rect x="34" y="142" width="40" height="40" rx="10" fill="#7ab928" opacity=".9"/><text x="88" y="158" font-size="14" font-weight="600" fill="#1f2d3d">医保智能审核</text><text x="88" y="178" font-size="11.5" fill="#8a96a8">全专科</text><rect x="344" y="150" width="62" height="24" rx="12" fill="#e8f1fc"/><text x="375" y="166" text-anchor="middle" font-size="11.5" fill="#3b7ddd">审核中</text><rect x="20" y="206" width="400" height="64" rx="10" fill="#f6f9fd" stroke="#e3eaf5"/><rect x="34" y="218" width="40" height="40" rx="10" fill="#3b7ddd" opacity=".9"/><text x="88" y="234" font-size="14" font-weight="600" fill="#1f2d3d">患者随访管理</text><text x="88" y="254" font-size="11.5" fill="#8a96a8">医美 · 辅助生殖</text><rect x="344" y="226" width="62" height="24" rx="12" fill="#eaf6dc"/><text x="375" y="242" text-anchor="middle" font-size="11.5" fill="#5f9a1c">已上架</text></svg></div></div>
+    </div></section>
+    <section class="rv" id="spValue"><div class="wrap">
+      <h2>您能获得什么，需要提供什么</h2><p class="cs">获得公开渠道与公共能力，提供经过验证的方案</p>
+      <div class="rv-grid">
+        <div class="rv-col get"><h3>您可以获得<i>获得的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></span><div><b>看见真实需求</b><span>入驻医疗机构的专科、地区与意向服务公开可查，按需对接。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M9.5 14h5M12 11.5v5"/></svg></span><div><b>共享公共能力</b><span>共享国产化算力、医疗大模型与基础智能体，降低研发与部署成本。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>同等展示</b><span>统一准入标准与审核流程，所有方案按同一规则展示。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l4-4 4 2 3-3 3 1 4 4-6 6-3-1-3 2-6-5z"/><path d="M11 10l3 3M9 14l2 2"/></svg></span><div><b>试点优先对接</b><span>首批入驻可优先参与首批试点机构对接，积累落地案例。</span></div></li></ul></div>
+        <div class="rv-col give"><h3>您需要提供<i>提供的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>资质与备案</b><span>营业资质，以及算法备案、医疗器械注册证、等保测评等相关资质。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg></span><div><b>经过验证的方案</b><span>清晰的方案介绍、适用专科、落地案例与效果数据。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.8 3 6"/></svg></span><div><b>服务与响应承诺</b><span>明确交付方式、培训支持与售后响应机制。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>遵守平台规范</b><span>遵守准入规则与数据安全要求，接受平台与行业监督。</span></div></li></ul></div>
+      </div>
+      <p class="rv-note">平台由中国非公立医疗机构协会人工智能与机器人分会指导、微医云建设运营，规则公开、供需直连。</p>
+    </div></section>
+    <section class="blk" id="prevSec"><div class="wrap">
+      <div class="sec-head"><div><div class="kicker">TRY IT</div><h2>方案上架预览</h2><p>填写您的方案，看看上架后在医疗机构页的样子，以及当前能匹配到多少家医疗机构。</p></div></div>
+      <div class="exp">
+        <div class="exp-form">
+          <h3>您的方案</h3>
+          <div><div class="lbl">方案名称</div><input id="pvName" value="AI 门诊病历生成与质控" maxlength="24"></div>
+          <div><div class="lbl">机构名称</div><input id="pvOrg" value="某某医疗科技" maxlength="16"></div>
+          <div><div class="lbl">一句话介绍</div><textarea id="pvDesc" maxlength="60">医患对话实时生成结构化病历，书写后自动质控提示。</textarea></div>
+          <div><div class="lbl">适用专科</div><div class="pick" id="pvSpec"><button type="button" data-sp="口腔" class="on">口腔</button><button type="button" data-sp="眼科" class="on">眼科</button><button type="button" data-sp="医美">医美</button><button type="button" data-sp="辅助生殖">辅助生殖</button><button type="button" data-sp="骨科">骨科</button><button type="button" data-sp="中医">中医</button><button type="button" data-sp="综合">综合</button></div></div>
+          <div><div class="lbl">解决的问题</div><div class="pick" id="pvProb"><button type="button" data-pb="病历质控" class="on">病历质控</button><button type="button" data-pb="医保合规">医保合规</button><button type="button" data-pb="患者管理">患者管理</button><button type="button" data-pb="医生能力提升">医生能力提升</button><button type="button" data-pb="经营提效">经营提效</button><button type="button" data-pb="数据治理">数据治理</button></div></div>
+        </div>
+        <div class="prev-wrap"><div class="prev-tag">在医疗机构页的展示效果</div><div id="pvCard"></div><div class="hit" id="pvHit"></div></div>
+      </div>
+    </div></section>
+    <section class="blk alt" id="spDemand"><div class="wrap">
+      <div class="sec-head"><div><div class="kicker">DEMAND</div><h2>入驻医疗机构与需求方向</h2><p>首批入驻的非公医疗机构，标签为其意向服务。可按专科与地区筛选。</p></div></div>
       <div class="filter-bar">
         <div class="fg" id="fSpec"><span>专科</span></div>
         <div class="fg" id="fRegion"><span>地区</span></div>
       </div>
       <div class="p-grid" id="pGrid"></div>
     </div></section>
-    <section class="blk alt"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">SERVICE PROVIDERS</div><h2>服务机构</h2><p>为医疗机构提供解决方案与服务的入驻服务机构，以及算力与云服务支持方。</p></div><a class="more" href="#join-sp">申请成为服务机构 ›</a></div>
-      <div class="eco-row">
-        <div class="logo-tile"><div><b>腾讯云</b>国产算力与云服务</div></div>
-        <div class="logo-tile"><div><b>微医</b>平台建设与运营</div></div>
-        <div class="logo-tile"><div><b>全诊通</b>医院 AI 生产与进化平台</div></div>
-        <div class="logo-tile"><div><b>马兰头医学科技</b>RTC + 医学 + AI</div></div>
-        <div class="logo-tile"><div><b>锦欣生殖</b>辅助生殖与女性健康</div></div>
-        <div class="logo-tile"><div><b>华匠医学机器人</b>可弯腔镜器械与持械器</div></div>
+    <section class="blk" id="spJoin"><div class="wrap">
+      <div class="sec-head"><div><div class="kicker">HOW TO JOIN</div><h2>医疗服务商入驻流程</h2><p>统一标准、公开流程，审核通过即上架展示。</p></div></div>
+      <div class="steps s4">
+        <div class="step"><div class="no">1</div><h4>提交入驻申请</h4><p>填写机构资质与拟上架方案</p></div>
+        <div class="step"><div class="no">2</div><h4>资质与方案审核</h4><p>平台按公开标准核验资质、备案与合规性</p></div>
+        <div class="step"><div class="no">3</div><h4>方案上架</h4><p>在医疗机构页向医疗机构展示</p></div>
+        <div class="step"><div class="no">4</div><h4>对接医疗机构</h4><p>入驻医疗机构直接联系您</p></div>
       </div>
+      <div class="join-cta"><div><h3>医疗服务商入驻申请</h3><p>约 5 分钟完成，平台工作人员将在 3 个工作日内与您联系。</p></div><a class="btn btn-red" href="#join-sp">提交入驻申请</a></div>
     </div></section>
   </div>
 
   <!-- ========== JOIN (registration form) ========== -->
   <div class="view" data-view="join">
     <div class="pbanner"><div class="wrap">
-      <div class="crumb"><a href="#home">首页</a> / 申请入驻</div>
-      <h1 id="joinH1">医疗机构入驻登记</h1>
-      <p id="joinP">提交后由平台工作人员审核并联系您，审核通过后为机构开通账号，即可选购服务、开通医生席位。</p>
-      <div class="role-switch" role="tablist"><a href="#join" data-jm="med"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 21V7l8-4 8 4v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v6M9 11h6M3 21h18M10 21v-3h4v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>医疗机构入驻</a><a href="#join-sp" data-jm="sp"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M10.5 12.5v2h3v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>服务机构入驻</a></div>
+      <div class="crumb" id="joinCrumb"><a href="#home">首页</a> / <a href="#med">医疗机构</a> / 入驻申请</div>
+      <h1 id="joinH1">医疗机构入驻申请</h1>
+      <p id="joinP">提交后平台工作人员将在 3 个工作日内与您联系，沟通需求与合作方式，首批试点机构优先对接。</p>
     </div></div>
     <section class="blk"><div class="wrap form-layout">
       <aside class="form-aside">
         <h3>提交后会发生什么</h3>
         <div class="vsteps" data-jf="sp" hidden>
-          <div class="vstep"><div class="no">1</div><div><b>提交机构与方案信息</b><span>约 5 分钟完成</span></div></div>
+          <div class="vstep"><div class="no">1</div><div><b>提交入驻申请</b><span>约 5 分钟完成</span></div></div>
           <div class="vstep"><div class="no">2</div><div><b>资质与方案审核</b><span>核验资质、备案与合规性</span></div></div>
-          <div class="vstep"><div class="no">3</div><div><b>方案上架</b><span>在解决方案页向医疗机构展示</span></div></div>
-          <div class="vstep"><div class="no">4</div><div><b>开通服务机构账号</b><span>在工作台跟进医疗机构意向</span></div></div>
+          <div class="vstep"><div class="no">3</div><div><b>方案上架</b><span>面向全国非公医疗机构展示</span></div></div>
+          <div class="vstep"><div class="no">4</div><div><b>对接医疗机构</b><span>入驻医疗机构可直接联系您</span></div></div>
         </div>
         <div class="vsteps" data-jf="med">
-          <div class="vstep"><div class="no">1</div><div><b>提交登记信息</b><span>约 3 分钟完成</span></div></div>
-          <div class="vstep"><div class="no">2</div><div><b>资质审核</b><span>平台核验机构资质</span></div></div>
-          <div class="vstep"><div class="no">3</div><div><b>专人联系</b><span>沟通需求与开通方案</span></div></div>
-          <div class="vstep"><div class="no">4</div><div><b>开通医疗机构账号</b><span>账号信息发送至联系人手机</span></div></div>
+          <div class="vstep"><div class="no">1</div><div><b>提交入驻申请</b><span>约 3 分钟完成</span></div></div>
+          <div class="vstep"><div class="no">2</div><div><b>专人联系</b><span>3 个工作日内联系您</span></div></div>
+          <div class="vstep"><div class="no">3</div><div><b>资质审核 · 完成入驻</b><span>可查看医疗服务商联系方式</span></div></div>
+          <div class="vstep"><div class="no">4</div><div><b>对接方案 · 试点上线</b><span>首批试点机构优先安排</span></div></div>
         </div>
         <div class="demo-note" style="color:var(--sub);background:var(--ground);border-color:var(--line)">提交的信息仅用于入驻审核与对接，平台将严格保密。</div>
       </aside>
@@ -1224,11 +1700,11 @@ footer.site{background:#2a3442}
             <div class="checks" id="j-mods">
               <label><input type="checkbox" name="mods" value="医生智能体" checked>医生智能体</label>
               <label><input type="checkbox" name="mods" value="影像辅助">影像辅助解读</label>
-              <label><input type="checkbox" name="mods" value="医保智能风控">医保智能风控</label>
-              <label><input type="checkbox" name="mods" value="患者管理与AI随访">患者管理与 AI 随访</label>
+              <label><input type="checkbox" name="mods" value="医保费控风控">医保费控风控</label>
+              <label><input type="checkbox" name="mods" value="患者管理">患者管理与随访</label>
               <label><input type="checkbox" name="mods" value="病历质控">病历质控</label>
-              <label><input type="checkbox" name="mods" value="数据积分">数据接入与积分</label>
-              <label><input type="checkbox" name="mods" value="运营带教">运营带教服务</label>
+              <label><input type="checkbox" name="mods" value="运营提效">运营提效</label>
+              <label><input type="checkbox" name="mods" value="数据产品">数据治理与资产化</label>
             </div>
             <div class="field full" style="margin-top:16px"><label for="j-note">其他需求说明</label><textarea id="j-note" name="note" placeholder="可简要说明希望解决的问题"></textarea></div>
           </fieldset>
@@ -1255,7 +1731,7 @@ footer.site{background:#2a3442}
         </ul>
       </div></div>
       <div class="login-side"><div class="login-card">
-        <div class="role-switch in-card" role="tablist"><a href="#org-login" data-lm="med">医疗机构</a><a href="#sp-login" data-lm="sp">服务机构</a></div>
+        <div class="role-switch in-card" role="tablist"><a href="#org-login" data-lm="med">医疗机构</a><a href="#sp-login" data-lm="sp">医疗服务商</a></div>
         <h3 id="loginH3">医疗机构登录</h3>
         <p class="sub" id="loginSub">适用于已开通账号的入驻医疗机构</p>
         <div class="seg" role="tablist"><button class="on" data-seg="pwd" type="button">账号密码</button><button data-seg="sms" type="button">手机验证码</button></div>
@@ -1279,7 +1755,7 @@ footer.site{background:#2a3442}
   <div class="view" data-view="org">
     <div class="org-head"><div class="wrap">
       <div><h1>杭州和睿口腔医院<span class="tag" style="background:#eaf6dc;color:#4f8a10">已入驻 · 医疗机构</span></h1><p>医疗机构账号 hzhr-kq-0012 · 口腔专科 · 浙江省杭州市 · 入驻时间 2026-12-16</p></div>
-      <div style="display:flex;gap:10px"><a class="btn btn-line btn-sm" href="#solutions">选购解决方案</a><button class="btn btn-line btn-sm" type="button" id="orgLogout">退出登录</button></div>
+      <div style="display:flex;gap:10px"><a class="btn btn-line btn-sm" href="#med">选购解决方案</a><button class="btn btn-line btn-sm" type="button" id="orgLogout">退出登录</button></div>
     </div></div>
     <section class="blk" style="padding-top:28px"><div class="wrap">
       <div class="prog">
@@ -1302,14 +1778,14 @@ footer.site{background:#2a3442}
         <div class="bars"><div class="bar"><div class="stk"><i class="q" style="height:38%"></i><i class="im" style="height:6%"></i></div><span>12-17</span></div><div class="bar"><div class="stk"><i class="q" style="height:52%"></i><i class="im" style="height:9%"></i></div><span>12-18</span></div><div class="bar"><div class="stk"><i class="q" style="height:61%"></i><i class="im" style="height:11%"></i></div><span>12-19</span></div><div class="bar"><div class="stk"><i class="q" style="height:47%"></i><i class="im" style="height:8%"></i></div><span>12-20</span></div><div class="bar"><div class="stk"><i class="q" style="height:70%"></i><i class="im" style="height:13%"></i></div><span>12-21</span></div><div class="bar"><div class="stk"><i class="q" style="height:34%"></i><i class="im" style="height:5%"></i></div><span>12-22</span></div><div class="bar"><div class="stk"><i class="q" style="height:82%"></i><i class="im" style="height:15%"></i></div><span>12-23</span></div></div>
       </div>
       <div class="org-grid">
-        <div class="panel"><h3>已选购服务 <a class="more" href="#solutions">去选购 ›</a></h3>
+        <div class="panel"><h3>已选购服务 <a class="more" href="#med">去选购 ›</a></h3>
           <div class="mods">
-            <div class="mod"><span class="st on">已开通</span><b>医生智能体</b><span class="by">服务机构：微医</span><span>20 个医生席位 · 已激活 17 个</span></div>
-            <div class="mod"><span class="st on">已开通</span><b>影像辅助解读</b><span class="by">服务机构：微医</span><span>口腔全景片、根尖片 · 本月 412 例</span></div>
-            <div class="mod"><span class="st wait">方案沟通中</span><b>无感病历书写</b><span class="by">服务机构：全诊通</span><span>待确认院内私有化部署方案</span></div>
-            <div class="mod"><span class="st wait">方案沟通中</span><b>医保智能风控</b><span class="by">服务机构：微医</span><span>待对接机构 HIS 数据</span></div>
-            <div class="mod"><span class="st off">可选购</span><b>患者管理与 AI 随访</b><span class="by">服务机构：微医</span><span>术后随访、复诊提醒</span></div>
-            <div class="mod"><span class="st off">可选购</span><b>远程会诊与示教</b><span class="by">服务机构：马兰头医学科技</span><span>MDT 会诊、AR 远程示教</span></div>
+            <div class="mod"><span class="st on">已开通</span><b>医生智能体</b><span class="by">医疗服务商：微医</span><span>20 个医生席位 · 已激活 17 个</span></div>
+            <div class="mod"><span class="st on">已开通</span><b>影像辅助解读</b><span class="by">医疗服务商：微医</span><span>口腔全景片、根尖片 · 本月 412 例</span></div>
+            <div class="mod"><span class="st wait">方案沟通中</span><b>无感病历书写</b><span class="by">医疗服务商：全诊通</span><span>待确认院内私有化部署方案</span></div>
+            <div class="mod"><span class="st wait">方案沟通中</span><b>医保智能风控</b><span class="by">医疗服务商：微医</span><span>待对接机构 HIS 数据</span></div>
+            <div class="mod"><span class="st off">可选购</span><b>患者管理与 AI 随访</b><span class="by">医疗服务商：微医</span><span>术后随访、复诊提醒</span></div>
+            <div class="mod"><span class="st off">可选购</span><b>远程会诊与示教</b><span class="by">医疗服务商：马兰头医学科技</span><span>MDT 会诊、AR 远程示教</span></div>
           </div>
         </div>
         <div class="panel"><h3>专属对接人</h3>
@@ -1340,8 +1816,8 @@ footer.site{background:#2a3442}
   <!-- ========== SERVICE PROVIDER WORKSPACE ========== -->
   <div class="view" data-view="sp">
     <div class="org-head"><div class="wrap">
-      <div><h1>全诊通 · 杭州全诊医学<span class="tag" style="background:#e8f1fc;color:var(--blue)">已入驻 · 服务机构</span></h1><p>服务机构账号 qzt-sp-0003 · AI 产品与技术 · 浙江省杭州市 · 入驻时间 2026-12-11</p></div>
-      <div style="display:flex;gap:10px"><a class="btn btn-line btn-sm" href="#solutions">查看方案展示</a><button class="btn btn-line btn-sm" type="button" id="spLogout">退出登录</button></div>
+      <div><h1>全诊通 · 杭州全诊医学<span class="tag" style="background:#e8f1fc;color:var(--blue)">已入驻 · 医疗服务商</span></h1><p>医疗服务商账号 qzt-sp-0003 · AI 产品与技术 · 浙江省杭州市 · 入驻时间 2026-12-11</p></div>
+      <div style="display:flex;gap:10px"><a class="btn btn-line btn-sm" href="#med">查看方案展示</a><button class="btn btn-line btn-sm" type="button" id="spLogout">退出登录</button></div>
     </div></div>
     <section class="blk" style="padding-top:28px"><div class="wrap">
       <div class="kpi-row" style="margin-top:0">
@@ -1388,54 +1864,43 @@ footer.site{background:#2a3442}
         <ul>
           <li><svg width="16" height="16" style="color:#8fb7ff;margin-top:5px;flex-shrink:0"><use href="#ck"/></svg>AI 对话：临床问题循证问答，答案可溯源</li>
           <li><svg width="16" height="16" style="color:#8fb7ff;margin-top:5px;flex-shrink:0"><use href="#ck"/></svg>影像辅助：上传影像，获得结构化辅助解读</li>
-          <li><svg width="16" height="16" style="color:#8fb7ff;margin-top:5px;flex-shrink:0"><use href="#ck"/></svg>个人医生：注册微医生账号并认证后即可使用</li>
-          <li><svg width="16" height="16" style="color:#8fb7ff;margin-top:5px;flex-shrink:0"><use href="#ck"/></svg>机构医生：所属医疗机构开通席位，登录后自动关联</li>
+          <li><svg width="16" height="16" style="color:#8fb7ff;margin-top:5px;flex-shrink:0"><use href="#ck"/></svg>个人医生：在微医生完成注册与医师认证后即可使用</li>
+          <li><svg width="16" height="16" style="color:#8fb7ff;margin-top:5px;flex-shrink:0"><use href="#ck"/></svg>机构医生：所属医疗机构开通后，登录自动关联机构</li>
         </ul>
       </div></div>
       <div class="login-side"><div class="login-card">
         <h3>医生登录</h3>
-        <p class="sub">个人医生与机构医生均使用微医生账号体系</p>
-        <div class="seg" role="tablist"><button class="on" data-seg="personal" type="button">个人医生</button><button data-seg="org" type="button">机构医生</button></div>
-        <div data-segp="personal">
-        <p class="seg-tip">已注册微医生账号的医生，登录后使用个人版医生智能体。</p>
-        <button class="wdr-btn" type="button" data-wdr="personal"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".2"/><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>微医生账号一键登录</button>
-        <div class="qr-box"><canvas id="qr" width="240" height="240" aria-label="微医生扫码登录二维码" data-wdr="personal" style="cursor:pointer"></canvas><div><b>打开微医生 App 扫码</b><span>扫码后在 App 内确认授权，即可登录</span></div></div>
-        <div class="or">或使用手机号</div>
+        <p class="sub">使用微医生账号（注册手机号）登录</p>
+        <div class="seg" role="tablist"><button class="on" data-seg="pwd" type="button">密码登录</button><button data-seg="sms" type="button">验证码登录</button></div>
+        <div data-segp="pwd">
+        <form id="docPwd" novalidate>
+          <div class="field"><label for="d-pphone">手机号</label><input id="d-pphone" inputmode="numeric" maxlength="11" placeholder="微医生注册手机号"></div>
+          <div class="field"><label for="d-pwd">密码</label><input id="d-pwd" type="password" placeholder="请输入密码"></div>
+          <div class="field"><label for="d-pcode">动态验证码</label><div class="code-row"><input id="d-pcode" inputmode="numeric" maxlength="6" placeholder="6 位验证码"><button class="btn btn-line btn-sm" type="button" data-sendcode>获取验证码</button></div></div>
+          <button class="btn btn-primary" style="width:100%;height:46px;margin-top:4px" type="submit">登录</button>
+        </form>
+        </div>
+        <div data-segp="sms" hidden>
         <form id="docSms" novalidate>
-          <div class="field"><label for="d-phone">微医生注册手机号</label><input id="d-phone" inputmode="numeric" maxlength="11" placeholder="请输入手机号"></div>
+          <div class="field"><label for="d-phone">手机号</label><input id="d-phone" inputmode="numeric" maxlength="11" placeholder="微医生注册手机号"></div>
           <div class="field"><label for="d-code">验证码</label><div class="code-row"><input id="d-code" inputmode="numeric" maxlength="6" placeholder="6 位验证码"><button class="btn btn-line btn-sm" type="button" data-sendcode>获取验证码</button></div></div>
-          <button class="btn btn-line" style="width:100%;height:44px" type="submit">验证码登录</button>
+          <button class="btn btn-primary" style="width:100%;height:46px;margin-top:4px" type="submit">登录</button>
         </form>
         </div>
-        <div data-segp="org" hidden>
-        <p class="seg-tip">所属医疗机构已入驻并为您开通席位后，登录即自动关联机构，使用机构已选购的服务。</p>
-        <button class="wdr-btn" type="button" data-wdr="org"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".2"/><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>微医生账号登录并关联机构</button>
-        <div class="or">首次加入，使用机构邀请码</div>
-        <form id="docOrg" novalidate>
-          <div class="field"><label for="d-inv">机构邀请码</label><input id="d-inv" placeholder="由所属医疗机构提供" value="HZHR-2026"></div>
-          <div class="field"><label for="d-ophone">微医生注册手机号</label><input id="d-ophone" inputmode="numeric" maxlength="11" placeholder="请输入手机号"></div>
-          <div class="field"><label for="d-ocode">验证码</label><div class="code-row"><input id="d-ocode" inputmode="numeric" maxlength="6" placeholder="6 位验证码"><button class="btn btn-line btn-sm" type="button" data-sendcode>获取验证码</button></div></div>
-          <button class="btn btn-line" style="width:100%;height:44px" type="submit">加入机构并登录</button>
-        </form>
-        </div>
+        <p class="login-tip">机构医生登录后自动关联所属医疗机构；个人医生登录后使用个人版医生智能体。</p>
         <label class="agree" for="d-agree" style="margin-top:16px"><input type="checkbox" id="d-agree" checked><span>同意<a href="#doctor-login" onclick="return false">《用户服务协议》</a>与<a href="#doctor-login" onclick="return false">《AI 辅助服务知情同意书》</a>，知悉 AI 输出不构成诊断</span></label>
-        <div class="small-links"><span>还没有微医生账号？<button type="button" id="docReg">去注册</button></span><a href="#home">返回首页</a></div>
+        <div class="small-links"><span>新医生？<button type="button" id="docReg">注册微医生账号</button></span><button type="button" data-toast="请在微医生 App 或官网找回密码">忘记密码</button></div>
       </div></div>
     </div>
   </div>
   </main>
 
-  <nav class="m-tabbar" id="mTab" aria-label="底部导航"><a href="#home" data-m="home partners"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>首页</a><a href="#solutions" data-m="solutions"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>解决方案</a><a href="#join" data-m="join join-sp org-login sp-login org sp"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>机构入驻</a><a href="#doctor-login" data-m="doctor-login doctor"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>医生智能体</a></nav>
-  <footer class="site">
-    <div class="wrap">
-      <div><div style="display:flex;gap:10px;align-items:center;color:#fff;margin-bottom:12px"><svg width="32" height="32"><use href="#logo"/></svg><b style="font-family:var(--f-display);font-size:18px">非公医疗AI平台</b></div>
-        <p>指导单位：中国非公立医疗机构协会 医疗人工智能分会<br>建设运营：微医云</p></div>
-      <div><h4>医疗机构</h4><div class="fl"><a href="#solutions">选购解决方案</a><a href="#join">申请入驻</a><a href="#org-login">医疗机构登录</a></div></div>
-      <div><h4>服务机构</h4><div class="fl"><a href="#join-sp">申请上架方案</a><a href="#partners">入驻机构</a><a href="#sp-login">服务机构登录</a></div></div>
-      <div><h4>医生</h4><div class="fl"><a href="#doctor-login">医生登录</a><span>手机：待补充</span><span>邮箱：待补充</span></div></div>
-    </div>
-    <div class="bottom"><div class="wrap"><span>© 2026 非公医疗AI平台 版权所有</span><span>AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</span></div></div>
-  </footer>
+  <nav class="m-tabbar" id="mTab" aria-label="底部导航" style="grid-template-columns:repeat(3,1fr)"><a href="#home" data-m="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>首页</a><a href="#med" data-m="med join"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>医疗机构</a><a href="#supply" data-m="supply join-sp"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>服务商</a></nav>
+  <footer class="site f9"><div class="wrap">
+    <div class="top"><div class="fb"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b></div>
+      <nav><a href="#home">平台首页</a><a href="#supply">医疗服务商</a><a href="#med">医疗机构</a><span>联系我们：待补充</span></nav></div>
+    <div class="btm">指导单位：中国非公立医疗机构协会人工智能与机器人分会　建设运营：微医云<br>© 2026 非公医疗AI平台　AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</div>
+  </div></footer>
 </div>
 
 <!-- ================= DOCTOR APP ================= -->
@@ -1521,10 +1986,10 @@ footer.site{background:#2a3442}
 <!-- Modals -->
 <div class="modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="mbox">
-    <h3 id="authTitle">正在通过微医生账号登录</h3>
-    <p>微医生账号体系联合登录</p>
+    <h3 id="authTitle">正在登录</h3>
+    <p>微医生账号体系</p>
     <div class="auth-flow" id="authFlow">
-      <div class="auth-step"><span class="s">✓</span>微医生账号授权</div>
+      <div class="auth-step"><span class="s">✓</span>验证微医生账号</div>
       <div class="auth-step"><span class="s">✓</span>核验医师执业身份</div>
       <div class="auth-step"><span class="s">✓</span>匹配所属机构席位</div>
     </div>
@@ -1534,7 +1999,7 @@ footer.site{background:#2a3442}
   <div class="mbox">
     <button class="mclose" type="button" data-close aria-label="关闭">×</button>
     <h3 id="regTitle">注册微医生账号</h3>
-    <p>医生账号统一使用微医生账户体系。正式版点击后将跳转至微医生注册流程，完成注册与医师认证后返回本平台即可登录。</p>
+    <p>医生账号统一使用微医生账户体系。点击后跳转至微医生页面完成注册与医师认证，完成后回到本平台用手机号登录即可。</p>
     <div class="m-actions"><button class="btn btn-line" type="button" data-close>取消</button><button class="btn btn-primary" type="button" data-close data-toast="正在跳转微医生注册…">前往微医生注册</button></div>
   </div>
 </div>
@@ -1553,7 +2018,7 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show')
 document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast)});
 
 /* ---------- Router ---------- */
-const VIEWS=['home','solutions','partners','join','join-sp','org-login','sp-login','org','sp','doctor-login','doctor'];
+const VIEWS=['home','med','supply','join','join-sp','org-login','sp-login','org','sp','doctor-login','doctor'];
 const ALIAS={'join-sp':'join','sp-login':'org-login'};
 function route(){
   let v=(location.hash||'#home').slice(1);
@@ -1572,7 +2037,7 @@ function route(){
   $('#site').hidden=isApp;
   $('#docApp').classList.toggle('on',isApp);
   $$('.view').forEach(el=>el.classList.toggle('on',el.dataset.view===vv));
-  $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===vv||((v==='org'||v==='sp')&&a.dataset.nav==='org-login')));
+  const navKey=v==='join'?'med':v==='join-sp'?'supply':vv;document.body.dataset.v=navKey;$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===navKey));
   $('#nav').classList.remove('open');
   const orgLink=$('[data-nav="org-login"]'),hdrOrg=$('#hdrOrg');
   const ws=state.org?'#org':state.sp?'#sp':'';
@@ -1585,19 +2050,19 @@ function route(){
 
 /* ---------- 角色入口 ---------- */
 function showRole(r,scroll){$$('.role-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.rt===r));$$('.role-panel').forEach(p=>p.classList.toggle('on',p.dataset.rp===r));if(scroll){const t=$('.role-tabs'),nb=$('.navbar');const off=(nb&&getComputedStyle(nb).position==='sticky'?nb.offsetHeight:0)+12;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:reduce?'auto':'smooth'})}}
-$('.role-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)showRole(b.dataset.rt)});
+if($('.role-tabs'))$('.role-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)showRole(b.dataset.rt)});
 $$('[data-role]').forEach(b=>b.addEventListener('click',()=>showRole(b.dataset.role,true)));
 $$('[data-reg]').forEach(b=>b.addEventListener('click',()=>$('#regModal').hidden=false));
-const JOIN={med:{h:'医疗机构入驻登记',p:'提交后由平台工作人员审核并联系您，审核通过后为机构开通账号，即可选购服务、开通医生席位。',rule:'《医疗机构入驻须知》',btn:'提交登记信息'},
-  sp:{h:'服务机构入驻申请',p:'提交机构与拟上架方案信息，平台审核资质与方案合规性后上架，并开通服务机构账号。',rule:'《服务机构入驻与方案上架规范》',btn:'提交入驻申请'}};
+const JOIN={med:{h:'医疗机构入驻申请',p:'提交后平台工作人员将在 3 个工作日内与您联系。审核通过完成入驻后，可查看医疗服务商联系方式并对接方案，首批试点机构优先安排。',rule:'《医疗机构入驻须知》',btn:'提交入驻申请',crumb:'<a href="#home">首页</a> / <a href="#med">医疗机构</a> / 入驻申请'},
+  sp:{h:'医疗服务商入驻申请',p:'提交机构与拟上架方案信息，平台审核资质与方案合规性后在医疗机构页上架展示，入驻医疗机构可直接与您联系。',rule:'《医疗服务商入驻与方案上架规范》',btn:'提交入驻申请',crumb:'<a href="#home">首页</a> / <a href="#supply">医疗服务商</a> / 入驻申请'}};
 let joinMode='med';
-function setJoinMode(m){joinMode=m;const c=JOIN[m];$('#joinH1').textContent=c.h;$('#joinP').textContent=c.p;$('#joinRule').textContent=c.rule;$('#joinSubmit').textContent=c.btn;
+function setJoinMode(m){joinMode=m;const c=JOIN[m];$('#joinH1').textContent=c.h;$('#joinCrumb').innerHTML=c.crumb;$('#joinP').textContent=c.p;$('#joinRule').textContent=c.rule;$('#joinSubmit').textContent=c.btn;
   $$('[data-jm]').forEach(a=>a.classList.toggle('on',a.dataset.jm===m));
   $$('[data-jf]').forEach(el=>{el.hidden=el.dataset.jf!==m});
   $('#j-name').placeholder=m==='sp'?'与营业执照一致的企业 / 机构名称':'与营业执照一致';
   $('#joinForm').hidden=false;$('#joinOk').hidden=true}
 const LOGIN={med:{ah:'医疗机构工作台',ap:'查看入驻进度、已选购服务、本院医生与专属对接人。',h:'医疗机构登录',sub:'适用于已开通账号的入驻医疗机构',acc:'hzhr-kq-0012',pwd:'hzhr@2026',btn:'登录医疗机构工作台',join:'#join'},
-  sp:{ah:'服务机构工作台',ap:'管理已上架方案，跟进医疗机构的选购意向与签约。',h:'服务机构登录',sub:'适用于已开通账号的入驻服务机构',acc:'qzt-sp-0003',pwd:'qzt@2026',btn:'登录服务机构工作台',join:'#join-sp'}};
+  sp:{ah:'医疗服务商工作台',ap:'管理已上架方案，跟进医疗机构的选购意向与签约。',h:'医疗服务商登录',sub:'适用于已开通账号的入驻医疗服务商',acc:'qzt-sp-0003',pwd:'qzt@2026',btn:'登录医疗服务商工作台',join:'#join-sp'}};
 let loginMode='med';
 function setLoginMode(m){loginMode=m;const c=LOGIN[m];$('#loginArtH').textContent=c.ah;$('#loginArtP').textContent=c.ap;$('#loginH3').textContent=c.h;$('#loginSub').textContent=c.sub;$('#o-acc').value=c.acc;$('#o-pwd').value=c.pwd;$('#loginBtn').textContent=c.btn;$('#loginJoin').href=c.join;
   $$('[data-lm]').forEach(a=>a.classList.toggle('on',a.dataset.lm===m))}
@@ -1730,32 +2195,32 @@ function drawFundus(c){
 }
 function noise(x,W,H,r,a){const im=x.getImageData(0,0,W,H),d=im.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*255*a;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(im,0,0)}
 
-drawPano($('#miniPano'));
+if($('#miniPano'))drawPano($('#miniPano'));
 
 /* ---------- Home: scenarios & logos ---------- */
 
 /* ---------- 合作伙伴解决方案 ---------- */
 const PTS=[
-  {k:'wy',mono:'微',color:'#2b62d9',name:'微医',org:'非公医疗AI平台 建设运营方',sub:'五类 AI 与运营服务',
-   tags:['平台运营','AI 应用','运营带教'],
-   intro:'作为非公医疗AI平台的建设运营方，提供公共算力、医疗大模型能力与平台运营支撑，并面向入驻机构提供医生智能体、医保智能风控、患者管理与 AI 随访、数据接入与积分、运营带教五类服务。',
+  {k:'wy',mono:'微',color:'#2b62d9',name:'微医',org:'非公医疗AI平台 建设运营方',sub:'四类智能体与数据产品',
+   tags:['平台运营','AI 智能体','数据产品'],
+   intro:'作为非公医疗AI平台的建设运营方，提供腾讯云国产化算力、医疗大模型能力与平台运营支撑。首批面向医疗机构提供四类智能体：医生智能体、患者管理、医保费控风控、运营提效，以及数据治理、数据资产化等数据产品。支持云端调用，也支持在医院私有化部署。',
    blocks:[
-    {t:'医生智能体',for:'适用于希望提升医生诊疗效率与规范性的各类非公医疗机构。',
-     f:[['循证问答','临床问题即问即答，答案附指南与文献来源'],['影像辅助解读','胸片、口腔全景片、眼底照相等影像结构化辅助解读'],['病历辅助','病历书写辅助与内涵质控提示'],['专科模型','口腔、医美、眼科等专科场景适配']],
-     v:[['效率','减少查阅文献与书写病历时间'],['规范','输出附来源，行为可追溯'],['可控','三层校验：数据约束、指南校验、专家把关']]},
-    {t:'医保智能风控',for:'适用于医保定点非公医疗机构，尤其是医保结算占比较高的机构。',
-     f:[['事前提醒','医生开方与诊疗项目实时合规提示'],['事后审核','结算数据批量审核，识别高风险单据'],['飞检自查','对照常见违规场景生成自查清单'],['按效付费','按实际减少的拒付金额约定比例结算']],
-     v:[['降损','减少医保拒付与罚款'],['合规','守护医保基金安全'],['省心','价值与收益直接挂钩']]},
-    {t:'患者管理与 AI 随访',for:'适用于慢病、专科长期管理及复购需求明显的机构。',
-     f:[['患者画像','基于就诊数据的分层与精准触达'],['AI 随访','按病种自动生成随访计划并执行'],['居家管理','健康宣教与居家监测提醒'],['院内嵌入','可嵌入机构公众号或小程序']],
-     v:[['粘性','提升患者依从性与复诊'],['效率','随访人力大幅节省'],['体验','全周期服务更连续']]},
-    {t:'数据接入与积分',for:'适用于希望盘活沉睡数据、降低 AI 使用成本的机构。',
-     f:[['多源接入','支持 HIS、LIS、PACS、电子病历等系统'],['强制脱敏','明确权属、使用边界与收益分配'],['积分兑换','数据贡献换积分，积分订阅应用服务'],['全程留痕','数据调用可审计、可回溯']],
-     v:[['盘活','数据从沉睡资源变为可用资产'],['降本','积分抵扣服务费用'],['安全','四统一管理体系']]},
-    {t:'运营带教服务',for:'适用于希望快速用好 AI 工具、提升经营能力的机构。',
-     f:[['SOP 输出','患者管理与服务流程标准化'],['工具培训','医生与员工 AI 工具上手培训'],['专病运营','专病运营方案制定与执行'],['医生 IP','专科医生品牌打造与内容支持']],
-     v:[['上手快','从开通到用起来'],['见效快','有方法、有抓手'],['可持续','从卖工具到卖服务']]}],
-   facts:['平台建设运营方','腾讯云独立空间部署','提供公共算力与数据层']},
+    {t:'医生智能体',for:'适用于希望提升医生诊疗能力与规范性的各类非公医疗机构，把大专家的学科能力下沉给普通医生。',
+     f:[['循证问答','临床问题即问即答，答案附指南与文献来源'],['影像辅助解读','胸片、口腔全景片、眼底照相等影像结构化辅助解读'],['智能病历','病历书写辅助与内涵质控提示'],['专科模型','口腔、医美、眼科等专科场景适配']],
+     v:[['下沉','大专家学科能力下沉到普通医生'],['规范','输出附来源，行为可追溯'],['可控','三层校验：数据约束、指南校验、专家把关']]},
+    {t:'患者管理',for:'适用于慢病、专科长期管理需求明显的机构。',
+     f:[['患者分层','基于就诊数据的分层管理与精准触达'],['长期随访','按病种自动生成随访计划并执行'],['全周期健康管理','健康宣教与居家监测提醒'],['院内嵌入','可嵌入机构公众号或小程序']],
+     v:[['依从','提升患者依从性与复诊'],['效率','随访人力大幅节省'],['体验','全周期服务更连续']]},
+    {t:'医保费控风控',for:'适用于医保定点非公医疗机构，尤其是医保结算占比较高的机构。',
+     f:[['事前提醒','医生开方与诊疗项目实时合规提示'],['事中监控','诊疗过程中费用与医保规则同步校验'],['事后审核','结算数据批量审核，识别高风险单据'],['飞检自查','对照常见违规场景生成自查清单']],
+     v:[['降损','降低医保拒付与飞检风险'],['合规','把医保规则嵌进运营流程'],['省心','全流程管控，减轻人工审核']]},
+    {t:'运营提效',for:'适用于希望打通院内数据、提升经营管理水平的机构。',
+     f:[['数据打通','对接 HIS、LIS、PACS、电子病历等院内系统'],['经营分析','门诊量、收入结构、科室与医生绩效多维分析'],['辅助决策','经营异常预警与改进建议'],['运营支持','服务流程标准化与 AI 工具培训']],
+     v:[['看得清','经营状况一屏掌握'],['决策快','数据支撑管理决策'],['可落地','有方法、有工具、有培训']]},
+    {t:'数据产品',for:'适用于希望规范管理院内数据、释放数据价值的机构。',
+     f:[['数据治理','多源接入、标准化与质量治理'],['强制脱敏','明确权属与使用边界'],['数据资产化','数据资源盘点、确权与资产登记'],['全程留痕','数据调用可审计、可回溯']],
+     v:[['盘活','数据从沉睡资源变为可用资产'],['规范','统一标准，数据质量可控'],['安全','四统一管理体系']]}],
+   facts:['平台建设运营方','已完成算法备案','腾讯云国产化算力','支持私有化部署']},
   {k:'qzt',mono:'全',color:'#2f6fe4',name:'全诊通',org:'杭州全诊医学',sub:'医院 AI 生产与进化平台',
    tags:['AI 病历','智能体平台','私有化部署'],
    intro:'全诊医学自研后训练医学大模型，全诊大模型算法已通过国家网信办深度合成算法备案。“全诊通”医院 AI 生产与进化平台由 APP Builder、智能体生产、大模型训练与推理、数据合成与标注四大平台组成，支持院内私有化部署、数据不出院，帮助医疗机构构建可自主运转、闭环进化的 AI 能力。',
@@ -1786,29 +2251,31 @@ function renderPT(){
     <div class="pt-head"><i class="pt-mono" style="background:${p.color};font-style:normal">${p.mono}</i><div><h3>${p.name}</h3><div style="font-size:13px;color:var(--sub)">${p.org}</div></div><div class="pt-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
     <p class="pt-intro">${p.intro}</p>
     ${p.blocks?`<div class="pt-sub">核心服务</div><div class="sol-tabs" id="wySub" role="tablist">${p.blocks.map((b,i)=>`<button type="button" role="tab" aria-selected="${i===wySub}" class="${i===wySub?'on':''}" data-sub="${i}">${b.t}</button>`).join('')}</div><div class="sol-panel pt-block"><div><h3>${p.blocks[wySub].t}</h3><p class="for">${p.blocks[wySub].for}</p><div class="feat">${p.blocks[wySub].f.map((f,i)=>`<div class="feat-item"><div class="feat-hd"><span class="feat-no">${i+1}</span><span class="feat-t">${f[0]}</span></div><span class="feat-d">${f[1]}</span></div>`).join('')}</div></div>
-    <div class="sol-side"><h4>医疗机构获得的价值</h4>${p.blocks[wySub].v.map(v=>`<div class="value-row"><span class="vv">${v[0]}</span><span>${v[1]}</span></div>`).join('')}<a class="btn btn-primary" href="#join" style="margin-top:auto">医疗机构申请选购</a></div></div>`:''}
+    <div class="sol-side"><h4>医疗机构获得的价值</h4>${p.blocks[wySub].v.map(v=>`<div class="value-row"><span class="vv">${v[0]}</span><span>${v[1]}</span></div>`).join('')}<a class="btn btn-primary" href="#join" style="margin-top:auto">医疗机构入驻申请</a></div></div>`:''}
     ${p.prods?`<div class="pt-sub">核心产品与能力</div>
     <div class="pt-prods">${p.prods.map(x=>`<div class="pt-prod"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:''}
     <div class="pt-sub">资质与实力</div>
     <div class="pt-facts">${p.facts.map(f=>`<span>${f}</span>`).join('')}</div>
+    <div class="pt-sub">联系方式</div>
+    <div class="pt-lock"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><div class="rows"><div><span>联系人</span><i>***</i></div><div><span>电话</span><i>1** **** ****</i></div><div><span>邮箱</span><i>****@****.com</i></div></div><small>医疗机构入驻完成后可查看医疗服务商联系方式</small></div><a class="btn btn-line btn-sm" href="#join">医疗机构入驻申请</a></div>
   </div>
 `;
 }
 $('#ptPanel').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b){wySub=+b.dataset.sub;renderPT()}});
 $('#ptPick').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b){ptCur=b.dataset.pt;renderPT()}});
 renderPT();
-$('#homeScen').innerHTML=PTS.map(p=>`<a class="scen" href="#solutions" data-pt="${p.k}"><span class="ic" style="background:${p.color};color:#fff;font-weight:700;font-size:18px">${p.mono}</span><h3>${p.name}</h3><p>${p.sub}</p></a>`).join('');
-$('#homeScen').addEventListener('click',e=>{const a=e.target.closest('[data-pt]');if(a){ptCur=a.dataset.pt;renderPT()}});
+if($('#homeScen'))$('#homeScen').innerHTML=PTS.map(p=>`<a class="scen" href="#med" data-pt="${p.k}"><span class="ic" style="background:${p.color};color:#fff;font-weight:700;font-size:18px">${p.mono}</span><h3>${p.name}</h3><p>${p.sub}</p></a>`).join('');
+if($('#homeScen'))$('#homeScen').addEventListener('click',e=>{const a=e.target.closest('[data-pt]');if(a){ptCur=a.dataset.pt;renderPT()}});
 /* ---------- Partners ---------- */
 const PARTNERS=[
   ['杭州和睿口腔医院','口腔','华东',['医生智能体','影像辅助']],
   ['北京明视眼科医院','眼科','华北',['影像辅助','患者随访']],
-  ['广州雅颜医疗美容门诊部','医美','华南',['医生智能体','运营带教']],
-  ['成都安和生殖专科医院','辅助生殖','西南',['患者随访','数据积分']],
+  ['广州雅颜医疗美容门诊部','医美','华南',['医生智能体','运营提效']],
+  ['成都安和生殖专科医院','辅助生殖','西南',['患者随访','数据产品']],
   ['武汉康骨骨科医院','骨科','华中',['医保风控','影像辅助']],
   ['苏州杏林国医馆','中医','华东',['医生智能体','患者随访']],
   ['石家庄博仁医院','综合','华北',['医保风控','病历质控']],
-  ['重庆齿悦口腔连锁','口腔','西南',['运营带教','患者随访']],
+  ['重庆齿悦口腔连锁','口腔','西南',['运营提效','患者随访']],
   ['深圳睛彩眼科连锁','眼科','华南',['医生智能体','影像辅助']],
 ];
 const COLORS=['#1f2a8a','#2f6fe4','#163a7a','#4a5fc1','#1f6f9c','#3b4c7a'];
@@ -1821,7 +2288,53 @@ function renderP(){
   $('#pGrid').innerHTML=list.length?list.map((p,i)=>`<div class="p-card"><div class="p-logo" style="background:${COLORS[i%COLORS.length]}">${p[0].replace(/^(北京|杭州|广州|成都|武汉|苏州|石家庄|重庆|深圳)/,'').slice(0,1)}</div><div style="min-width:0"><h4>${p[0]}</h4><div class="p-meta">${p[1]}专科 · ${p[2]}地区 · 首批入驻</div><div class="p-mods">${p[3].map(m=>`<span>${m}</span>`).join('')}</div></div></div>`).join(''):`<div class="empty">该筛选条件下暂无合作机构，<a href="#join" style="color:var(--blue)">欢迎申请入驻</a></div>`;
 }
 renderP();
-$('#homeLogos').innerHTML=PARTNERS.slice(0,6).map(p=>`<div class="logo-tile"><div><b>${p[0]}</b>${p[1]}专科 · ${p[2]}</div></div>`).join('');
+
+/* ---------- 供需体验：方案匹配 + 上架预览 ---------- */
+const SOLS=[
+ {n:'医生智能体',k:'wy',d:'循证问答、影像辅助、智能病历，把大专家学科能力下沉给普通医生。',pb:['医生能力提升','病历质控'],sp:'*'},
+ {n:'患者管理智能体',k:'wy',d:'长期随访与全周期健康管理，提升依从性与复诊。',pb:['患者管理'],sp:'*'},
+ {n:'医保费控风控智能体',k:'wy',d:'事前、事中、事后全程管控，降低拒付和飞检风险。',pb:['医保合规'],sp:'*'},
+ {n:'运营提效智能体',k:'wy',d:'打通院内数据，做经营分析与辅助决策。',pb:['经营提效'],sp:'*'},
+ {n:'数据治理与资产化',k:'wy',d:'多源数据接入、标准化治理与数据资产登记。',pb:['数据治理'],sp:'*'},
+ {n:'AI 病历书写与质控',k:'qzt',d:'医患对话自动生成病历，深度内涵质控，支持院内私有化部署。',pb:['病历质控','医生能力提升'],sp:'*'},
+ {n:'医院 AI 门户与医生分身',k:'qzt',d:'覆盖预约、就诊、随访的患者全旅程服务。',pb:['患者管理'],sp:'*'},
+ {n:'AI 电子病历生成与质控',k:'mlt',d:'语音实时转写，5 秒内生成结构化病历并多维质控。',pb:['病历质控'],sp:'*'},
+ {n:'5G AR 远程诊疗与 MDT 会诊',k:'mlt',d:'远程指导、示教带教与多学科会诊全流程。',pb:['医生能力提升'],sp:'*'},
+ {n:'辅助生殖全病程管理',k:'jx',d:'个案管理师全程跟踪，覆盖生命起点到孕产守护。',pb:['患者管理','医生能力提升'],sp:['辅助生殖']},
+ {n:'可弯腹腔镜手术器械',k:'hj',d:'常规腔镜系统上实现精细转角操作，让精细手术能力下沉。',pb:['医生能力提升'],sp:['综合','骨科']}
+];
+const ptOf=k=>PTS.find(p=>p.k===k);
+const LOCK_LINE='<span>联系方式：入驻后可查看</span>';
+function solCard(o,why,btn){const p=ptOf(o.k)||{mono:o.mono||'新',color:o.color||'#7ab928',name:o.by};return `<div class="sol-card"><i class="pt-mono" style="background:${p.color};font-style:normal">${p.mono}</i><div style="min-width:0"><h4>${o.n}<span class="by">${p.name}</span></h4><p>${o.d}</p>${why&&why.length?`<div class="why">${why.map(w=>`<span>${w}</span>`).join('')}</div>`:''}<div class="ft">${LOCK_LINE}${btn||''}</div></div></div>`}
+const mState={sp:new Set(['口腔']),pb:new Set(['病历质控','医保合规'])};
+function togglePick(box,set,attr,multi,cb){box.addEventListener('click',e=>{const b=e.target.closest('[data-'+attr+']');if(!b)return;const v=b.dataset[attr];if(multi){set.has(v)?set.delete(v):set.add(v)}else{set.clear();set.add(v)}$$('button',box).forEach(x=>x.classList.toggle('on',set.has(x.dataset[attr])));cb()})}
+function renderMatch(){
+  const kw=(window.__mkw||'').trim();const kwEl=$('#mKw');
+  let list=SOLS.map(o=>{const why=o.pb.filter(x=>mState.pb.has(x));const spOk=o.sp==='*'||[...mState.sp].some(x=>o.sp.includes(x));const spHit=o.sp!=='*'&&spOk;let sc=why.length*2+(spHit?1:0);if(!spOk)sc=-1;if(kw){const hay=o.n+o.d+o.pb.join('');sc=hay.includes(kw)?sc+5:-1}return {o,why:spHit?[...why,[...mState.sp].find(x=>o.sp.includes(x))+'专科']:why,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,5);
+  if(kwEl){kwEl.hidden=!kw;kwEl.innerHTML=kw?`搜索“${kw.replace(/[<>&"]/g,'')}” · <button type="button" id="mKwClear" style="color:var(--blue)">清除</button>`:''}
+  $('#mCount').textContent=list.length?`共 ${list.length} 个方案`:'';
+  $('#mList').innerHTML=list.length?list.map(x=>solCard(x.o,x.why,`<button type="button" data-goto="${x.o.k}">查看方案详情 ›</button>`)).join(''):'<div class="empty">暂未找到匹配方案，可换个条件试试，或直接提交入驻申请，由平台工作人员为您推荐。</div>';
+}
+window.__renderMatch=renderMatch;
+togglePick($('#mSpec'),mState.sp,'sp',false,renderMatch);
+togglePick($('#mProb'),mState.pb,'pb',true,renderMatch);
+$('#matchSec').addEventListener('click',e=>{if(e.target.id==='mKwClear'){window.__mkw='';$('#askq').value='';renderMatch();return}const g=e.target.closest('[data-goto]');if(g){ptCur=g.dataset.goto;wySub=0;renderPT();$('#ptSec').scrollIntoView({behavior:'smooth'})}});
+renderMatch();
+const PB2MOD={'病历质控':['病历质控','医生智能体'],'医保合规':['医保风控'],'患者管理':['患者随访'],'医生能力提升':['医生智能体','影像辅助'],'经营提效':['运营提效'],'数据治理':['数据产品']};
+const pState={sp:new Set(['口腔','眼科']),pb:new Set(['病历质控'])};
+function renderPrev(){
+  const esc=v=>v.replace(/[<>&"]/g,'');
+  const o={n:esc($('#pvName').value.trim()||'未命名方案'),d:esc($('#pvDesc').value.trim()||'一句话介绍您的方案'),by:esc($('#pvOrg').value.trim()||'您的机构'),mono:esc(($('#pvOrg').value.trim()||'新').slice(0,1))};
+  $('#pvCard').innerHTML=solCard(o,[...pState.pb,...[...pState.sp].map(x=>x+'专科')],'<button type="button" disabled>查看方案详情 ›</button>');
+  const mods=new Set([...pState.pb].flatMap(x=>PB2MOD[x]||[]));
+  const hits=PARTNERS.filter(p=>pState.sp.has(p[1])||p[3].some(m=>mods.has(m)));
+  $('#pvHit').innerHTML=`<b>${hits.length}</b> 家<p>首批入驻医疗机构的专科或意向服务与您的方案匹配</p>${hits.length?`<div class="names">${hits.map(p=>`<span>${p[0]}</span>`).join('')}</div>`:''}`;
+}
+togglePick($('#pvSpec'),pState.sp,'sp',true,renderPrev);
+togglePick($('#pvProb'),pState.pb,'pb',true,renderPrev);
+['#pvName','#pvOrg','#pvDesc'].forEach(id=>$(id).addEventListener('input',renderPrev));
+renderPrev();
+if($('#homeLogos'))$('#homeLogos').innerHTML=PARTNERS.slice(0,6).map(p=>`<div class="logo-tile"><div><b>${p[0]}</b>${p[1]}专科 · ${p[2]}</div></div>`).join('');
 
 /* ---------- Join form ---------- */
 const PROV='北京 天津 河北 山西 内蒙古 辽宁 吉林 黑龙江 上海 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 重庆 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆'.split(' ');
@@ -1836,7 +2349,7 @@ $('#joinForm').addEventListener('submit',e=>{
   if(!$('#j-agree').checked){toast('请先阅读并同意入驻须知');return}
   const name=$('#j-name').value.trim(),phone=$('#j-phone').value.trim();
   const no=(joinMode==='sp'?'FW':'RZ')+new Date().toISOString().slice(0,10).replace(/-/g,'')+String(Math.floor(Math.random()*9000)+1000);
-  const ok=$('#joinOk');$('#joinForm').hidden=true;ok.hidden=false;ok.innerHTML=`<div class="success"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>${joinMode==='sp'?'入驻申请已提交':'登记信息已提交'}</h3><p>感谢「${name.replace(/[<>&"]/g,'')}」申请入驻。平台工作人员将在 3 个工作日内联系 ${phone.slice(0,3)}****${phone.slice(-4)}，${joinMode==='sp'?'资质与方案审核通过后上架方案并开通服务机构账号':'审核通过后为机构开通账号'}。</p><div class="ticket">受理编号 <b class="num">${no}</b></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px"><a class="btn btn-line" href="#solutions">了解解决方案</a><a class="btn btn-primary" href="#home">返回首页</a></div></div>`;
+  const ok=$('#joinOk');$('#joinForm').hidden=true;ok.hidden=false;ok.innerHTML=`<div class="success"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>入驻申请已提交</h3><p>感谢「${name.replace(/[<>&"]/g,'')}」提交入驻申请。平台工作人员将在 3 个工作日内联系 ${phone.slice(0,3)}****${phone.slice(-4)}，${joinMode==='sp'?'沟通资质审核与方案上架安排':'沟通需求与入驻安排'}。</p><div class="ticket">受理编号 <b class="num">${no}</b></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px"><a class="btn btn-line" href="#med">查看方案</a><a class="btn btn-primary" href="#home">返回首页</a></div></div>`;
   window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 });
 
@@ -1852,18 +2365,18 @@ function drawQR(c){const x=c.getContext('2d'),N=29,s=c.width/N,r=rnd(42);x.fillS
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(r()>.52)x.fillRect(i*s,j*s,s,s)}
   [[0,0],[N-7,0],[0,N-7]].forEach(([a,b])=>{x.fillStyle='#fff';x.fillRect((a-1)*s,(b-1)*s,9*s,9*s);x.fillStyle='#1f2a8a';x.fillRect(a*s,b*s,7*s,7*s);x.fillStyle='#fff';x.fillRect((a+1)*s,(b+1)*s,5*s,5*s);x.fillStyle='#1f2a8a';x.fillRect((a+2)*s,(b+2)*s,3*s,3*s)});
   x.fillStyle='#fff';x.fillRect(c.width/2-22,c.height/2-22,44,44);x.fillStyle='#2f6fe4';x.beginPath();x.roundRect?x.roundRect(c.width/2-18,c.height/2-18,36,36,8):x.rect(c.width/2-18,c.height/2-18,36,36);x.fill();x.fillStyle='#fff';x.font='bold 15px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('微',c.width/2,c.height/2+1)}
-drawQR($('#qr'));
+if($('#qr'))drawQR($('#qr'));
 function wdrLogin(type){
   if(!$('#d-agree').checked){toast('请先同意服务协议与知情同意书');return}
   state.docType=type==='personal'?'personal':'org';
-  $$('#authFlow .auth-step')[2].lastChild.textContent=state.docType==='personal'?'开通个人版权益':'关联所属机构席位';
+  
   const m=$('#authModal'),steps=$$('.auth-step',m);m.hidden=false;
   steps.forEach(s=>{s.className='auth-step'});let i=0;
   (function next(){if(i>0)steps[i-1].className='auth-step done';if(i<steps.length){steps[i].className='auth-step doing';i++;setTimeout(next,reduce?150:650)}else setTimeout(()=>{m.hidden=true;state.doctor=true;saveAuth();location.hash='#doctor'},350)})();
 }
 $$('[data-wdr]').forEach(b=>b.addEventListener('click',()=>wdrLogin(b.dataset.wdr)));
-$('#docSms').addEventListener('submit',e=>{e.preventDefault();if(!/^1\d{10}$/.test($('#d-phone').value.trim())){toast('请输入 11 位手机号');return}if(!/^\d{4,6}$/.test($('#d-code').value.trim())){toast('请输入 6 位验证码');return}wdrLogin('personal')});
-$('#docOrg').addEventListener('submit',e=>{e.preventDefault();if(!$('#d-inv').value.trim()){toast('请输入机构邀请码');return}if(!/^1\d{10}$/.test($('#d-ophone').value.trim())){toast('请输入 11 位手机号');return}if(!/^\d{4,6}$/.test($('#d-ocode').value.trim())){toast('请输入 6 位验证码');return}wdrLogin('org')});
+$('#docSms').addEventListener('submit',e=>{e.preventDefault();if(!/^1\d{10}$/.test($('#d-phone').value.trim())){toast('请输入 11 位手机号');return}if(!/^\d{4,6}$/.test($('#d-code').value.trim())){toast('请输入 6 位验证码');return}wdrLogin('org')});
+$('#docPwd').addEventListener('submit',e=>{e.preventDefault();if(!/^1\d{10}$/.test($('#d-pphone').value.trim())){toast('请输入 11 位手机号');return}if(!$('#d-pwd').value){toast('请输入密码');return}if(!/^\d{4,6}$/.test($('#d-pcode').value.trim())){toast('请输入 6 位动态验证码');return}wdrLogin('org')});
 $('#docReg').addEventListener('click',()=>$('#regModal').hidden=false);
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))if(m.id!=='authModal')m.hidden=true}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#regModal').hidden=true});
@@ -2033,8 +2546,32 @@ function resetImg(){drop.innerHTML=dropInit;
   $('#report').innerHTML=`<h3>辅助解读报告 <span class="tag">AI 生成</span></h3><div class="report-empty"><p>上传影像后将在此生成结构化报告。</p><p class="disclaimer">辅助解读不构成诊断结论，结果需由具备资质的医生复核。</p></div>`;
 }
 
-$('#askbar').addEventListener('submit',e=>{e.preventDefault();const q=$('#askq').value.trim();if(state.doctor){location.hash='#doctor';if(q&&!agentLive()){setTimeout(()=>{input.value=q;send()},120)}}else{toast('请先使用微医生账号登录后提问');location.hash='#doctor-login'}});
+$('#askbar').addEventListener('submit',e=>{e.preventDefault();window.__mkw=$('#askq').value.trim();location.hash='#med';setTimeout(()=>{window.__renderMatch&&window.__renderMatch();const t=$('#matchSec');t&&t.scrollIntoView({behavior:'smooth'})},80)});
 route();
+})();
+
+/* ===== v8：轮播 + 子站锚点导航 ===== */
+(function(){
+  const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-bn]').forEach(bn=>{
+    const slides=[...bn.querySelectorAll('.bn-slide')],btns=[...bn.querySelectorAll('.bn-bar button')];let cur=0,timer=null;
+    function show(k){cur=(k+slides.length)%slides.length;slides.forEach((x,i)=>x.classList.toggle('on',i===cur));btns.forEach((b,i)=>{b.classList.remove('on');void b.offsetWidth;b.classList.toggle('on',i===cur)})}
+    function start(){stop();if(!reduceM)timer=setInterval(()=>{if(bn.offsetParent)show(cur+1)},5500)}
+    function stop(){if(timer)clearInterval(timer);timer=null}
+    btns.forEach((b,i)=>{b.addEventListener('click',()=>{show(i);start()});b.addEventListener('mouseenter',()=>{show(i)})});
+    bn.addEventListener('mouseenter',()=>{bn.classList.add('paused');stop()});bn.addEventListener('mouseleave',()=>{bn.classList.remove('paused');start()});
+    start();
+  });
+  const off=()=>{const h=document.querySelector('.rh');return (h?h.getBoundingClientRect().height:0)+(innerWidth<=640?44:0)};
+  function go(id){const t=document.getElementById(id);if(!t)return;const y=id.endsWith('Top')?0:t.getBoundingClientRect().top+scrollY-off()+1;window.scrollTo({top:y,behavior:reduceM?'auto':'smooth'})}
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const site=a.dataset.site,id=a.dataset.go;
+    if((location.hash||'#home').slice(1)!==site){location.hash=site;setTimeout(()=>go(id),80)}else go(id)});
+  function spy(){const v=document.body.dataset.v;const nav=document.querySelector('.rh-nav[data-for="'+(v==='supply'?'sp':'med')+'"]');if(!nav)return;
+    const links=[...nav.querySelectorAll('a')];const view=(location.hash||'#home').slice(1);
+    if(view!=='med'&&view!=='supply'){links.forEach(l=>l.classList.remove('on'));return}
+    let on=links[0];links.forEach(l=>{const t=document.getElementById(l.dataset.go);if(t&&t.offsetParent!==null&&t.getBoundingClientRect().top-off()<=8)on=l});
+    links.forEach(l=>l.classList.toggle('on',l===on))}
+  addEventListener('scroll',spy,{passive:true});addEventListener('hashchange',()=>setTimeout(spy,30));setTimeout(spy,50);
 })();
 </script>
 
