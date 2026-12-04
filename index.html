@@ -1,7 +1,17 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.steps.s3{grid-template-columns:repeat(3,1fr)}
+<html lang="zh-CN"><head><meta charset="utf-8"><title>非公医疗AI平台</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.steps.s3{grid-template-columns:repeat(3,1fr)}
 .steps.s4{grid-template-columns:repeat(4,1fr)}
 .cap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cap-grid.base-grid{grid-template-columns:repeat(4,1fr)}
+.pvm-box{max-width:620px;max-height:88vh;overflow-y:auto}
+.pvm-badge{display:inline-block;font-size:12px;color:#4f8a10;background:#eaf6dc;border-radius:999px;padding:2px 10px;margin-bottom:14px}
+.pvm-box .pt-head h3{font-size:20px}
+.pvm-box .pt-lock{grid-template-columns:auto 1fr}
+.pvm-note{font-size:12.5px;color:var(--sub);margin-top:16px}
+@media (max-width:1080px){.cap-grid.base-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cap-grid.base-grid{grid-template-columns:1fr}}
+.pw-base{margin-top:14px;font-size:14px;color:var(--sub)}
+.pw-base b{color:var(--blue);font-weight:500}
 .cap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .cap .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue)}
 .cap h3{font-size:17px}
@@ -377,7 +387,7 @@ footer.site .bottom .wrap{display:flex;justify-content:space-between;gap:16px;pa
 .step p{font-size:13px;color:var(--sub)}
 
 /* ---------- 合作伙伴解决方案 ---------- */
-.pt-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.pt-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 .pt-pick button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0;transition:border-color .15s,box-shadow .15s}
 .pt-pick button:hover{border-color:var(--blue)}
 .pt-pick button.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
@@ -1453,6 +1463,50 @@ footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
   .rv-grid{margin-top:28px;gap:14px}.rv-col{padding:22px 18px}
 }
 
+
+/* v11 页脚兼容性修复：清除旧版 footer 栅格，署名按词组整体换行 */
+footer.site.f9 .wrap{display:block;padding-block:0;grid-template-columns:none}
+footer.site.f9 .top{padding-block:28px 14px}
+footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 26px}
+.ln{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:2px}
+.ln>span{white-space:nowrap}
+.pw-foot .ln{justify-content:center}
+.pw-top .r span{white-space:nowrap}
+.demo-tag{display:inline-block;font-size:12px;color:#b26b00;background:#fff4e0;border-radius:4px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+@media (max-width:640px){footer.site.f9 .top{flex-direction:column;align-items:flex-start;gap:14px}footer.site.f9 nav{gap:8px 18px}.ln{column-gap:14px}.ln>span.wrapok{white-space:normal}}
+@media (min-width:861px){.steps .step{text-align:center;padding:0 12px}.steps .step .no{margin:0 auto}.steps .step::before{left:calc(50% + 17px);right:calc(-50% + 17px)}}
+
+/* 入驻申请页横幅：与角色页白底极简首屏统一 */
+.pbanner,body[data-v="supply"] .pbanner{background:linear-gradient(180deg,#f6f9fd,#fff);color:var(--ink);border-bottom:1px solid #edf1f6}
+.pbanner::before{display:none}
+.pbanner .wrap{padding-block:44px 40px}
+.pbanner h1{color:var(--ink);text-shadow:none;font-family:var(--f-body);font-weight:700;font-size:34px;letter-spacing:.03em}
+.pbanner p{color:var(--sub)}
+.pbanner .crumb{color:var(--sub)}.pbanner .crumb a{color:var(--blue)}.pbanner .crumb a:hover{color:var(--blue);text-decoration:underline}
+@media (max-width:640px){.pbanner .wrap{padding-block:28px 24px}.pbanner h1{font-size:24px}}
+
+/* 首页一屏（12-04 Jason 二次调整）：角色入口=实色浅底卡片；基础服务=无边框的底部信息带，避免视觉重复 */
+.pw h1{margin-top:22px}
+.pw-roles{position:relative;z-index:3;margin-top:44px;gap:20px}
+.pw-role{border:0;box-shadow:none;padding:24px 24px;background:linear-gradient(135deg,#eef7e3,#f7fbf1)}
+.pw-role.med{background:linear-gradient(135deg,#e6effc,#f3f7fe)}
+.pw-role .ri{background:#fff;box-shadow:0 2px 8px rgba(76,140,20,.12)}
+.pw-role.med .ri{background:#fff;box-shadow:0 2px 8px rgba(47,111,228,.12)}
+.pw-role .ra{color:var(--green-d)}.pw-role.med .ra{color:var(--blue)}
+.pw-role:hover,.pw-role:focus-visible{box-shadow:0 16px 32px rgba(76,140,20,.14)}
+.pw-role.med:hover,.pw-role.med:focus-visible{box-shadow:0 16px 32px rgba(47,111,228,.14)}
+.pw-cap{position:relative;z-index:1;margin:56px auto 0;max-width:1080px;text-align:left;padding-top:28px;border-top:1px solid #edf1f6}
+.pc-h{text-align:center;margin-bottom:20px}
+.pc-h b{display:inline-block;font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.24em;text-indent:.24em}
+.pc-g{display:grid;grid-template-columns:repeat(4,1fr)}
+.pc-i{display:flex;gap:12px;align-items:flex-start;padding:2px 22px;background:none;border:0;border-left:1px solid #edf1f6}
+.pc-i:first-child{border-left:0;padding-left:0}
+.pc-i .ic{flex-shrink:0;width:auto;height:auto;background:none;color:var(--blue);padding-top:2px}
+.pc-i b{display:block;font-size:15px;color:var(--ink)}
+.pc-i div span{display:block;margin-top:3px;font-size:12.5px;line-height:1.6;color:var(--sub)}
+@media (max-height:820px) and (min-width:900px){.pw h1{margin-top:16px;font-size:clamp(30px,3.6vw,46px)}.pw-roles{margin-top:32px}.pw-cap{margin-top:36px;padding-top:22px}.pw-main{padding-top:8px;padding-bottom:20px}}
+@media (max-width:1080px){.pc-g{grid-template-columns:1fr 1fr;row-gap:18px}.pc-i:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:640px){.pw-cap{margin-top:36px;padding-top:22px}.pc-g{row-gap:16px}.pc-i{padding:0 0 0 14px;flex-direction:column;gap:6px}.pc-i:nth-child(odd){padding-left:0}}
 </style>
 
 <!-- ======= SVG symbols ======= -->
@@ -1483,12 +1537,12 @@ footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
 <div id="site">
   <header class="rh"><div class="wrap">
     <a class="rh-brand" href="#home" title="返回平台首页"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b><i class="sep"></i><span class="site" data-for="sp">医疗服务商</span><span class="site" data-for="med">医疗机构</span></a>
-    <nav class="rh-nav" data-for="sp"><a href="#supply" data-go="spValue" data-site="supply">平台价值</a><a href="#supply" data-go="prevSec" data-site="supply">上架体验</a><a href="#supply" data-go="spDemand" data-site="supply">需求广场</a><a href="#supply" data-go="spJoin" data-site="supply">入驻流程</a></nav><nav class="rh-nav" data-for="med"><a href="#med" data-go="medValue" data-site="med">平台价值</a><a href="#med" data-go="matchSec" data-site="med">方案匹配</a><a href="#med" data-go="ptSec" data-site="med">服务商方案</a><a href="#med" data-go="medJoin" data-site="med">入驻流程</a></nav>
+    <nav class="rh-nav" data-for="sp"><a href="#supply" data-go="spValue" data-site="supply">平台价值</a><a href="#supply" data-go="prevSec" data-site="supply">上架体验</a><a href="#supply" data-go="spJoin" data-site="supply">入驻流程</a></nav><nav class="rh-nav" data-for="med"><a href="#med" data-go="medValue" data-site="med">平台价值</a><a href="#med" data-go="matchSec" data-site="med">方案匹配</a><a href="#med" data-go="ptSec" data-site="med">服务商方案</a><a href="#med" data-go="medJoin" data-site="med">入驻流程</a></nav>
     <div class="rh-r"><a class="rh-swap" data-for="sp" href="#med"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>切换为医疗机构</a><a class="rh-swap" data-for="med" href="#supply"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>切换为医疗服务商</a><a class="rh-join" data-for="sp" href="#join-sp">申请入驻</a><a class="rh-join" data-for="med" href="#join">申请入驻</a></div>
   </div></header>
   <header class="sh"><div class="in">
     <a class="sh-brand" href="#home" title="返回平台门户"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b><i class="sep"></i><span class="site" data-for="sp">医疗服务商平台</span><span class="site" data-for="med">医疗机构服务</span></a>
-    <nav class="sh-nav" data-for="sp" aria-label="子站导航"><a href="#supply" data-go="spTop" data-site="supply">首页</a><a href="#supply" data-go="spOffer" data-site="supply">平台能力</a><a href="#supply" data-go="spGain" data-site="supply">服务商权益</a><a href="#supply" data-go="prevSec" data-site="supply">方案上架</a><a href="#supply" data-go="spDemand" data-site="supply">需求广场</a><a href="#supply" data-go="spJoin" data-site="supply">入驻流程</a></nav><nav class="sh-nav" data-for="med" aria-label="子站导航"><a href="#med" data-go="medTop" data-site="med">首页</a><a href="#med" data-go="medGet" data-site="med">平台服务</a><a href="#med" data-go="matchSec" data-site="med">方案匹配</a><a href="#med" data-go="ptSec" data-site="med">服务商方案</a><a href="#med" data-go="medGive" data-site="med">参与共建</a><a href="#med" data-go="medJoin" data-site="med">入驻流程</a></nav>
+    <nav class="sh-nav" data-for="sp" aria-label="子站导航"><a href="#supply" data-go="spTop" data-site="supply">首页</a><a href="#supply" data-go="spGain" data-site="supply">服务商权益</a><a href="#supply" data-go="prevSec" data-site="supply">方案上架</a><a href="#supply" data-go="spJoin" data-site="supply">入驻流程</a></nav><nav class="sh-nav" data-for="med" aria-label="子站导航"><a href="#med" data-go="medTop" data-site="med">首页</a><a href="#med" data-go="medGet" data-site="med">平台服务</a><a href="#med" data-go="matchSec" data-site="med">方案匹配</a><a href="#med" data-go="ptSec" data-site="med">服务商方案</a><a href="#med" data-go="medGive" data-site="med">参与共建</a><a href="#med" data-go="medJoin" data-site="med">入驻流程</a></nav>
     <div class="sh-r">
       <a class="sh-swap" data-for="sp" href="#med"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>我是医疗机构</a><a class="sh-swap" data-for="med" href="#supply"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>我是医疗服务商</a>
       <a class="sh-join" data-for="sp" href="#join-sp">申请入驻</a><a class="sh-join" data-for="med" href="#join">申请入驻</a>
@@ -1524,7 +1578,7 @@ footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
       <canvas id="heroNet" aria-hidden="true"></canvas>
       <div class="pw-top"><div class="wrap">
         <a class="pw-brand" href="#home"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b></a>
-        <div class="r"><i></i><span>2026.12.11 成都 · </span>平台建设启动</div>
+        <div class="r"><i></i><span>2026.12.11 成都</span><b style="font-weight:500">平台建设启动</b></div>
       </div></div>
       <div class="pw-main"><div>
         <span class="pw-tag">非公医疗 AI 公共服务平台</span>
@@ -1532,31 +1586,33 @@ footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
         <p class="pw-sub">智能提效 · 合规护航 · 生态共享 · 行业共建</p>
         <div class="pw-roles">
           <a class="pw-role sp" href="#supply"><span class="ri"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M10.5 12.5v2h3v-2"/></svg></span><span><b>我是医疗服务商</b><small>上架方案 · 对接需求</small></span><span class="ra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            <span class="pw-tip" role="tooltip">AI 技术企业、专科医疗集团、运营服务商、医疗设备企业。方案审核后上架，面向全国非公医疗机构展示。</span></a>
+            <span class="pw-tip" role="tooltip">AI 技术企业、专科医疗集团、运营服务商、医疗设备企业、医疗与健康 IoT 供应商。方案审核后上架，面向全国非公医疗机构展示。</span></a>
           <a class="pw-role med" href="#med"><span class="ri"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l8-4 8 4v14"/><path d="M12 8v6M9 11h6M3 21h18M10 21v-3h4v3"/></svg></span><span><b>我是医疗机构</b><small>找方案 · 用服务</small></span><span class="ra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
             <span class="pw-tip" role="tooltip">民营医院、专科医院、门诊部、诊所与连锁医疗集团。按专科匹配 AI 方案，入驻后直接对接医疗服务商。</span></a>
         </div>
+      
+        <div class="pw-cap" id="homeBase"><div class="pc-h"><b>平台基础服务</b></div><div class="pc-g"><div class="pc-i"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></svg></span><div><b>云服务</b><span>服务商的服务与 AI 模型部署上云，也支持院内私有化部署</span></div></div><div class="pc-i"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><div><b>算力</b><span>国产化公共算力按需调用，双方无需自建</span></div></div><div class="pc-i"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 2.5 7A4 4 0 0 1 12 20.5 4 4 0 0 1 5.5 15 4 4 0 0 1 8 8V7a4 4 0 0 1 4-4z"/><path d="M12 3v17.5M8.5 11h3.5M12 14h3.5"/></svg></span><div><b>AI 医疗模型</b><span>医疗大模型与专科模型，开放基础智能体能力</span></div></div><div class="pc-i"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><div><b>数据运营</b><span>为服务商和医疗机构提供数据治理与运营支持</span></div></div></div></div>
       </div></div>
-      <div class="pw-foot"><b>指导单位</b>　中国非公立医疗机构协会人工智能与机器人分会　　<b>建设运营</b>　微医云<br>© 2026 非公医疗AI平台　AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</div>
+      <div class="pw-foot"><div class="ln"><span><b>指导单位</b> 中国非公立医疗机构协会人工智能与机器人分会</span><span><b>建设运营</b> 微医云</span></div><div class="ln"><span>© 2026 非公医疗AI平台</span><span class="wrapok">AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</span></div></div>
     </div>
   </div>
 
   <!-- ========== MED (需求方) ========== -->
   <div class="view" data-view="med">
     <section class="rhero med" id="medTop"><div class="wrap">
-      <div><span class="rtag">医疗机构</span><h1>按专科找方案，<br><em>用得起、用得好</em> AI</h1><p class="lead">面向民营医院、专科医院、门诊部、诊所与连锁医疗集团。选择专科和想解决的问题，平台为您匹配医疗服务商方案。</p><div class="acts"><a class="b-g" href="#join">申请入驻</a><a class="b-o" href="#med" data-go="matchSec" data-site="med">体验方案匹配</a></div>
+      <div><span class="rtag">医疗机构</span><h1>用户流量 · 学科能力<br><em>合规风控 · 降本增效</em></h1><p class="lead">面向民营医院、专科医院、门诊部、诊所与连锁医疗集团。按专科和想解决的问题匹配 AI 方案，入驻后直接对接医疗服务商。</p><div class="acts"><a class="b-g" href="#join">申请入驻</a><a class="b-o" href="#med" data-go="matchSec" data-site="med">体验方案匹配</a></div>
         <div class="rfacts"><div><b>4<small>类</small></b>首批智能体</div><div><b>6<small>大</small></b>主流专科</div><div><b>一对一<small></small></b>试点跟进</div></div></div>
       <div class="rart"><div class="win"><svg viewBox="0 0 440 300"><rect x="0" y="0" width="440" height="300" rx="14" fill="#fff"/><rect x="0" y="0" width="440" height="34" rx="14" fill="#eef3fb"/><rect x="0" y="20" width="440" height="14" fill="#eef3fb"/><circle cx="20" cy="17" r="4.5" fill="#f3b5b5"/><circle cx="36" cy="17" r="4.5" fill="#f5d9a0"/><circle cx="52" cy="17" r="4.5" fill="#bfe3a0"/><text x="220" y="22" text-anchor="middle" font-size="11" fill="#8a96a8">四类首批智能体</text><path d="M220 170 L80 90" stroke="#c9d9f2" stroke-width="2" stroke-dasharray="4 5"/><path d="M220 170 L360 90" stroke="#c9d9f2" stroke-width="2" stroke-dasharray="4 5"/><path d="M220 170 L80 250" stroke="#c9d9f2" stroke-width="2" stroke-dasharray="4 5"/><path d="M220 170 L360 250" stroke="#c9d9f2" stroke-width="2" stroke-dasharray="4 5"/><circle cx="220" cy="170" r="92" fill="#f2f7ff" opacity=".9"/><circle cx="220" cy="170" r="50" fill="#3b7ddd"/><text x="220" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">公共算力</text><text x="220" y="184" text-anchor="middle" font-size="11" fill="#dbe8ff">医疗大模型</text><rect x="28" y="73" width="104" height="34" rx="17" fill="#fff" stroke="#7ab928" stroke-width="1.5"/><text x="80" y="95" text-anchor="middle" font-size="12.5" fill="#1f2d3d">患者管理</text><rect x="308" y="73" width="104" height="34" rx="17" fill="#fff" stroke="#3b7ddd" stroke-width="1.5"/><text x="360" y="95" text-anchor="middle" font-size="12.5" fill="#1f2d3d">医生智能体</text><rect x="28" y="233" width="104" height="34" rx="17" fill="#fff" stroke="#3b7ddd" stroke-width="1.5"/><text x="80" y="255" text-anchor="middle" font-size="12.5" fill="#1f2d3d">医保智能体</text><rect x="308" y="233" width="104" height="34" rx="17" fill="#fff" stroke="#7ab928" stroke-width="1.5"/><text x="360" y="255" text-anchor="middle" font-size="12.5" fill="#1f2d3d">运营智能体</text></svg></div></div>
     </div></section>
     <section class="rv" id="medValue"><div class="wrap">
-      <h2>您能获得什么，需要提供什么</h2><p class="cs">找到合适的方案、直接对接，并参与共建</p>
+      <h2>您能获得什么，需要提供什么</h2><p class="cs">用户流量、学科能力、合规风控、降本增效</p>
       <div class="rv-grid">
-        <div class="rv-col get"><h3>您可以获得<i>获得的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></span><div><b>找到合适的 AI 方案</b><span>按专科和想解决的问题匹配方案，少走弯路。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l4-4 4 2 3-3 3 1 4 4-6 6-3-1-3 2-6-5z"/><path d="M11 10l3 3M9 14l2 2"/></svg></span><div><b>直接对接医疗服务商</b><span>入驻后可查看医疗服务商联系方式，双方自主洽谈。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M9.5 14h5M12 11.5v5"/></svg></span><div><b>共享平台公共能力</b><span>公共算力与医疗大模型共建共用，降低使用门槛和成本。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.8 3 6"/></svg></span><div><b>试点一对一跟进</b><span>首批试点机构由平台工作人员跟进对接、培训与上线。</span></div></li></ul></div>
+        <div class="rv-col get"><h3>您可以获得<i>获得的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.8 3 6"/></svg></span><div><b>用户流量</b><span>借助平台渠道与患者管理，拓展患者来源，提升复诊与院外服务。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg></span><div><b>学科能力</b><span>大专家学科能力下沉，专科模型与辅诊工具帮助医生提升诊疗水平。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>合规风控</b><span>医保智能审核、病历内涵质控，事前提醒、事中拦截，从容应对飞检。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><b>降本增效</b><span>AI 生成病历、运营分析提效，减轻医护文书负担，优化经营成本。</span></div></li></ul></div>
         <div class="rv-col give"><h3>您需要提供<i>提供的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>机构信息与资质</b><span>机构基本信息、执业资质与联系人，用于入驻审核。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></span><div><b>真实需求与场景</b><span>说明想解决的问题和使用场景，便于精准匹配。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>参与试点与反馈</b><span>试点期间配合使用，反馈效果与改进意见。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>规范的数据接入</b><span>如需接入院内数据，按平台规范脱敏，数据安全可控。</span></div></li></ul></div>
       </div>
       <p class="rv-note">平台由中国非公立医疗机构协会人工智能与机器人分会指导、微医云建设运营，规则公开、供需直连。</p>
     </div></section>
-    <section class="blk" id="matchSec"><div class="wrap">
+        <section class="blk" id="matchSec"><div class="wrap">
       <div class="sec-head"><div><div class="kicker">TRY IT</div><h2>方案匹配体验</h2><p>选几个条件，看看平台能为您推荐哪些方案。</p></div></div>
       <div class="exp">
         <div class="exp-form">
@@ -1589,20 +1645,20 @@ footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
   <!-- ========== SUPPLY (供给方) ========== -->
   <div class="view" data-view="supply">
     <section class="rhero sp" id="spTop"><div class="wrap">
-      <div><span class="rtag">医疗服务商</span><h1>上架方案，<br>对接<em>全国非公医疗机构</em></h1><p class="lead">面向 AI 技术企业、专科医疗集团、运营服务商与医疗设备企业。方案经统一审核后上架，入驻医疗机构可直接联系您。</p><div class="acts"><a class="b-g" href="#join-sp">申请入驻</a><a class="b-o" href="#supply" data-go="prevSec" data-site="supply">体验方案上架</a></div>
-        <div class="rfacts"><div><b>2.6万<small>家</small></b>全国非公立医院</div><div><b>6<small>大</small></b>主流专科</div><div><b>4<small>类</small></b>首批智能体</div></div></div>
+      <div><span class="rtag">医疗服务商</span><h1>精准商机 · 降本提效<br><em>标杆落地 · 规模复制</em></h1><p class="lead">面向 AI 技术企业、专科医疗集团、运营服务商、医疗设备企业与医疗健康 IoT 供应商。方案统一审核后上架，直连有真实需求的非公医疗机构。</p><div class="acts"><a class="b-g" href="#join-sp">申请入驻</a><a class="b-o" href="#supply" data-go="prevSec" data-site="supply">体验方案上架</a></div>
+        <div class="rfacts"><div><b>2.6万<small>家</small></b>可对接非公立医院</div><div><b>6<small>大</small></b>主流专科需求</div><div><b>1<small>套</small></b>统一审核与展示规则</div></div></div>
       <div class="rart"><div class="win"><svg viewBox="0 0 440 300"><rect x="0" y="0" width="440" height="300" rx="14" fill="#fff"/><rect x="0" y="0" width="440" height="34" rx="14" fill="#eef3fb"/><rect x="0" y="20" width="440" height="14" fill="#eef3fb"/><circle cx="20" cy="17" r="4.5" fill="#f3b5b5"/><circle cx="36" cy="17" r="4.5" fill="#f5d9a0"/><circle cx="52" cy="17" r="4.5" fill="#bfe3a0"/><text x="220" y="22" text-anchor="middle" font-size="11" fill="#8a96a8">方案上架</text><rect x="20" y="54" width="400" height="64" rx="10" fill="#f6f9fd" stroke="#e3eaf5"/><rect x="34" y="66" width="40" height="40" rx="10" fill="#3b7ddd" opacity=".9"/><text x="88" y="82" font-size="14" font-weight="600" fill="#1f2d3d">AI 门诊病历生成与质控</text><text x="88" y="102" font-size="11.5" fill="#8a96a8">口腔 · 眼科</text><rect x="344" y="74" width="62" height="24" rx="12" fill="#eaf6dc"/><text x="375" y="90" text-anchor="middle" font-size="11.5" fill="#5f9a1c">已上架</text><rect x="20" y="130" width="400" height="64" rx="10" fill="#f6f9fd" stroke="#e3eaf5"/><rect x="34" y="142" width="40" height="40" rx="10" fill="#7ab928" opacity=".9"/><text x="88" y="158" font-size="14" font-weight="600" fill="#1f2d3d">医保智能审核</text><text x="88" y="178" font-size="11.5" fill="#8a96a8">全专科</text><rect x="344" y="150" width="62" height="24" rx="12" fill="#e8f1fc"/><text x="375" y="166" text-anchor="middle" font-size="11.5" fill="#3b7ddd">审核中</text><rect x="20" y="206" width="400" height="64" rx="10" fill="#f6f9fd" stroke="#e3eaf5"/><rect x="34" y="218" width="40" height="40" rx="10" fill="#3b7ddd" opacity=".9"/><text x="88" y="234" font-size="14" font-weight="600" fill="#1f2d3d">患者随访管理</text><text x="88" y="254" font-size="11.5" fill="#8a96a8">医美 · 辅助生殖</text><rect x="344" y="226" width="62" height="24" rx="12" fill="#eaf6dc"/><text x="375" y="242" text-anchor="middle" font-size="11.5" fill="#5f9a1c">已上架</text></svg></div></div>
     </div></section>
     <section class="rv" id="spValue"><div class="wrap">
-      <h2>您能获得什么，需要提供什么</h2><p class="cs">获得公开渠道与公共能力，提供经过验证的方案</p>
+      <h2>您能获得什么，需要提供什么</h2><p class="cs">精准商机、降本提效、标杆落地、规模复制</p>
       <div class="rv-grid">
-        <div class="rv-col get"><h3>您可以获得<i>获得的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></span><div><b>看见真实需求</b><span>入驻医疗机构的专科、地区与意向服务公开可查，按需对接。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M9.5 14h5M12 11.5v5"/></svg></span><div><b>共享公共能力</b><span>共享国产化算力、医疗大模型与基础智能体，降低研发与部署成本。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>同等展示</b><span>统一准入标准与审核流程，所有方案按同一规则展示。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l4-4 4 2 3-3 3 1 4 4-6 6-3-1-3 2-6-5z"/><path d="M11 10l3 3M9 14l2 2"/></svg></span><div><b>试点优先对接</b><span>首批入驻可优先参与首批试点机构对接，积累落地案例。</span></div></li></ul></div>
+        <div class="rv-col get"><h3>您可以获得<i>获得的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></span><div><b>精准商机</b><span>平台汇集非公医疗机构的入驻需求，有意向的机构直接联系您，减少盲目拓客。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M9.5 14h5M12 11.5v5"/></svg></span><div><b>降本提效</b><span>共享国产化算力、医疗大模型与基础智能体，降低研发与部署成本。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>标杆落地</b><span>首批入驻优先对接试点机构，形成有效果数据的落地案例。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l4-4 4 2 3-3 3 1 4 4-6 6-3-1-3 2-6-5z"/><path d="M11 10l3 3M9 14l2 2"/></svg></span><div><b>规模复制</b><span>方案按统一规则面向全国机构展示，一次上架，复制到更多机构与专科。</span></div></li></ul></div>
         <div class="rv-col give"><h3>您需要提供<i>提供的价值</i></h3><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>资质与备案</b><span>营业资质，以及算法备案、医疗器械注册证、等保测评等相关资质。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg></span><div><b>经过验证的方案</b><span>清晰的方案介绍、适用专科、落地案例与效果数据。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.8 3 6"/></svg></span><div><b>服务与响应承诺</b><span>明确交付方式、培训支持与售后响应机制。</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>遵守平台规范</b><span>遵守准入规则与数据安全要求，接受平台与行业监督。</span></div></li></ul></div>
       </div>
       <p class="rv-note">平台由中国非公立医疗机构协会人工智能与机器人分会指导、微医云建设运营，规则公开、供需直连。</p>
     </div></section>
-    <section class="blk" id="prevSec"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">TRY IT</div><h2>方案上架预览</h2><p>填写您的方案，看看上架后在医疗机构页的样子，以及当前能匹配到多少家医疗机构。</p></div></div>
+        <section class="blk" id="prevSec"><div class="wrap">
+      <div class="sec-head"><div><div class="kicker">TRY IT</div><h2>方案上架预览</h2><p>填写您的方案，看看上架后在医疗机构页的展示效果。</p></div></div>
       <div class="exp">
         <div class="exp-form">
           <h3>您的方案</h3>
@@ -1612,18 +1668,10 @@ footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
           <div><div class="lbl">适用专科</div><div class="pick" id="pvSpec"><button type="button" data-sp="口腔" class="on">口腔</button><button type="button" data-sp="眼科" class="on">眼科</button><button type="button" data-sp="医美">医美</button><button type="button" data-sp="辅助生殖">辅助生殖</button><button type="button" data-sp="骨科">骨科</button><button type="button" data-sp="中医">中医</button><button type="button" data-sp="综合">综合</button></div></div>
           <div><div class="lbl">解决的问题</div><div class="pick" id="pvProb"><button type="button" data-pb="病历质控" class="on">病历质控</button><button type="button" data-pb="医保合规">医保合规</button><button type="button" data-pb="患者管理">患者管理</button><button type="button" data-pb="医生能力提升">医生能力提升</button><button type="button" data-pb="经营提效">经营提效</button><button type="button" data-pb="数据治理">数据治理</button></div></div>
         </div>
-        <div class="prev-wrap"><div class="prev-tag">在医疗机构页的展示效果</div><div id="pvCard"></div><div class="hit" id="pvHit"></div></div>
+        <div class="prev-wrap"><div class="prev-tag">在医疗机构页的展示效果</div><div id="pvCard"></div><p class="prev-tag">审核通过后，方案按统一规则在医疗机构页展示；有意向的医疗机构入驻后可直接联系您。</p></div>
       </div>
     </div></section>
-    <section class="blk alt" id="spDemand"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">DEMAND</div><h2>入驻医疗机构与需求方向</h2><p>首批入驻的非公医疗机构，标签为其意向服务。可按专科与地区筛选。</p></div></div>
-      <div class="filter-bar">
-        <div class="fg" id="fSpec"><span>专科</span></div>
-        <div class="fg" id="fRegion"><span>地区</span></div>
-      </div>
-      <div class="p-grid" id="pGrid"></div>
-    </div></section>
-    <section class="blk" id="spJoin"><div class="wrap">
+    <section class="blk alt" id="spJoin"><div class="wrap">
       <div class="sec-head"><div><div class="kicker">HOW TO JOIN</div><h2>医疗服务商入驻流程</h2><p>统一标准、公开流程，审核通过即上架展示。</p></div></div>
       <div class="steps s4">
         <div class="step"><div class="no">1</div><h4>提交入驻申请</h4><p>填写机构资质与拟上架方案</p></div>
@@ -1675,7 +1723,7 @@ footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
               <div class="field"><label for="j-his">在用信息系统</label><input id="j-his" name="his" placeholder="如：HIS / PACS / 电子病历厂商"></div>
               </div>
               <div class="grid2 full" data-jf="sp" hidden style="display:contents">
-              <div class="field"><label for="j-sptype">服务类型<span class="req">*</span></label><select id="j-sptype" name="sptype"><option value="">请选择</option><option>AI 产品与技术</option><option>专科医疗服务</option><option>运营与培训服务</option><option>医疗设备与耗材</option><option>数据与信息化服务</option></select><span class="err">请选择服务类型</span></div>
+              <div class="field"><label for="j-sptype">服务类型<span class="req">*</span></label><select id="j-sptype" name="sptype"><option value="">请选择</option><option>AI 产品与技术</option><option>专科医疗服务</option><option>运营与培训服务</option><option>医疗设备与耗材</option><option>医疗与健康 IoT 设备及服务</option><option>数据与信息化服务</option></select><span class="err">请选择服务类型</span></div>
               <div class="field"><label for="j-spcity">所在城市</label><input id="j-spcity" name="spcity" placeholder="如：杭州市"></div>
               <div class="field full"><label for="j-sol">拟上架方案名称<span class="req">*</span></label><input id="j-sol" name="sol" placeholder="如：AI 电子病历生成与质控"><span class="err">请填写拟上架的方案名称</span></div>
               <div class="field full"><label for="j-qual">资质与备案</label><input id="j-qual" name="qual" placeholder="如：算法备案、医疗器械注册证、等保测评"></div>
@@ -1898,8 +1946,8 @@ footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
   <nav class="m-tabbar" id="mTab" aria-label="底部导航" style="grid-template-columns:repeat(3,1fr)"><a href="#home" data-m="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>首页</a><a href="#med" data-m="med join"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>医疗机构</a><a href="#supply" data-m="supply join-sp"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>服务商</a></nav>
   <footer class="site f9"><div class="wrap">
     <div class="top"><div class="fb"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b></div>
-      <nav><a href="#home">平台首页</a><a href="#supply">医疗服务商</a><a href="#med">医疗机构</a><span>联系我们：待补充</span></nav></div>
-    <div class="btm">指导单位：中国非公立医疗机构协会人工智能与机器人分会　建设运营：微医云<br>© 2026 非公医疗AI平台　AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</div>
+      <nav><a href="#home">平台首页</a><a href="#supply">医疗服务商</a><a href="#med">医疗机构</a><span>联系我们：<a href="mailto:zhaojm@wedoctor.com">zhaojm@wedoctor.com</a></span></nav></div>
+    <div class="btm"><div class="ln"><span>指导单位：中国非公立医疗机构协会人工智能与机器人分会</span><span>建设运营：微医云</span></div><div class="ln"><span>© 2026 非公医疗AI平台</span><span class="wrapok">AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</span></div></div>
   </div></footer>
 </div>
 
@@ -1993,6 +2041,13 @@ footer.site.f9 .btm{padding-block:0 26px;line-height:1.9}
       <div class="auth-step"><span class="s">✓</span>核验医师执业身份</div>
       <div class="auth-step"><span class="s">✓</span>匹配所属机构席位</div>
     </div>
+  </div>
+</div>
+<div class="modal" id="pvModal" hidden role="dialog" aria-modal="true" aria-labelledby="pvmTitle">
+  <div class="mbox pvm-box">
+    <button class="mclose" type="button" data-close aria-label="关闭">×</button>
+    <span class="pvm-badge">上架后效果预览</span>
+    <div id="pvmBody"></div>
   </div>
 </div>
 <div class="modal" id="regModal" hidden role="dialog" aria-modal="true" aria-labelledby="regTitle">
@@ -2221,26 +2276,31 @@ const PTS=[
      f:[['数据治理','多源接入、标准化与质量治理'],['强制脱敏','明确权属与使用边界'],['数据资产化','数据资源盘点、确权与资产登记'],['全程留痕','数据调用可审计、可回溯']],
      v:[['盘活','数据从沉睡资源变为可用资产'],['规范','统一标准，数据质量可控'],['安全','四统一管理体系']]}],
    facts:['平台建设运营方','已完成算法备案','腾讯云国产化算力','支持私有化部署']},
-  {k:'qzt',mono:'全',color:'#2f6fe4',name:'全诊通',org:'杭州全诊医学',sub:'医院 AI 生产与进化平台',
-   tags:['AI 病历','智能体平台','私有化部署'],
-   intro:'全诊医学自研后训练医学大模型，全诊大模型算法已通过国家网信办深度合成算法备案。“全诊通”医院 AI 生产与进化平台由 APP Builder、智能体生产、大模型训练与推理、数据合成与标注四大平台组成，支持院内私有化部署、数据不出院，帮助医疗机构构建可自主运转、闭环进化的 AI 能力。',
-   prods:[['医生助手 · 无感病历书写','基于医患对话自动生成门诊、住院、手术、会诊等病历，支持方言识别与检查报告翻拍转写'],['病历质控与讨论 PPT','深度内涵质控；疑难病例可基于权威文献与指南一键生成讨论 PPT'],['医生分身 · 医院 AI 门户','沉淀医生问诊风格与诊疗经验；覆盖预约、就诊、随访等患者全旅程，多端投放'],['免代码智能体编排','自然语言或拖拽式编排多 Agent 工作流，内置 70+ AI 应用模板']],
-   facts:['国家网信办算法备案','国家高新技术企业','100+ 合作医院验证','3 万+ 医生使用']},
-  {k:'mlt',mono:'马',color:'#1f8a70',name:'马兰头医学科技',org:'杭州马兰头医学科技',sub:'RTC + 医学 + AI 实时智慧医疗',
-   tags:['远程医疗','AI 病历','MDT 会诊'],
-   intro:'基于自研医学级实时音视频（Medical RTC）底座与医疗垂直 AI 大模型，提供实时智慧医疗解决方案。核心团队源自原思科 WebEx 研发团队，具备丰富的音视频通信与信创国产化经验。',
-   prods:[['5G AR+AI 眼镜远程医疗和教学','第一视角远程急救与指导、远程示教带教，语音控制解放双手，全程录音录像留痕'],['AI 电子病历生成与质控','语音实时转写，5 秒内生成结构化病历，配合多维度质控与统计分析'],['MDT 多学科会诊平台','覆盖会诊申请、审核、视频讨论、CA 签字、报告发布全流程'],['系统集成与合规','CA 电子签字、全过程留痕，对接 HIS / LIS / PACS']],
-   facts:['自研 Medical RTC 底座','软硬一体化产品矩阵','三甲医院与县域医共体落地']},
-  {k:'jx',mono:'锦',color:'#c0507a',name:'锦欣生殖',org:'锦欣生殖医疗集团（01951.HK）',sub:'女性全生命周期与辅助生殖',
-   tags:['辅助生殖','妇儿专科','AI+ 智能体服务'],
-   intro:'全球规模领先的女性全生命周期管理与辅助生殖一体化服务商，医疗网络覆盖中国内地（成都、深圳、武汉、昆明）、中国香港、美国及东南亚。以“全病程管理＋个案管理师”全程跟踪，围绕生命起点、孕产守护、女性健康、家庭健康四大场景提供一体化服务。',
-   prods:[['生命起点','人工授精、一代至三代试管婴儿、生育力保存，及孕前遗传筛查与遗传咨询'],['孕产守护','产前诊断、胎儿医学与“辅助生殖｜全周期｜个体化”孕产一体化模式'],['女性全生命周期管理','卵巢功能评估、妇科内分泌、中医辅助调理与男科诊疗'],['家庭健康','产后康复、儿童保健、综合体检、口腔、耳鼻喉等全家健康服务']],
-   facts:['港股上市 01951.HK','以取卵周期数计中国最大辅助生殖一体化服务商（沙利文报告）','辅助生殖领域首家推出“AI+”智能体服务']},
-  {k:'hj',mono:'华',color:'#6a5cff',name:'华匠医学机器人',org:'杭州华匠医学机器人',sub:'可弯腹腔镜手术器械与持械器',
+  {k:'qzt',mono:'全',color:'#2f6fe4',name:'全诊通',org:'杭州全诊医学科技有限公司',sub:'全诊 5.0 医疗 AI 多任务全场景协同',
+   tags:['医生端','管理端','患者端','医院主权 AI'],
+   intro:'全诊 5.0 以“任务”而非“菜单”组织 AI：由 ClinMate 医生端、WorkMate 管理端、HealthMate 患者端三类智能体跨岗位协同，把诊前、诊中、诊后与质控、编码、教学串成连续工作流，让 AI 与医生互为增强。底层以数据合成标注、模型训练推理、Stem Agent 智能体开发、Studio 应用配置四个平台支撑“医院主权 AI”，减少医院对外部厂商的依赖。',
+   prods:[['ClinMate · 医生端','面向门诊、病房等 10 余类临床场景：录音转写生成可审核病历草稿（覆盖 72 类国家标准病历文书），诊疗建议与风险提示，文献检索辅助科研'],['WorkMate · 管理端','面向医务、质控、病案、医保、教学等部门，支持本地化部署：医保编码单例由 90 分钟缩短至 9 分钟，首次编码准确率 95% 以上；虚拟患者模拟诊疗与教学质控'],['HealthMate · 患者端','预问诊、导诊、用药提醒、随访（医生确认后下发）与异常预警回传，形成诊前诊后闭环；患者满意度提升 45%，复诊依从性提升 36%'],['医院主权 AI 平台','数据合成标注、模型训练推理、Stem Agent 智能体开发、Studio 应用配置，医院自主运转、持续进化']],
+   facts:['国家网信办算法备案','国家高新技术企业','上百家医院合作','广安门医院 · 邵逸夫医院 · 浙江省人民医院等']},
+  {k:'mlt',mono:'马',color:'#1f8a70',name:'马兰头医学科技',org:'杭州马兰头医学科技有限公司',sub:'RTC + 医学 + AI 实时智慧医疗',
+   tags:['远程医疗','AI 病历与质控','MDT 会诊'],
+   intro:'基于自研医学级实时音视频（Medical RTC）底座与医疗垂直 AI 大模型，提供实时智慧医疗解决方案。核心团队源自原思科 WebEx 研发团队，具备丰富的音视频通信与信创国产化经验。其中 AI 电子病历生成及质控系统作为能力增强层对接医院现有电子病历系统，无需替换原有 EMR，内置 2000+ 可审计标准化质控点，构建“生成—质控—整改—沉淀—反哺”闭环。',
+   prods:[['5G AR+AI 眼镜远程医疗和教学','第一视角远程急救与指导、远程示教带教，语音控制解放双手，全程录音录像留痕'],['AI 电子病历生成及质控系统','语音实时转写，5 秒内生成结构化病历；全量内涵质控，支持病历评分、强控拦截、单项否决，自动计算国家 27 项病案质控指标并逐级溯源'],['MDT 多学科会诊平台','覆盖会诊申请、审核、视频讨论、CA 签字、报告发布全流程'],['系统集成与合规','CA 电子签字、全过程留痕，对接 HIS / LIS / PACS；私有化部署数据不出院，或采用医疗专属私有云 SaaS 订阅']],
+   facts:['自研 Medical RTC 底座','软硬一体化产品矩阵','2000+ 可审计标准化质控点','适配 DRG/DIP 3.0 与国家 27 项病案质控指标','私有化部署 / SaaS 订阅','三甲医院与县域医共体落地']},
+  {k:'jjxc',mono:'聚',color:'#0e7490',name:'聚交芯创',org:'聚交芯创医疗电子（上海）有限公司',sub:'AI 智能体 + 可穿戴慢病管理',
+   tags:['医院运营智能体','医保合规','慢病院外管理'],
+   intro:'上海交通大学先进医疗芯片研究所成果转化企业，依托交大临床医学、芯片传感与人工智能多学科积淀，深耕医疗垂类大模型，提供“自研芯片 + 医疗大模型 + 智能硬件”全栈方案，帮医院“赚空间、守底线、省人力”。坚持私有化部署，满足等保三级要求，核心数据不出院。',
+   prods:[['精益运营','医保临床路径、智慧药学等智能体，优化 DRG/DIP 收入结构，提升 CMI'],['风控合规','经济审计、病历内涵质控、医保合规监测等智能体，风险识别率 ≥95%，从容应对飞检审计'],['智慧医疗','门诊辅诊、住院病历、智能总检等智能体，AI 生成病历与医嘱，文书负担降低约 50%'],['慢病院外管理','自研可穿戴设备（PPG、心电、动态血压、连续血糖）+ 趋势预测算法 + 慢病智能体，院内诊疗延伸到院外']],
+   facts:['上海交大先进医疗芯片研究所成果转化','私有化部署 · 等保三级','可选 1–2 个场景免费 POC 试点','上海、武汉、浙江等地三甲医院落地']},
+  {k:'jx',mono:'锦',color:'#c0507a',name:'锦欣科技',org:'成都锦欣信息科技有限公司',sub:'生殖与孕产专科数字化方案',
+   tags:['辅助生殖','产科','患者服务','本地部署'],
+   intro:'面向生殖医学中心与产科，提供从诊间记录、治疗周期管理到院外患者服务、跨岗位协同和医疗宣传合规的系列方案。支持对接医院现有信息系统，诊间智记支持院内本地部署。',
+   prods:[['诊间智记','结合诊室对话和既往病历生成专科病历草稿，并把需要跟进的事项（复诊时间、需携带的报告等）整理为服务待办'],['生殖中心 IVF 电子病历','以治疗周期为主线，串联生殖门诊、周期治疗、胚胎培养与移植、结局随访，减少跨系统查报告与交接核对'],['千人千面 · 患者服务小程序','“锦小鲤健康”按阶段推送所需服务，如孕妇按孕周查看产检安排，按医嘱在家记录饮食、血糖'],['一院一码','患者扫码即可联系医院，工作人员在同一会话中接续咨询，并按计划发送提醒和宣教'],['协同工作台','按患者汇总报告、咨询和服务事项，医生、个案管理师和治疗人员各看各的待办（原型演示阶段）'],['医疗 GEO','跟踪主流 AI 平台如何介绍医院与医生，并由医疗业务团队结合 AI 审核发布前的宣传文案']],
+   facts:['覆盖生殖医学中心与产科','对接医院现有信息系统','支持院内本地部署']},
+  {k:'hj',mono:'华',color:'#6a5cff',name:'华匠医学机器人',org:'杭州华匠医学机器人有限公司',sub:'可弯腹腔镜手术器械与持械器',
    tags:['手术器械','医疗机器人','微创外科'],
-   intro:'自主研发可弯腔镜手术器械，将多自由度可弯结构引入常规腹腔镜操作，器械末端可多角度调弯，适配多孔与单孔腹腔镜。无需依赖大型主机平台，在常规腔镜系统上即可实现手持式精细操作，让精细手术能力下沉到更多医院。',
-   prods:[['可弯腹腔镜手术器械','已上市无源、高频及一次性双极电凝切割钳三大系列，转角操作减少牵拉与副损伤'],['持械器','替代人工持镜持械，全自由度柔性臂、电动一键锁止，释放床旁人力'],['单孔友好','多器械同通道错开轨迹，缓解单孔手术“筷子效应”'],['适用科室','泌尿外科、妇科、肝胆胰外科、甲状腺外科、神经外科、脊柱外科等']],
-   facts:['兼容常规腔镜系统','以更低投入获得类机器人式灵活操作']}
+   intro:'腹腔镜手术器械的钳头可灵活拐弯，在位置深、空间狭小、解剖结构复杂的术区灵活转向，消除操作盲区，减少脏器牵拉，降低神经、管道等关键组织的副损伤风险。无需依赖大型主机平台，在常规腔镜系统上即可实现手持式精细操作，可实现部分手术机器人的功能，以普惠方式让精细手术能力下沉到更多医院。',
+   prods:[['可弯腹腔镜手术器械','钳头可灵活拐弯，消除操作盲区；已上市无源、高频及一次性双极电凝切割钳三大系列'],['持械器','替代人工持镜持械，全自由度柔性臂、电动一键锁止，释放床旁人力'],['多孔 / 单孔通用','同时适配多孔、单孔腹腔镜手术，有效缓解单孔器械“筷子效应”'],['适用科室','泌尿外科、妇科、肝胆胰外科、甲状腺外科、神经外科、脊柱外科等']],
+   facts:['兼容常规腔镜系统','实现部分手术机器人功能','适配多孔与单孔腹腔镜','普惠化微创手术方案']}
 ];
 let ptCur='wy',wySub=0;
 function renderPT(){
@@ -2282,8 +2342,9 @@ const COLORS=['#1f2a8a','#2f6fe4','#163a7a','#4a5fc1','#1f6f9c','#3b4c7a'];
 const specs=['全部','口腔','眼科','医美','辅助生殖','骨科','中医','综合'],regions=['全部','华东','华北','华南','华中','西南'];
 let fS='全部',fR='全部';
 function chipRow(el,arr,get,set){el.insertAdjacentHTML('beforeend',arr.map(v=>`<button type="button" class="chip${v===get()?' on':''}" data-v="${v}">${v}</button>`).join(''));el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;set(b.dataset.v);$$('.chip',el).forEach(c=>c.classList.toggle('on',c===b));renderP()})}
-chipRow($('#fSpec'),specs,()=>fS,v=>fS=v);chipRow($('#fRegion'),regions,()=>fR,v=>fR=v);
+if($('#fSpec')){chipRow($('#fSpec'),specs,()=>fS,v=>fS=v);chipRow($('#fRegion'),regions,()=>fR,v=>fR=v)}
 function renderP(){
+  if(!$('#pGrid'))return;
   const list=PARTNERS.filter(p=>(fS==='全部'||p[1]===fS)&&(fR==='全部'||p[2]===fR));
   $('#pGrid').innerHTML=list.length?list.map((p,i)=>`<div class="p-card"><div class="p-logo" style="background:${COLORS[i%COLORS.length]}">${p[0].replace(/^(北京|杭州|广州|成都|武汉|苏州|石家庄|重庆|深圳)/,'').slice(0,1)}</div><div style="min-width:0"><h4>${p[0]}</h4><div class="p-meta">${p[1]}专科 · ${p[2]}地区 · 首批入驻</div><div class="p-mods">${p[3].map(m=>`<span>${m}</span>`).join('')}</div></div></div>`).join(''):`<div class="empty">该筛选条件下暂无合作机构，<a href="#join" style="color:var(--blue)">欢迎申请入驻</a></div>`;
 }
@@ -2296,12 +2357,20 @@ const SOLS=[
  {n:'医保费控风控智能体',k:'wy',d:'事前、事中、事后全程管控，降低拒付和飞检风险。',pb:['医保合规'],sp:'*'},
  {n:'运营提效智能体',k:'wy',d:'打通院内数据，做经营分析与辅助决策。',pb:['经营提效'],sp:'*'},
  {n:'数据治理与资产化',k:'wy',d:'多源数据接入、标准化治理与数据资产登记。',pb:['数据治理'],sp:'*'},
- {n:'AI 病历书写与质控',k:'qzt',d:'医患对话自动生成病历，深度内涵质控，支持院内私有化部署。',pb:['病历质控','医生能力提升'],sp:'*'},
- {n:'医院 AI 门户与医生分身',k:'qzt',d:'覆盖预约、就诊、随访的患者全旅程服务。',pb:['患者管理'],sp:'*'},
- {n:'AI 电子病历生成与质控',k:'mlt',d:'语音实时转写，5 秒内生成结构化病历并多维质控。',pb:['病历质控'],sp:'*'},
+ {n:'ClinMate 医生端智能体',k:'qzt',d:'录音转写生成病历草稿（72 类国家标准文书），诊疗建议与风险提示。',pb:['病历质控','医生能力提升'],sp:'*'},
+ {n:'WorkMate 管理端智能体',k:'qzt',d:'质控、医保编码与教学服务化，单例编码 90 分钟缩短至 9 分钟。',pb:['病历质控','医保合规','经营提效'],sp:'*'},
+ {n:'HealthMate 患者端智能体',k:'qzt',d:'预问诊、导诊、用药提醒与随访，异常预警回传医生。',pb:['患者管理'],sp:'*'},
+ {n:'AI 电子病历生成及质控系统',k:'mlt',d:'对接现有 EMR，辅助生成病历并全量内涵质控，适配 DRG/DIP 与国家 27 项病案质控指标。',pb:['病历质控','医保合规'],sp:'*'},
  {n:'5G AR 远程诊疗与 MDT 会诊',k:'mlt',d:'远程指导、示教带教与多学科会诊全流程。',pb:['医生能力提升'],sp:'*'},
- {n:'辅助生殖全病程管理',k:'jx',d:'个案管理师全程跟踪，覆盖生命起点到孕产守护。',pb:['患者管理','医生能力提升'],sp:['辅助生殖']},
- {n:'可弯腹腔镜手术器械',k:'hj',d:'常规腔镜系统上实现精细转角操作，让精细手术能力下沉。',pb:['医生能力提升'],sp:['综合','骨科']}
+ {n:'医保临床路径与 DRG/DIP 智能体',k:'jjxc',d:'事前制定路径、事中偏离预警、事后绩效评估，合规增收、提升 CMI。',pb:['医保合规','经营提效'],sp:'*'},
+ {n:'病历内涵质控与医保合规监测',k:'jjxc',d:'大模型语义级审核，7×24 小时拦截违规与病历缺陷，风险识别率 ≥95%。',pb:['病历质控','医保合规'],sp:'*'},
+ {n:'门诊辅诊与住院病历智能体',k:'jjxc',d:'语音转写医患对话，智能预开医嘱、自动生成病历，释放医生文书时间。',pb:['医生能力提升','病历质控'],sp:'*'},
+ {n:'可穿戴 + AI 慢病院外管理',k:'jjxc',d:'自研可穿戴连续监测血压、血糖、心电，趋势预测与慢病智能体远程随访。',pb:['患者管理'],sp:'*'},
+ {n:'诊间智记',k:'jx',d:'结合诊室对话与既往病历生成专科病历草稿，并整理诊后服务待办。',pb:['病历质控','医生能力提升'],sp:['辅助生殖']},
+ {n:'生殖中心 IVF 电子病历',k:'jx',d:'以治疗周期为主线，串联门诊、周期治疗、胚胎实验室与结局随访。',pb:['病历质控','数据治理'],sp:['辅助生殖']},
+ {n:'患者服务小程序与一院一码',k:'jx',d:'按孕周、治疗阶段推送服务，扫码咨询可接续，按计划提醒与宣教。',pb:['患者管理'],sp:['辅助生殖']},
+ {n:'医疗 GEO 与宣传合规审核',k:'jx',d:'跟踪 AI 平台如何介绍医院与医生，发布前审核宣传文案。',pb:['经营提效'],sp:'*'},
+ {n:'可弯腹腔镜手术器械',k:'hj',d:'钳头可灵活拐弯，适配多孔与单孔腹腔镜，配合持械器释放床旁人力，实现部分手术机器人功能。',pb:['医生能力提升'],sp:['综合']}
 ];
 const ptOf=k=>PTS.find(p=>p.k===k);
 const LOCK_LINE='<span>联系方式：入驻后可查看</span>';
@@ -2325,10 +2394,8 @@ const pState={sp:new Set(['口腔','眼科']),pb:new Set(['病历质控'])};
 function renderPrev(){
   const esc=v=>v.replace(/[<>&"]/g,'');
   const o={n:esc($('#pvName').value.trim()||'未命名方案'),d:esc($('#pvDesc').value.trim()||'一句话介绍您的方案'),by:esc($('#pvOrg').value.trim()||'您的机构'),mono:esc(($('#pvOrg').value.trim()||'新').slice(0,1))};
-  $('#pvCard').innerHTML=solCard(o,[...pState.pb,...[...pState.sp].map(x=>x+'专科')],'<button type="button" disabled>查看方案详情 ›</button>');
-  const mods=new Set([...pState.pb].flatMap(x=>PB2MOD[x]||[]));
-  const hits=PARTNERS.filter(p=>pState.sp.has(p[1])||p[3].some(m=>mods.has(m)));
-  $('#pvHit').innerHTML=`<b>${hits.length}</b> 家<p>首批入驻医疗机构的专科或意向服务与您的方案匹配</p>${hits.length?`<div class="names">${hits.map(p=>`<span>${p[0]}</span>`).join('')}</div>`:''}`;
+  $('#pvCard').innerHTML=solCard(o,[...pState.pb,...[...pState.sp].map(x=>x+'专科')],'<button type="button" id="pvDetail">查看方案详情 ›</button>');
+  /* 需求方医疗机构名单未确认（12-03），暂不展示匹配机构数量与名单 */
 }
 togglePick($('#pvSpec'),pState.sp,'sp',true,renderPrev);
 togglePick($('#pvProb'),pState.pb,'pb',true,renderPrev);
@@ -2379,7 +2446,19 @@ $('#docSms').addEventListener('submit',e=>{e.preventDefault();if(!/^1\d{10}$/.te
 $('#docPwd').addEventListener('submit',e=>{e.preventDefault();if(!/^1\d{10}$/.test($('#d-pphone').value.trim())){toast('请输入 11 位手机号');return}if(!$('#d-pwd').value){toast('请输入密码');return}if(!/^\d{4,6}$/.test($('#d-pcode').value.trim())){toast('请输入 6 位动态验证码');return}wdrLogin('org')});
 $('#docReg').addEventListener('click',()=>$('#regModal').hidden=false);
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))if(m.id!=='authModal')m.hidden=true}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#regModal').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#regModal').hidden=true;$('#pvModal').hidden=true}});
+/* 上架预览：方案详情弹窗（按医疗机构页服务商方案样式） */
+$('#pvCard').addEventListener('click',e=>{if(!e.target.closest('#pvDetail'))return;
+  const esc=v=>v.replace(/[<>&"]/g,'');
+  const name=esc($('#pvName').value.trim()||'未命名方案'),org=esc($('#pvOrg').value.trim()||'您的机构'),desc=esc($('#pvDesc').value.trim()||'一句话介绍您的方案');
+  const sp=[...pState.sp],pb=[...pState.pb];
+  $('#pvmBody').innerHTML=`<div class="pt-head"><i class="pt-mono" style="background:#7ab928;font-style:normal">${org.slice(0,1)}</i><div><h3 id="pvmTitle">${org}</h3><div style="font-size:13px;color:var(--sub)">医疗服务商</div></div><div class="pt-tags">${pb.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+  <div class="pt-sub">方案</div><div class="pt-prod"><b>${name}</b><span>${desc}</span></div>
+  <div class="pt-sub">适用专科</div><div class="pt-facts">${(sp.length?sp:['未选择']).map(x=>`<span>${x}</span>`).join('')}</div>
+  <div class="pt-sub">解决的问题</div><div class="pt-facts">${(pb.length?pb:['未选择']).map(x=>`<span>${x}</span>`).join('')}</div>
+  <div class="pt-sub">联系方式</div><div class="pt-lock"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><div class="rows"><div><span>联系人</span><i>***</i></div><div><span>电话</span><i>1** **** ****</i></div></div><small>医疗机构入驻完成后可查看您的联系方式</small></div></div>
+  <p class="pvm-note">正式上架后，介绍、核心产品与资质会按您提交并经审核的资料完整展示。</p>`;
+  $('#pvModal').hidden=false});
 $('#docLogout').addEventListener('click',()=>{state.doctor=false;saveAuth();location.hash='#home'});
 
 /* ---------- Doctor app: tabs ---------- */
