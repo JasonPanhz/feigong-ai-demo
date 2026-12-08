@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>非公医疗AI平台</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.steps.s3{grid-template-columns:repeat(3,1fr)}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.steps.s3{grid-template-columns:repeat(3,1fr)}
 .steps.s4{grid-template-columns:repeat(4,1fr)}
 .cap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .cap-grid.base-grid{grid-template-columns:repeat(4,1fr)}
@@ -144,7 +144,7 @@ body[data-v="med"] .hdr-join.med,body[data-v="supply"] .hdr-join.sp{display:inli
 @media (max-width:860px){.gg{grid-template-columns:1fr}}
 
 </style>
-<title>非公医疗AI平台 微医色调版</title>
+<title>非公医疗智能体 We Doctor Agent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1507,6 +1507,210 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
 @media (max-height:820px) and (min-width:900px){.pw h1{margin-top:16px;font-size:clamp(30px,3.6vw,46px)}.pw-roles{margin-top:32px}.pw-cap{margin-top:36px;padding-top:22px}.pw-main{padding-top:8px;padding-bottom:20px}}
 @media (max-width:1080px){.pc-g{grid-template-columns:1fr 1fr;row-gap:18px}.pc-i:nth-child(3){border-left:0;padding-left:0}}
 @media (max-width:640px){.pw-cap{margin-top:36px;padding-top:22px}.pc-g{row-gap:16px}.pc-i{padding:0 0 0 14px;flex-direction:column;gap:6px}.pc-i:nth-child(odd){padding-left:0}}
+
+/* ===== 12-08 非公医疗智能体：品牌 + 首页轮播 ===== */
+.pw{min-height:0}
+.pw-main{min-height:0!important;flex:none;padding:8px 16px 8px}
+.pb-t{display:flex;flex-direction:column;line-height:1.15}.pb-t b{font-size:17px}.pb-t small{font-size:11px;color:var(--sub);letter-spacing:.06em}
+.pw-ask{font-size:15px;color:var(--sub);letter-spacing:.08em;margin-top:12px}
+.pw-roles{margin-top:22px!important}
+.pw-cap{margin-top:44px!important}
+.pw-foot{margin-top:40px}
+.hs{position:relative;z-index:2;padding:6px 0 0}
+.hs-box{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:1px solid #e6edf6;box-shadow:0 20px 50px rgba(31,79,158,.08)}
+.hs-track{display:grid}
+.hs-s{grid-area:1/1;min-height:500px;padding:52px 64px;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .55s,transform .55s,visibility 0s .55s}
+.hs-s.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s,transform .55s}
+.hs-tag{display:inline-block;font-size:13px;letter-spacing:.12em;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:5px 16px}
+.hs-k{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--green-d)}
+.hs h1{margin-top:22px;font-size:clamp(30px,3.6vw,48px);font-weight:700;color:var(--ink);letter-spacing:.05em;line-height:1.3}
+.hs h1 em,.hs h2 em{font-style:normal;color:var(--blue);white-space:nowrap}
+.hv2 h2{font-size:clamp(24px,2.3vw,31px)}
+.hs h2{margin-top:10px;font-size:clamp(24px,2.6vw,34px);font-weight:700;color:var(--ink);letter-spacing:.03em;line-height:1.35}
+.hs-lead{margin-top:18px;font-size:17px;color:var(--sub);line-height:1.7}.hs-lead b{color:var(--ink);white-space:nowrap;letter-spacing:.06em}
+.hs-sub{margin-top:14px;font-size:14px;color:#8a97ab;letter-spacing:.24em}
+/* hv1 */
+.hv1{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;background:radial-gradient(600px 400px at 100% 0,rgba(59,125,221,.10),transparent 70%),radial-gradient(500px 360px at 0 100%,rgba(122,185,40,.10),transparent 70%),#fff}
+.hv1-r{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pl{padding:22px 22px 20px;border-radius:16px;background:#f5f8fd}
+.pl:nth-child(2),.pl:nth-child(3){background:#f3f9ec}
+.pl .pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(47,111,228,.10)}
+.pl:nth-child(2) .pi,.pl:nth-child(3) .pi{color:var(--green-d);box-shadow:0 2px 8px rgba(76,140,20,.12)}
+.pl b{display:block;margin-top:14px;font-size:24px;color:var(--ink);letter-spacing:.12em}
+.pl>span:last-child{display:block;margin-top:6px;font-size:13.5px;line-height:1.65;color:var(--sub)}
+/* hv2 */
+.hv2{display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:center;padding-right:44px;background:linear-gradient(160deg,#f5f9ff,#fff 60%)}
+.hv2-l p{margin-top:14px;font-size:14.5px;line-height:1.75;color:var(--sub)}
+.hv2-l ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.hv2-l li{position:relative;padding-left:18px;font-size:14px;color:var(--ink)}
+.hv2-l li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.hv2-l .hv2-src{margin-top:18px;font-size:12.5px;color:#8a97ab}
+.mk-fit{position:relative;width:100%;aspect-ratio:760/470}
+.mk{position:absolute;left:0;top:0;width:760px;height:470px;transform-origin:0 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #dfe7f2;box-shadow:0 24px 50px rgba(31,79,158,.14);display:flex;flex-direction:column;font-size:12px;color:var(--ink);text-align:left}
+.mk svg{flex-shrink:0}
+.mk-top{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:linear-gradient(90deg,#2f6fe4,#3b8ae8);color:#fff}
+.mk-b{display:flex;align-items:center;gap:8px}.mk-b svg{width:24px;height:24px;background:#fff;border-radius:6px;padding:2px}
+.mk-b span{display:flex;flex-direction:column;line-height:1.1}.mk-b b{font-size:12.5px}.mk-b small{font-size:8.5px;opacity:.85}
+.mk-tr{display:flex;align-items:center;gap:14px}.mk-tr i{font-style:normal;display:flex;align-items:center;gap:4px;font-size:11px}
+.mk-u{display:flex;align-items:center;gap:6px}.mk-u em{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.mk-u span{display:flex;flex-direction:column;line-height:1.1}.mk-u b{font-size:11px}.mk-u small{font-size:9px;opacity:.85}
+.mk-body{flex:1;display:flex;min-height:0}
+.mk-side{width:64px;background:#f4f7fc;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
+.ms{width:52px;padding:7px 0 6px;border-radius:9px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#5c6a86;font-size:9.5px}
+.ms.on{background:#e3ecfb;color:var(--blue)}.ms-end{margin-top:auto}
+.mk-main{flex:1;padding:14px 26px 0;overflow:hidden}
+.mk-h{text-align:center;font-size:13px;color:#33415c;margin-top:2px}
+.mk-chips{display:flex;justify-content:center;gap:4px;margin-top:10px;background:#f2f5fa;border-radius:999px;padding:3px;width:max-content;margin-inline:auto}
+.mc{display:flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:10.5px;color:#46546e}
+.mc.on{background:#1f2d3d;color:#fff}
+.mk-sug{display:flex;gap:6px;margin-top:10px}.mk-sug span{border:1px solid #dde4ee;border-radius:999px;padding:2px 10px;font-size:10px;color:#46546e}
+.mk-in{margin-top:6px;border:1.5px solid #c7b8f5;border-radius:12px;padding:8px 10px 7px;box-shadow:0 4px 14px rgba(110,90,220,.08)}
+.mk-in p{font-size:11px;color:#97a2b5;height:22px}
+.mk-bar{display:flex;align-items:center;gap:6px;color:#5c6a86}
+.mk-plus{width:16px;height:16px;border-radius:50%;background:#6b7cff;color:#fff;display:grid;place-items:center}
+.mk-sel{display:flex;align-items:center;gap:3px;background:#f2f5fa;border-radius:6px;padding:2px 7px;font-size:9.5px}
+.mk-sp{flex:1}
+.mk-send{display:flex;align-items:center;gap:3px;background:#b9c6dc;color:#fff;border-radius:6px;padding:3px 9px;font-size:10px}
+.mk-sec{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.mk-sec b{font-size:12.5px}.mk-sec em{font-style:normal;background:var(--blue);color:#fff;border-radius:4px;padding:0 5px;font-size:10px;margin-left:3px}.mk-sec span{font-size:10px;color:var(--blue)}
+.mk-todo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:7px}
+.mkt,.mke{display:flex;gap:8px;border:1px solid #e3e9f2;border-radius:9px;padding:8px 9px}
+.mti{width:24px;height:24px;border-radius:7px;background:#eef3fc;color:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.mkt b,.mke b{display:block;font-size:11px}.mkt span,.mke span{display:block;font-size:9.5px;color:#7a879b;margin-top:2px;line-height:1.45}
+.mkt small{display:inline-block;margin-top:4px;font-size:8.5px;color:var(--green-d);background:#f0f8e6;border-radius:4px;padding:0 5px}
+.mk-ent{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+.mke{align-items:center}.mke div{flex:1}.mke i{font-style:normal;font-size:10px;color:var(--blue)}
+/* hv3 */
+.hv3,.hv4{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#f6f9fd,#fff)}
+.hv3-h{text-align:center}.hv3-h p{margin-top:10px;font-size:15px;color:var(--sub)}
+.hv3-g{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
+.ap{position:relative;background:#fff;border:1px solid #e6edf6;border-radius:16px;padding:24px 18px 22px;text-align:left}
+.ap::after{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--blue),var(--green))}
+.api{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue)}
+.ap b{display:block;margin-top:14px;font-size:18px;color:var(--ink)}
+.ap>span:last-child{display:block;margin-top:8px;font-size:13px;line-height:1.7;color:var(--sub)}
+/* hv4 */
+.hv4-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.hcase{border:1.5px dashed #cfdbea;border-radius:16px;padding:28px 24px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;background:repeating-linear-gradient(135deg,#fafcff 0 12px,#f4f7fc 12px 24px)}
+.hcase-n{font-size:12px;letter-spacing:.14em;color:var(--blue);margin-bottom:auto}
+.hcase b{font-size:18px;color:#8a97ab}.hcase>span:last-child{margin-top:6px;font-size:13px;color:#a6b1c2}
+/* controls */
+.hs-arr{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;border:1px solid #e1e8f2;background:rgba(255,255,255,.92);color:#5c6a86;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s,color .2s;z-index:3}
+.hs-arr.prev{left:14px}.hs-arr.next{right:14px}
+.hs-box:hover .hs-arr,.hs-arr:focus-visible{opacity:1}.hs-arr:hover{color:var(--blue)}
+.hs-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.hs-nav button{position:relative;display:flex;align-items:center;gap:8px;padding:10px 2px 12px;border:0;background:none;font:inherit;font-size:14px;color:#8a97ab;cursor:pointer;text-align:left}
+.hs-nav em{font-style:normal;font-size:12px;letter-spacing:.06em}
+.hs-nav i{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:#e6ecf4;overflow:hidden}
+.hs-nav i::after{content:"";position:absolute;inset:0;width:0;background:var(--blue)}
+.hs-nav button.on{color:var(--ink);font-weight:600}.hs-nav button.on em{color:var(--blue)}
+.hs-nav button.on i::after{animation:hsbar var(--hs-dur,7s) linear forwards}
+.hs.paused .hs-nav button.on i::after{animation-play-state:paused}
+@keyframes hsbar{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.hs-s{transition:none;transform:none}.hs-nav button.on i::after{animation:none;width:100%}}
+@media (max-width:1180px){.hs-s{padding:40px 40px}.hv2{grid-template-columns:280px 1fr;gap:28px}.hv3-g{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.hv1,.hv2{grid-template-columns:1fr;gap:28px}.hv2{padding-right:40px}.hv3-g{grid-template-columns:1fr 1fr}.hv4-g{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .hs{padding:0}.hs .wrap{padding-inline:12px}
+  .hs-box{border-radius:16px}
+  .hs-s{min-height:0;padding:28px 18px 26px;align-content:center}
+  .hv1,.hv2{gap:20px}.hv2-l .hv2-src{display:none}.hv3-h p,.hv2-l p{font-size:13.5px}
+  .hs h1{margin-top:16px;font-size:28px}.hs-lead{font-size:15px}.hs-sub{letter-spacing:.12em;font-size:12.5px}
+  .hv1-r{gap:10px}.pl{padding:14px}.pl .pi{width:36px;height:36px}.pl b{font-size:19px;margin-top:10px}.pl>span:last-child{font-size:12.5px}
+  .hv2{padding-right:18px}.hv2-l ul{display:none}
+  .hv3-g{grid-template-columns:1fr;gap:10px;margin-top:20px}.ap{display:grid;grid-template-columns:40px 1fr;column-gap:12px;padding:14px}.ap::after{display:none}.api{width:40px;height:40px;grid-row:span 2}.ap b{margin-top:0;font-size:16px}.ap>span:last-child{margin-top:2px;font-size:12.5px}
+  .hv4-g{margin-top:20px;gap:10px}.hcase{min-height:0;padding:16px}
+  .hs-arr{display:none}
+  .hs-nav{gap:6px;margin-top:10px}.hs-nav button{flex-direction:column;align-items:flex-start;gap:0;font-size:12px;padding:6px 0 10px}
+  .pw-cap{margin-top:32px!important}
+}
+
+/* 12-08 二次：轮播 + 身份入口 + 基础服务 一屏展示 */
+.pw-top .wrap{height:64px}
+.hs-s{min-height:clamp(380px,calc(100vh - 392px),500px)}
+.pw-main{padding:18px 16px 0}
+.pw-main>div{width:100%;max-width:1168px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;text-align:left}
+.pw-ask{margin:0 0 10px;font-size:13px;letter-spacing:.2em;color:var(--sub)}
+.pw-roles{margin-top:0!important;display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+.pw-role{width:auto;padding:16px;gap:12px}
+.pw-role .ri{width:44px;height:44px;border-radius:12px}
+.pw-role b{font-size:17px}
+.pw-tip{top:auto;bottom:calc(100% + 10px);transform:translateY(4px)}
+.pw-cap{margin:0!important;max-width:none;padding:0;border-top:0}
+.pc-h{text-align:left;margin-bottom:10px}
+.pc-h b{font-size:13px;letter-spacing:.2em;text-indent:0;font-weight:400}
+.pc-g{grid-template-columns:1fr 1fr!important;gap:12px 20px;background:#f6f9fd;border-radius:14px;padding:14px 18px}
+.pc-i,.pc-i:first-child,.pc-i:nth-child(3){border-left:0;padding:0;gap:10px}
+.pc-i b{font-size:14px}.pc-i div span{font-size:12px;margin-top:1px}
+.pw-foot{margin-top:18px;padding-bottom:14px}
+@media (max-height:920px) and (min-width:901px){
+  .hs-s{padding:28px 52px}
+  .hs h1{margin-top:14px;font-size:38px}.hs-lead{margin-top:12px;font-size:16px}.hs-sub{margin-top:10px}
+  .hv1{gap:36px}.pl{padding:14px 16px}.pl .pi{width:38px;height:38px}.pl b{margin-top:8px;font-size:20px}.pl>span:last-child{font-size:12.5px}
+  .hv2{grid-template-columns:300px 1fr;gap:32px}.hv2-r{display:flex;justify-content:center}.mk-fit{max-width:560px}
+  .hv2-l ul{margin-top:10px;gap:5px}.hv2-l p{margin-top:10px;font-size:13.5px}
+  .hv3-g,.hv4-g{margin-top:22px}.ap{padding:18px 16px}.api{width:40px;height:40px}.ap b{margin-top:10px;font-size:16px}.hcase{min-height:130px}
+  .hs-nav{margin-top:8px}.hs-nav button{padding:8px 2px 10px}
+}
+
+.pc-g{grid-template-columns:repeat(4,1fr)!important;gap:14px;padding:14px 16px}
+.pc-i,.pc-i:first-child,.pc-i:nth-child(3){flex-direction:column;gap:6px}
+.pc-i .ic{padding-top:0}
+.pw-col{display:flex;flex-direction:column}.pw-roles{flex:1}.pw-cap{display:flex;flex-direction:column}.pc-g{flex:1}
+@media (max-height:920px) and (min-width:901px){.hv2 h2{font-size:26px}.hv2-l ul,.hv2-l .hv2-src{display:none}.hv2-l p{margin-top:12px}}
+@media (max-width:1100px) and (min-width:901px){.pc-g{grid-template-columns:1fr 1fr!important}}
+@media (max-width:640px){.pc-g{grid-template-columns:1fr 1fr!important}}
+@media (max-width:900px){.pw-main>div{grid-template-columns:1fr;gap:28px}.pw-tip{display:none}}
+@media (max-width:640px){.pw-roles{grid-template-columns:1fr}.pw-role{padding:18px}}
+
+/* 12-08 三次：上下两个模块——上：两张矮身份卡；下：基础服务信息带 */
+.hs-s{min-height:clamp(370px,calc(100vh - 420px),500px)}
+.pw-main{padding:20px 16px 0}
+.pw-main>div{display:flex!important;flex-direction:column;align-items:center;gap:22px;max-width:1168px}
+.pw-col{width:100%;max-width:760px}
+.pw-col .pw-ask{display:none}
+.pw-roles{grid-template-columns:1fr 1fr;gap:16px}
+.pw-role{padding:12px 18px;min-height:0;gap:14px}
+.pw-role .ri{width:40px;height:40px;border-radius:11px}
+.pw-role b{font-size:17px}.pw-role small{margin-top:1px}
+.pw-cap{width:100%;border-top:1px solid #edf1f6!important;padding-top:16px!important}
+.pc-h{text-align:center;margin-bottom:12px}
+.pc-g{grid-template-columns:repeat(4,1fr)!important;background:none;padding:0;gap:0}
+.pc-i,.pc-i:first-child,.pc-i:nth-child(3){flex-direction:row;align-items:flex-start;gap:10px;padding:0 20px;border-left:1px solid #edf1f6}
+.pc-i:first-child{border-left:0}
+.pc-i .ic{padding-top:2px}
+@media (max-height:920px) and (min-width:901px){.pw-main{padding-top:14px}.pw-main>div{gap:16px}.pw-cap{padding-top:12px!important}.pc-h{margin-bottom:8px}}
+@media (max-width:1100px) and (min-width:641px){.pc-g{grid-template-columns:1fr 1fr!important;row-gap:14px}.pc-i:nth-child(3){border-left:0}}
+@media (max-width:640px){.pw-roles{grid-template-columns:1fr}.pw-role{padding:14px 16px}.pc-g{grid-template-columns:1fr 1fr!important;row-gap:14px}.pc-i,.pc-i:first-child,.pc-i:nth-child(3){padding:0 0 0 10px;flex-direction:column;gap:4px}.pc-i:nth-child(odd){border-left:0;padding-left:0}}
+
+/* 12-08 四次：首页“平台基础服务”换成架构核心 */
+.hs-s{min-height:clamp(360px,calc(100vh - 470px),500px)}
+.arch{max-width:1080px;display:block!important;height:auto!important;min-height:0!important;flex:none!important}
+.arch .pc-h{margin-bottom:10px}
+.ar-row{display:grid;grid-template-columns:1fr 28px 1.15fr 28px 1.35fr;align-items:stretch}
+.ar-c{border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;min-width:0}
+.ar-c em{font-style:normal;font-size:11.5px;letter-spacing:.08em;color:var(--sub)}
+.ar-c b{font-size:15px;color:var(--ink)}
+.ar-c small{font-size:12px;color:var(--sub)}
+.ar-in{background:#f5f8fc;border:1px solid #e6edf6}
+.ar-hub{background:linear-gradient(135deg,#2f6fe4,#1f57c2);color:#fff;box-shadow:0 8px 20px rgba(47,111,228,.22)}
+.ar-hub em,.ar-hub small{color:rgba(255,255,255,.82)}.ar-hub b{color:#fff;font-size:17px}
+.ar-app{background:#f3f9ec;border:1px solid #e3f0d3}
+.ar-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.ar-tags span{font-size:12px;color:var(--green-d);background:#fff;border-radius:6px;padding:2px 8px}
+.ar-ar{position:relative}
+.ar-ar::before{content:"";position:absolute;left:6px;right:8px;top:50%;height:2px;background:#b9c9e2}
+.ar-ar::after{content:"";position:absolute;right:4px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:7px solid #b9c9e2;border-right:0}
+.ar-base{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:7px 14px;border-radius:10px;background:#eef3fb;font-size:13px;color:var(--ink)}
+.ar-base b{color:var(--blue);font-size:13px}
+.ar-base span{background:#fff;border-radius:6px;padding:1px 10px}
+.ar-base i{font-style:normal;color:var(--sub)}
+.ar-base small{color:var(--sub);font-size:12px;margin-left:8px}
+@media (max-height:920px) and (min-width:901px){.ar-c{padding:8px 14px}.ar-base{padding:5px 14px;margin-top:6px}}
+
+@media (max-height:820px) and (min-width:901px){.arch .pc-h{display:none}.pw-cap.arch{padding-top:12px!important}.pw-role{padding:8px 16px}.pw-role .ri{width:36px;height:36px}.ar-c{padding:6px 14px}.ar-c b{font-size:14px}.ar-hub b{font-size:16px}.mk-fit{max-width:500px}.hs-s{padding:22px 52px}}
+.ar-tags{flex-wrap:nowrap}.ar-tags span{white-space:nowrap}
+@media (max-width:1180px){.ar-tags{flex-wrap:wrap}}
+@media (max-width:900px){.ar-row{grid-template-columns:1fr;gap:0}.ar-ar{height:18px}.ar-ar::before{left:50%;right:auto;top:2px;bottom:6px;width:2px;height:auto}.ar-ar::after{left:50%;right:auto;top:auto;bottom:0;margin:0 0 0 -5px;border:5px solid transparent;border-top:7px solid #b9c9e2;border-bottom:0}.ar-base small{margin-left:0;flex-basis:100%;text-align:center}}
 </style>
 
 <!-- ======= SVG symbols ======= -->
@@ -1514,12 +1718,7 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
   <defs>
     <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6fe4"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
   </defs>
-  <symbol id="logo" viewBox="0 0 40 40">
-    <rect x="1" y="1" width="38" height="38" rx="10" fill="#3b7ddd"/>
-    <path d="M20 9v22M9 20h22" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="20" cy="9" r="2.6" fill="#9be04a"/><circle cx="31" cy="20" r="2.6" fill="#9be04a"/><circle cx="20" cy="31" r="2.6" fill="#9be04a"/><circle cx="9" cy="20" r="2.6" fill="#9be04a"/>
-    <circle cx="20" cy="20" r="3.2" fill="#7ab928"/>
-  </symbol>
+  <symbol id="logo" viewBox="0 0 40 40"><image href="data:image/png;base64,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" x="0" y="0" width="40" height="40"/></symbol>
   <symbol id="ck" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor" opacity=".14"/><path d="M4.5 8.2l2.2 2.2 4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3a4 4 0 0 0-4 4v1H6a2 2 0 0 0-2 2v8a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-8a2 2 0 0 0-2-2h-2V7a4 4 0 0 0-4-4zM12 12v5M9.5 14.5h5"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12h6M12 9v6"/></symbol>
@@ -1536,12 +1735,12 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
 <!-- ================= SITE ================= -->
 <div id="site">
   <header class="rh"><div class="wrap">
-    <a class="rh-brand" href="#home" title="返回平台首页"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b><i class="sep"></i><span class="site" data-for="sp">医疗服务商</span><span class="site" data-for="med">医疗机构</span></a>
+    <a class="rh-brand" href="#home" title="返回平台首页"><svg><use href="#logo"/></svg><b>非公医疗智能体</b><i class="sep"></i><span class="site" data-for="sp">医疗服务商</span><span class="site" data-for="med">医疗机构</span></a>
     <nav class="rh-nav" data-for="sp"><a href="#supply" data-go="spValue" data-site="supply">平台价值</a><a href="#supply" data-go="prevSec" data-site="supply">上架体验</a><a href="#supply" data-go="spJoin" data-site="supply">入驻流程</a></nav><nav class="rh-nav" data-for="med"><a href="#med" data-go="medValue" data-site="med">平台价值</a><a href="#med" data-go="matchSec" data-site="med">方案匹配</a><a href="#med" data-go="ptSec" data-site="med">服务商方案</a><a href="#med" data-go="medJoin" data-site="med">入驻流程</a></nav>
     <div class="rh-r"><a class="rh-swap" data-for="sp" href="#med"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>切换为医疗机构</a><a class="rh-swap" data-for="med" href="#supply"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>切换为医疗服务商</a><a class="rh-join" data-for="sp" href="#join-sp">申请入驻</a><a class="rh-join" data-for="med" href="#join">申请入驻</a></div>
   </div></header>
   <header class="sh"><div class="in">
-    <a class="sh-brand" href="#home" title="返回平台门户"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b><i class="sep"></i><span class="site" data-for="sp">医疗服务商平台</span><span class="site" data-for="med">医疗机构服务</span></a>
+    <a class="sh-brand" href="#home" title="返回平台门户"><svg><use href="#logo"/></svg><b>非公医疗智能体</b><i class="sep"></i><span class="site" data-for="sp">医疗服务商平台</span><span class="site" data-for="med">医疗机构服务</span></a>
     <nav class="sh-nav" data-for="sp" aria-label="子站导航"><a href="#supply" data-go="spTop" data-site="supply">首页</a><a href="#supply" data-go="spGain" data-site="supply">服务商权益</a><a href="#supply" data-go="prevSec" data-site="supply">方案上架</a><a href="#supply" data-go="spJoin" data-site="supply">入驻流程</a></nav><nav class="sh-nav" data-for="med" aria-label="子站导航"><a href="#med" data-go="medTop" data-site="med">首页</a><a href="#med" data-go="medGet" data-site="med">平台服务</a><a href="#med" data-go="matchSec" data-site="med">方案匹配</a><a href="#med" data-go="ptSec" data-site="med">服务商方案</a><a href="#med" data-go="medGive" data-site="med">参与共建</a><a href="#med" data-go="medJoin" data-site="med">入驻流程</a></nav>
     <div class="sh-r">
       <a class="sh-swap" data-for="sp" href="#med"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>我是医疗机构</a><a class="sh-swap" data-for="med" href="#supply"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>我是医疗服务商</a>
@@ -1550,9 +1749,9 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
   </div></header>
 
   <div class="masthead"><div class="wrap">
-    <a class="brand" href="#home" aria-label="非公医疗AI平台 首页">
+    <a class="brand" href="#home" aria-label="非公医疗智能体 首页">
       <svg class="brand-mark"><use href="#logo"/></svg>
-      <span><span class="brand-name">非公医疗AI平台</span><span class="brand-sub">AI PLATFORM FOR NON-GOVERNMENT MEDICAL INSTITUTIONS</span><span class="brand-by">指导单位：中国非公立医疗机构协会人工智能与机器人分会　·　建设运营：微医云</span></span>
+      <span><span class="brand-name">非公医疗智能体</span><span class="brand-sub">WE DOCTOR AGENT</span><span class="brand-by">指导单位：中国非公立医疗机构协会人工智能与机器人分会　·　建设运营：微医云</span></span>
     </a>
     <button class="m-menu" id="mMenu" type="button" aria-label="打开菜单"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <form class="askbar" id="askbar" role="search"><svg width="18" height="18" style="color:#9aa8bb"><use href="#i-scan"/></svg><input id="askq" placeholder="搜索解决方案，如：病历质控、医保风控" aria-label="搜索解决方案"><button type="submit">搜索</button></form>
@@ -1577,23 +1776,65 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
     <div class="pw">
       <canvas id="heroNet" aria-hidden="true"></canvas>
       <div class="pw-top"><div class="wrap">
-        <a class="pw-brand" href="#home"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b></a>
+        <a class="pw-brand" href="#home"><svg><use href="#logo"/></svg><span class="pb-t"><b>非公医疗智能体</b><small>We Doctor Agent</small></span></a>
         <div class="r"><i></i><span>2026.12.11 成都</span><b style="font-weight:500">平台建设启动</b></div>
       </div></div>
+      <section class="hs" id="homeSlides" aria-roledescription="carousel" aria-label="平台介绍"><div class="wrap">
+  <div class="hs-box"><div class="hs-track"><div class="hs-s hv1" data-i="0" role="group" aria-roledescription="slide" aria-label="1 / 4 价值主张">
+  <div class="hv1-l"><span class="hs-tag">非公医疗 AI 公共服务平台</span>
+    <h1>让 AI 走进<em>每一家</em><br>非公医疗机构</h1>
+    <p class="hs-lead">汇聚优质医疗 AI 服务商，助力非公医疗机构<br><b>创收 · 提效 · 合规 · 降本</b></p>
+    <p class="hs-sub">智能提效 · 合规护航 · 生态共享 · 行业共建</p></div>
+  <div class="hv1-r"><div class="pl"><span class="pi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><b>创收</b><span>患者服务与流量共享，拓展患者来源，提升复诊与转化</span></div><div class="pl"><span class="pi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg></span><b>提效</b><span>医生辅助诊疗，病历生成、医保编码交给 AI</span></div><div class="pl"><span class="pi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>合规</b><span>病历质控与医保、宣传全流程智能风控，从容应对检查</span></div><div class="pl"><span class="pi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 9l3 3 3-3M12 12v5M9 14h6"/></svg></span><b>降本</b><span>服务 SaaS 化，共享算力与模型，无需自建，按需使用</span></div></div>
+</div><div class="hs-s hv2" data-i="1" role="group" aria-roledescription="slide" aria-label="2 / 4 智能工作台">
+  <div class="hv2-l"><span class="hs-k">智能工作台</span><h2>一个入口，<br>用上服务商的 <em>AI 能力</em></h2>
+    <p>像用办公助手一样用医疗 AI：各家服务商的产品以智能体形式接入，医生和管理者在同一个工作台里对话、处理待办、调用专科能力。</p>
+    <ul><li>诊间：录音生成专科病历，书写省时</li><li>质控与编码：缺陷实时提示，医保编码自动校验</li><li>院外：预问诊、随访、宣教自动运行</li></ul>
+    <p class="hv2-src">已接入：全诊通 · 马兰头 · 聚交芯创 · 锦欣科技 · 微医</p></div>
+  <div class="hv2-r"><div class="mk-fit" aria-hidden="true"><div class="mk">
+  <div class="mk-top"><span class="mk-b"><svg><use href="#logo"/></svg><span><b>非公医疗智能体</b><small>We Doctor Agent</small></span></span>
+    <span class="mk-tr"><i><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v4M16 3v4M10 14l2 2 3-3"/></svg>自动化</i><i><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>历史会话</i><span class="mk-u"><em>张</em><span><b>张明</b><small>主治医师</small></span></span></span></div>
+  <div class="mk-body"><div class="mk-side"><div class="ms on"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg><span>首页</span></div><div class="ms"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>诊间助手</span></div><div class="ms"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>病历质控</span></div><div class="ms"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 8l3 4 3-4M9 13h6M9 16h6M12 12v6"/></svg><span>医保风控</span></div><div class="ms"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>患者服务</span></div><div class="ms"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c2.3.2 4 2 4.5 5"/></svg><span>专家协作</span></div><div class="ms"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><span>运营分析</span></div><div class="ms ms-end"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>设置</span></div></div>
+    <div class="mk-main"><p class="mk-h">非公医疗智能体，非公医疗机构的 AI 工作站</p>
+      <div class="mk-chips"><span class="mc on"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>病历生成</span><span class="mc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>病历质控</span><span class="mc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 8l3 4 3-4M9 13h6M9 16h6M12 12v6"/></svg>医保编码</span><span class="mc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.5"/></svg>影像解读</span><span class="mc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>随访管理</span><span class="mc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg>宣传合规</span></div>
+      <div class="mk-sug"><span>门诊病历</span><span>查房记录</span><span>出院小结</span></div>
+      <div class="mk-in"><p>上传问诊录音或描述患者情况，AI 生成专科病历草稿…</p>
+        <div class="mk-bar"><span class="mk-plus"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="mk-sel"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>专科知识库 ▾</span><span class="mk-sel"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>Auto ▾</span><span class="mk-sp"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="mk-send"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-6z"/></svg>发送</span></div></div>
+      <div class="mk-sec"><b>待办工作 <em>3</em></b><span>查看全部 ›</span></div>
+      <div class="mk-todo"><div class="mkt"><span class="mti"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span><div><b>病历缺陷待整改 4 份</b><span>内涵质控发现主诉与诊断不一致</span><small>能力来自 马兰头医学科技</small></div></div><div class="mkt"><span class="mti"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 8l3 4 3-4M9 13h6M9 16h6M12 12v6"/></svg></span><div><b>医保编码待复核 12 例</b><span>手术编码与诊断可能错配</span><small>能力来自 全诊通 WorkMate</small></div></div><div class="mkt"><span class="mti"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b>术后随访异常 2 人</b><span>复诊依从性下降，建议电话回访</span><small>能力来自 全诊通 HealthMate</small></div></div></div>
+      <div class="mk-sec"><b>常用入口</b></div>
+      <div class="mk-ent"><div class="mke"><span class="mti"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><div><b>MDT 远程会诊</b><span>发起多学科会诊与 AR 远程示教 · 马兰头医学科技</span></div><i>去使用 ›</i></div><div class="mke"><span class="mti"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></span><div><b>宣传文案合规审核</b><span>发布前 AI 审核医疗宣传用语 · 锦欣科技 医疗 GEO</span></div><i>去使用 ›</i></div></div>
+    </div></div>
+</div></div></div>
+</div><div class="hs-s hv3" data-i="2" role="group" aria-roledescription="slide" aria-label="3 / 4 应用系统">
+  <div class="hv3-h"><span class="hs-k">应用系统</span><h2>五大应用系统，覆盖机构经营全链条</h2><p>按需开通，统一账号登录，数据在机构内闭环。</p></div>
+  <div class="hv3-g"><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 8l3 4 3-4M9 13h6M9 16h6M12 12v6"/></svg></span><b>费效管控</b><span>DRG/DIP 病种费用分析、医保编码与临床路径，提升 CMI，控制不合理费用</span></div><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>电子病历</b><span>对接现有 EMR，AI 生成专科病历并全量内涵质控，书写省时、质控前移</span></div><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>智能风控</b><span>医保飞检、病历缺陷、宣传用语实时预警，守住合规底线</span></div><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg></span><b>资源中枢</b><span>汇聚算力、医疗模型、专家与服务商方案，机构按需调用、无需自建</span></div><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg></span><b>流量共享与赋能</b><span>患者服务、随访与 AI 搜索曝光，共享平台流量，带动复诊与转化</span></div></div>
+</div><div class="hs-s hv4" data-i="3" role="group" aria-roledescription="slide" aria-label="4 / 4 产品案例">
+  <div class="hv3-h"><span class="hs-k">产品案例</span><h2>标杆案例</h2><p>首批试点机构的落地案例正在整理中，将陆续发布。</p></div>
+  <div class="hv4-g"><div class="hcase"><span class="hcase-n">案例 01</span><b>案例整理中</b><span>机构类型 · 使用场景 · 落地成效</span></div><div class="hcase"><span class="hcase-n">案例 02</span><b>案例整理中</b><span>机构类型 · 使用场景 · 落地成效</span></div><div class="hcase"><span class="hcase-n">案例 03</span><b>案例整理中</b><span>机构类型 · 使用场景 · 落地成效</span></div></div>
+</div></div>
+    <button class="hs-arr prev" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="hs-arr next" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="hs-nav" role="tablist"><button type="button" role="tab" data-to="0" aria-selected="true" class="on"><em>01</em>价值主张<i></i></button><button type="button" role="tab" data-to="1" aria-selected="false" class=""><em>02</em>智能工作台<i></i></button><button type="button" role="tab" data-to="2" aria-selected="false" class=""><em>03</em>应用系统<i></i></button><button type="button" role="tab" data-to="3" aria-selected="false" class=""><em>04</em>产品案例<i></i></button></div>
+</div></section>
       <div class="pw-main"><div>
-        <span class="pw-tag">非公医疗 AI 公共服务平台</span>
-        <h1>让 AI 走进<em>每一家</em><br>非公医疗机构</h1>
-        <p class="pw-sub">智能提效 · 合规护航 · 生态共享 · 行业共建</p>
-        <div class="pw-roles">
+        <div class="pw-col"><p class="pw-ask">选择您的身份</p><div class="pw-roles">
           <a class="pw-role sp" href="#supply"><span class="ri"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M10.5 12.5v2h3v-2"/></svg></span><span><b>我是医疗服务商</b><small>上架方案 · 对接需求</small></span><span class="ra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
             <span class="pw-tip" role="tooltip">AI 技术企业、专科医疗集团、运营服务商、医疗设备企业、医疗与健康 IoT 供应商。方案审核后上架，面向全国非公医疗机构展示。</span></a>
           <a class="pw-role med" href="#med"><span class="ri"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l8-4 8 4v14"/><path d="M12 8v6M9 11h6M3 21h18M10 21v-3h4v3"/></svg></span><span><b>我是医疗机构</b><small>找方案 · 用服务</small></span><span class="ra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
             <span class="pw-tip" role="tooltip">民营医院、专科医院、门诊部、诊所与连锁医疗集团。按专科匹配 AI 方案，入驻后直接对接医疗服务商。</span></a>
+        </div></div>
+        <div class="pw-cap arch" id="homeBase"><div class="pc-h"><b>平台架构</b></div>
+          <div class="ar-row">
+            <div class="ar-c ar-in"><em>机构数据接入</em><b>HIS · EMR · LIS · PACS</b><small>MCP / 标准 API 安全接入，数据不出院</small></div>
+            <i class="ar-ar" aria-hidden="true"></i>
+            <div class="ar-c ar-hub"><em>统一智能体入口 · 统一数据入口</em><b>非公医疗智能体</b><small>一个入口，对话 · 技能 · 应用统一调度</small></div>
+            <i class="ar-ar" aria-hidden="true"></i>
+            <div class="ar-c ar-app"><em>AI 应用与技能</em><div class="ar-tags"><span>智能导诊</span><span>病历质控</span><span>医保费控</span><span>随访管理</span><span>经营分析</span></div></div>
+          </div>
+          <div class="ar-base"><b>SaaS 平台基座</b><span>AI 大模型</span><i>+</i><span>算力基座</span><small>安全合规 · 权限分级 · 全链路审计</small></div>
         </div>
-      
-        <div class="pw-cap" id="homeBase"><div class="pc-h"><b>平台基础服务</b></div><div class="pc-g"><div class="pc-i"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></svg></span><div><b>云服务</b><span>服务商的服务与 AI 模型部署上云，也支持院内私有化部署</span></div></div><div class="pc-i"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><div><b>算力</b><span>国产化公共算力按需调用，双方无需自建</span></div></div><div class="pc-i"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 2.5 7A4 4 0 0 1 12 20.5 4 4 0 0 1 5.5 15 4 4 0 0 1 8 8V7a4 4 0 0 1 4-4z"/><path d="M12 3v17.5M8.5 11h3.5M12 14h3.5"/></svg></span><div><b>AI 医疗模型</b><span>医疗大模型与专科模型，开放基础智能体能力</span></div></div><div class="pc-i"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><div><b>数据运营</b><span>为服务商和医疗机构提供数据治理与运营支持</span></div></div></div></div>
       </div></div>
-      <div class="pw-foot"><div class="ln"><span><b>指导单位</b> 中国非公立医疗机构协会人工智能与机器人分会</span><span><b>建设运营</b> 微医云</span></div><div class="ln"><span>© 2026 非公医疗AI平台</span><span class="wrapok">AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</span></div></div>
+      <div class="pw-foot"><div class="ln"><span><b>指导单位</b> 中国非公立医疗机构协会人工智能与机器人分会</span><span><b>建设运营</b> 微医云</span></div><div class="ln"><span>© 2026 非公医疗智能体 We Doctor Agent</span><span>Agent.wedoctor.com</span><span class="wrapok">AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</span></div></div>
     </div>
   </div>
 
@@ -1945,16 +2186,16 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
 
   <nav class="m-tabbar" id="mTab" aria-label="底部导航" style="grid-template-columns:repeat(3,1fr)"><a href="#home" data-m="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>首页</a><a href="#med" data-m="med join"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>医疗机构</a><a href="#supply" data-m="supply join-sp"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>服务商</a></nav>
   <footer class="site f9"><div class="wrap">
-    <div class="top"><div class="fb"><svg><use href="#logo"/></svg><b>非公医疗AI平台</b></div>
+    <div class="top"><div class="fb"><svg><use href="#logo"/></svg><b>非公医疗智能体</b></div>
       <nav><a href="#home">平台首页</a><a href="#supply">医疗服务商</a><a href="#med">医疗机构</a><span>联系我们：<a href="mailto:zhaojm@wedoctor.com">zhaojm@wedoctor.com</a></span></nav></div>
-    <div class="btm"><div class="ln"><span>指导单位：中国非公立医疗机构协会人工智能与机器人分会</span><span>建设运营：微医云</span></div><div class="ln"><span>© 2026 非公医疗AI平台</span><span class="wrapok">AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</span></div></div>
+    <div class="btm"><div class="ln"><span>指导单位：中国非公立医疗机构协会人工智能与机器人分会</span><span>建设运营：微医云</span></div><div class="ln"><span>© 2026 非公医疗智能体 We Doctor Agent</span><span>Agent.wedoctor.com</span><span class="wrapok">AI 输出内容仅供医疗专业人员参考，不构成诊断或治疗建议</span></div></div>
   </div></footer>
 </div>
 
 <!-- ================= DOCTOR APP ================= -->
 <div class="app" id="docApp">
   <div class="app-top">
-    <a class="brand" href="#home" aria-label="返回平台首页"><svg class="brand-mark" style="width:34px;height:34px"><use href="#logo"/></svg><span class="brand-text brand-name">非公医疗AI平台</span></a>
+    <a class="brand" href="#home" aria-label="返回平台首页"><svg class="brand-mark" style="width:34px;height:34px"><use href="#logo"/></svg><span class="brand-text brand-name">非公医疗智能体</span></a>
     <div class="app-tabs" role="tablist">
       <button class="on" data-pane="agent" type="button" id="agentTab"><svg width="16" height="16"><use href="#i-chat"/></svg>医生智能体</button>
       <button data-pane="imaging" type="button"><svg width="16" height="16"><use href="#i-scan"/></svg>影像辅助</button>
@@ -2256,9 +2497,9 @@ if($('#miniPano'))drawPano($('#miniPano'));
 
 /* ---------- 合作伙伴解决方案 ---------- */
 const PTS=[
-  {k:'wy',mono:'微',color:'#2b62d9',name:'微医',org:'非公医疗AI平台 建设运营方',sub:'四类智能体与数据产品',
+  {k:'wy',mono:'微',color:'#2b62d9',name:'微医',org:'非公医疗智能体 建设运营方',sub:'四类智能体与数据产品',
    tags:['平台运营','AI 智能体','数据产品'],
-   intro:'作为非公医疗AI平台的建设运营方，提供腾讯云国产化算力、医疗大模型能力与平台运营支撑。首批面向医疗机构提供四类智能体：医生智能体、患者管理、医保费控风控、运营提效，以及数据治理、数据资产化等数据产品。支持云端调用，也支持在医院私有化部署。',
+   intro:'作为非公医疗智能体的建设运营方，提供腾讯云国产化算力、医疗大模型能力与平台运营支撑。首批面向医疗机构提供四类智能体：医生智能体、患者管理、医保费控风控、运营提效，以及数据治理、数据资产化等数据产品。支持云端调用，也支持在医院私有化部署。',
    blocks:[
     {t:'医生智能体',for:'适用于希望提升医生诊疗能力与规范性的各类非公医疗机构，把大专家的学科能力下沉给普通医生。',
      f:[['循证问答','临床问题即问即答，答案附指南与文献来源'],['影像辅助解读','胸片、口腔全景片、眼底照相等影像结构化辅助解读'],['智能病历','病历书写辅助与内涵质控提示'],['专科模型','口腔、医美、眼科等专科场景适配']],
@@ -2654,4 +2895,29 @@ route();
 })();
 </script>
 
+
+<script>
+(()=>{const root=document.getElementById('homeSlides');if(!root)return;
+const slides=[...root.querySelectorAll('.hs-s')],tabs=[...root.querySelectorAll('.hs-nav button')];
+const DUR=7000,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;root.style.setProperty('--hs-dur',DUR/1000+'s');
+let cur=0,timer=null,hover=false;
+function show(i){cur=(i+slides.length)%slides.length;
+  slides.forEach((s,k)=>{const on=k===cur;s.classList.toggle('on',on);s.setAttribute('aria-hidden',String(!on));if(on)s.removeAttribute('inert');else s.setAttribute('inert','')});
+  tabs.forEach((t,k)=>{const on=k===cur;t.setAttribute('aria-selected',String(on));t.classList.remove('on');if(on){void t.offsetWidth;t.classList.add('on')}});
+  fit();restart()}
+function restart(){clearTimeout(timer);if(reduce||hover||document.hidden||!isHome())return;timer=setTimeout(()=>show(cur+1),DUR)}
+function isHome(){return (location.hash||'#home')==='#home'||location.hash===''}
+tabs.forEach(t=>t.addEventListener('click',()=>show(+t.dataset.to)));
+root.querySelector('.prev').addEventListener('click',()=>show(cur-1));root.querySelector('.next').addEventListener('click',()=>show(cur+1));
+const box=root.querySelector('.hs-box');
+box.addEventListener('mouseenter',()=>{hover=true;root.classList.add('paused');clearTimeout(timer)});
+box.addEventListener('mouseleave',()=>{hover=false;root.classList.remove('paused');show(cur)});
+let x0=null;box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+box.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null},{passive:true});
+root.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+document.addEventListener('visibilitychange',restart);addEventListener('hashchange',()=>{if(isHome())show(cur);else clearTimeout(timer)});
+function fit(){root.querySelectorAll('.mk-fit').forEach(f=>{const w=f.clientWidth;if(w)f.firstElementChild.style.transform='scale('+(w/760)+')'})}
+addEventListener('resize',fit);
+show(0);})();
+</script>
 </html>
