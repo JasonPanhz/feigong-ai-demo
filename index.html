@@ -1878,7 +1878,7 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
       </div>
     </div></section>
     <section class="blk alt" id="ptSec"><div class="wrap">
-      <div class="sec-head"><div><div class="kicker">SOLUTIONS</div><h2>医疗服务商方案</h2><p>首批医疗服务商及其方案详情。联系方式在医疗机构入驻完成后可查看。</p></div></div>
+      <div class="sec-head"><div><div class="kicker">SOLUTIONS</div><h2>医疗服务商方案</h2><p>首批医疗服务商及其方案详情。</p></div></div>
       <div class="pt-pick" id="ptPick" role="tablist"></div>
       <div class="pt-panel" id="ptPanel"></div>
     </div></section>
@@ -2624,7 +2624,7 @@ const SOLS=[
  {n:'可弯腹腔镜手术器械',k:'hj',d:'钳头可灵活拐弯，适配多孔与单孔腹腔镜，配合持械器释放床旁人力，实现部分手术机器人功能。',pb:['医生能力提升'],sp:['综合']}
 ];
 const ptOf=k=>PTS.find(p=>p.k===k);
-const LOCK_LINE='<span>联系方式：入驻后可查看</span>';
+const LOCK_LINE='<span></span>';
 function solCard(o,why,btn){const p=ptOf(o.k)||{mono:o.mono||'新',color:o.color||'#7ab928',name:o.by};return `<div class="sol-card"><i class="pt-mono" style="background:${p.color};font-style:normal">${p.mono}</i><div style="min-width:0"><h4>${o.n}<span class="by">${p.name}</span></h4><p>${o.d}</p>${why&&why.length?`<div class="why">${why.map(w=>`<span>${w}</span>`).join('')}</div>`:''}<div class="ft">${LOCK_LINE}${btn||''}</div></div></div>`}
 const mState={sp:new Set(['口腔']),pb:new Set(['病历质控','医保合规'])};
 function togglePick(box,set,attr,multi,cb){box.addEventListener('click',e=>{const b=e.target.closest('[data-'+attr+']');if(!b)return;const v=b.dataset[attr];if(multi){set.has(v)?set.delete(v):set.add(v)}else{set.clear();set.add(v)}$$('button',box).forEach(x=>x.classList.toggle('on',set.has(x.dataset[attr])));cb()})}
@@ -2707,7 +2707,6 @@ $('#pvCard').addEventListener('click',e=>{if(!e.target.closest('#pvDetail'))retu
   <div class="pt-sub">方案</div><div class="pt-prod"><b>${name}</b><span>${desc}</span></div>
   <div class="pt-sub">适用专科</div><div class="pt-facts">${(sp.length?sp:['未选择']).map(x=>`<span>${x}</span>`).join('')}</div>
   <div class="pt-sub">解决的问题</div><div class="pt-facts">${(pb.length?pb:['未选择']).map(x=>`<span>${x}</span>`).join('')}</div>
-  <div class="pt-sub">联系方式</div><div class="pt-lock"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><div class="rows"><div><span>联系人</span><i>***</i></div><div><span>电话</span><i>1** **** ****</i></div></div><small>医疗机构入驻完成后可查看您的联系方式</small></div></div>
   <p class="pvm-note">正式上架后，介绍、核心产品与资质会按您提交并经审核的资料完整展示。</p>`;
   $('#pvModal').hidden=false});
 $('#docLogout').addEventListener('click',()=>{state.doctor=false;saveAuth();location.hash='#home'});
