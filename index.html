@@ -1590,9 +1590,19 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
 .ap>span:last-child{display:block;margin-top:8px;font-size:13px;line-height:1.7;color:var(--sub)}
 /* hv4 */
 .hv4-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
-.hcase{border:1.5px dashed #cfdbea;border-radius:16px;padding:28px 24px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;background:repeating-linear-gradient(135deg,#fafcff 0 12px,#f4f7fc 12px 24px)}
-.hcase-n{font-size:12px;letter-spacing:.14em;color:var(--blue);margin-bottom:auto}
-.hcase b{font-size:18px;color:#8a97ab}.hcase>span:last-child{margin-top:6px;font-size:13px;color:#a6b1c2}
+.hcase{position:relative;background:#fff;border:1px solid #e6edf6;border-radius:16px;padding:18px 20px 16px;display:flex;flex-direction:column;text-align:left;min-height:0}
+.hcase::after{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--blue),var(--green))}
+.hcase-n{font-size:12px;letter-spacing:.12em;color:var(--blue)}
+.hv4 .hv3-h p{display:none}
+.hcase-h{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.hcase-t{font-size:17px;font-weight:700;color:var(--ink)}
+.hcase-w{font-size:12.5px;color:var(--sub)}
+.hcase-k{display:flex;align-items:baseline;gap:4px;margin-top:10px;color:var(--blue);font-weight:700;line-height:1}
+.hcase-k strong{font-size:32px;letter-spacing:-.01em}.hcase-k small{font-size:15px}
+.hcase-kl{margin-top:6px;font-size:13px;color:var(--ink)}
+.hcase-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #edf1f7}
+.hcase-m div{display:flex;flex-direction:column;gap:2px}.hcase-m b{font-size:15px;color:var(--ink)}.hcase-m span{font-size:11.5px;color:var(--sub)}
+.hcase-m.two{grid-template-columns:1fr 1fr}
 /* controls */
 .hs-arr{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;border:1px solid #e1e8f2;background:rgba(255,255,255,.92);color:#5c6a86;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s,color .2s;z-index:3}
 .hs-arr.prev{left:14px}.hs-arr.next{right:14px}
@@ -1711,6 +1721,8 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
 .ar-tags{flex-wrap:nowrap}.ar-tags span{white-space:nowrap}
 @media (max-width:1180px){.ar-tags{flex-wrap:wrap}}
 @media (max-width:900px){.ar-row{grid-template-columns:1fr;gap:0}.ar-ar{height:18px}.ar-ar::before{left:50%;right:auto;top:2px;bottom:6px;width:2px;height:auto}.ar-ar::after{left:50%;right:auto;top:auto;bottom:0;margin:0 0 0 -5px;border:5px solid transparent;border-top:7px solid #b9c9e2;border-bottom:0}.ar-base small{margin-left:0;flex-basis:100%;text-align:center}}
+@media (max-height:920px) and (min-width:901px){.hv4 .hv4-g{margin-top:18px}.hcase{padding-top:16px;padding-bottom:14px}}
+@media (max-height:820px) and (min-width:901px){.hv4 .hv3-h h2{font-size:26px}.hv4 .hv4-g{margin-top:14px}.hcase{padding:14px 18px 12px}.hcase-k{margin-top:6px}.hcase-k strong{font-size:28px}.hcase-kl{margin-top:4px}.hcase-m{margin-top:8px;padding-top:8px}}
 </style>
 
 <!-- ======= SVG symbols ======= -->
@@ -1810,8 +1822,8 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
   <div class="hv3-h"><span class="hs-k">应用系统</span><h2>五大应用系统，覆盖机构经营全链条</h2><p>按需开通，统一账号登录，数据在机构内闭环。</p></div>
   <div class="hv3-g"><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 8l3 4 3-4M9 13h6M9 16h6M12 12v6"/></svg></span><b>费效管控</b><span>DRG/DIP 病种费用分析、医保编码与临床路径，提升 CMI，控制不合理费用</span></div><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>电子病历</b><span>对接现有 EMR，AI 生成专科病历并全量内涵质控，书写省时、质控前移</span></div><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>智能风控</b><span>医保飞检、病历缺陷、宣传用语实时预警，守住合规底线</span></div><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg></span><b>资源中枢</b><span>汇聚算力、医疗模型、专家与服务商方案，机构按需调用、无需自建</span></div><div class="ap"><span class="api"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg></span><b>流量共享与赋能</b><span>患者服务、随访与 AI 搜索曝光，共享平台流量，带动复诊与转化</span></div></div>
 </div><div class="hs-s hv4" data-i="3" role="group" aria-roledescription="slide" aria-label="4 / 4 产品案例">
-  <div class="hv3-h"><span class="hs-k">产品案例</span><h2>标杆案例</h2><p>首批试点机构的落地案例正在整理中，将陆续发布。</p></div>
-  <div class="hv4-g"><div class="hcase"><span class="hcase-n">案例 01</span><b>案例整理中</b><span>机构类型 · 使用场景 · 落地成效</span></div><div class="hcase"><span class="hcase-n">案例 02</span><b>案例整理中</b><span>机构类型 · 使用场景 · 落地成效</span></div><div class="hcase"><span class="hcase-n">案例 03</span><b>案例整理中</b><span>机构类型 · 使用场景 · 落地成效</span></div></div>
+  <div class="hv3-h"><span class="hs-k">产品案例</span><h2>标杆案例</h2><p>平台能力已在医保控费、流量增长、病历质控场景落地见效。</p></div>
+  <div class="hv4-g"><div class="hcase"><span class="hcase-n">案例 01</span><div class="hcase-h"><b class="hcase-t">风控 + 费效系统</b><span class="hcase-w">天津 · 4 个区域</span></div><div class="hcase-k"><strong>1.71</strong><small>亿元</small></div><span class="hcase-kl">一年减少不合理费用支出</span><div class="hcase-m"><div><b>14.41亿</b><span>审核金额</span></div><div><b>6451万</b><span>拦截金额</span></div><div><b>309家</b><span>监管机构</span></div></div></div><div class="hcase"><span class="hcase-n">案例 02</span><div class="hcase-h"><b class="hcase-t">流量共享与赋能</b><span class="hcase-w">中医类 · 皮肤科机构</span></div><div class="hcase-k"><strong>60%</strong><small>以上</small></div><span class="hcase-kl">中医类机构用户增长</span><div class="hcase-m"><div><b>40%</b><span>2025 年挂号增长</span></div><div><b>63%</b><span>2026 上半年增长</span></div><div><b>数倍</b><span>皮肤科初诊增长</span></div></div></div><div class="hcase"><span class="hcase-n">案例 03</span><div class="hcase-h"><b class="hcase-t">AI 病历生成与质控</b><span class="hcase-w">某康养机构 · 某精神专科医院</span></div><div class="hcase-k"><strong>100%</strong><small>全量预审</small></div><span class="hcase-kl">由 5%–10% 终末抽查转为书写中实时预警</span><div class="hcase-m"><div><b>40%–70%</b><span>书写时长下降</span></div><div><b>80%–85%</b><span>质控人力下降</span></div><div><b>80%</b><span>病历质量提升</span></div></div></div></div>
 </div></div>
     <button class="hs-arr prev" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="hs-arr next" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="hs-nav" role="tablist"><button type="button" role="tab" data-to="0" aria-selected="true" class="on"><em>01</em>价值主张<i></i></button><button type="button" role="tab" data-to="1" aria-selected="false" class=""><em>02</em>智能工作台<i></i></button><button type="button" role="tab" data-to="2" aria-selected="false" class=""><em>03</em>应用系统<i></i></button><button type="button" role="tab" data-to="3" aria-selected="false" class=""><em>04</em>产品案例<i></i></button></div>
@@ -1964,7 +1976,7 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
               <div class="field"><label for="j-his">在用信息系统</label><input id="j-his" name="his" placeholder="如：HIS / PACS / 电子病历厂商"></div>
               </div>
               <div class="grid2 full" data-jf="sp" hidden style="display:contents">
-              <div class="field"><label for="j-sptype">服务类型<span class="req">*</span></label><select id="j-sptype" name="sptype"><option value="">请选择</option><option>AI 产品与技术</option><option>专科医疗服务</option><option>运营与培训服务</option><option>医疗设备与耗材</option><option>医疗与健康 IoT 设备及服务</option><option>数据与信息化服务</option></select><span class="err">请选择服务类型</span></div>
+              <div class="field"><label for="j-sptype">服务类型<span class="req">*</span></label><select id="j-sptype" name="sptype"><option value="">请选择</option><option>AI 产品与技术</option><option>专科医疗服务</option><option>运营与培训服务</option><option>医疗与健康 IoT 设备及服务</option><option>数据与信息化服务</option></select><span class="err">请选择服务类型</span></div>
               <div class="field"><label for="j-spcity">所在城市</label><input id="j-spcity" name="spcity" placeholder="如：杭州市"></div>
               <div class="field full"><label for="j-sol">拟上架方案名称<span class="req">*</span></label><input id="j-sol" name="sol" placeholder="如：AI 电子病历生成与质控"><span class="err">请填写拟上架的方案名称</span></div>
               <div class="field full"><label for="j-qual">资质与备案</label><input id="j-qual" name="qual" placeholder="如：算法备案、医疗器械注册证、等保测评"></div>
@@ -2521,7 +2533,7 @@ const PTS=[
    tags:['医生端','管理端','患者端','医院主权 AI'],
    intro:'全诊 5.0 以“任务”而非“菜单”组织 AI：由 ClinMate 医生端、WorkMate 管理端、HealthMate 患者端三类智能体跨岗位协同，把诊前、诊中、诊后与质控、编码、教学串成连续工作流，让 AI 与医生互为增强。底层以数据合成标注、模型训练推理、Stem Agent 智能体开发、Studio 应用配置四个平台支撑“医院主权 AI”，减少医院对外部厂商的依赖。',
    prods:[['ClinMate · 医生端','面向门诊、病房等 10 余类临床场景：录音转写生成可审核病历草稿（覆盖 72 类国家标准病历文书），诊疗建议与风险提示，文献检索辅助科研'],['WorkMate · 管理端','面向医务、质控、病案、医保、教学等部门，支持本地化部署：医保编码单例由 90 分钟缩短至 9 分钟，首次编码准确率 95% 以上；虚拟患者模拟诊疗与教学质控'],['HealthMate · 患者端','预问诊、导诊、用药提醒、随访（医生确认后下发）与异常预警回传，形成诊前诊后闭环；患者满意度提升 45%，复诊依从性提升 36%'],['医院主权 AI 平台','数据合成标注、模型训练推理、Stem Agent 智能体开发、Studio 应用配置，医院自主运转、持续进化']],
-   facts:['国家网信办算法备案','国家高新技术企业','上百家医院合作','广安门医院 · 邵逸夫医院 · 浙江省人民医院等']},
+   facts:['国家网信办算法备案','国家高新技术企业','上百家医院合作']},
   {k:'mlt',mono:'马',color:'#1f8a70',name:'马兰头医学科技',org:'杭州马兰头医学科技有限公司',sub:'RTC + 医学 + AI 实时智慧医疗',
    tags:['远程医疗','AI 病历与质控','MDT 会诊'],
    intro:'基于自研医学级实时音视频（Medical RTC）底座与医疗垂直 AI 大模型，提供实时智慧医疗解决方案。核心团队源自原思科 WebEx 研发团队，具备丰富的音视频通信与信创国产化经验。其中 AI 电子病历生成及质控系统作为能力增强层对接医院现有电子病历系统，无需替换原有 EMR，内置 2000+ 可审计标准化质控点，构建“生成—质控—整改—沉淀—反哺”闭环。',
@@ -2557,8 +2569,6 @@ function renderPT(){
     <div class="pt-prods">${p.prods.map(x=>`<div class="pt-prod"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:''}
     <div class="pt-sub">资质与实力</div>
     <div class="pt-facts">${p.facts.map(f=>`<span>${f}</span>`).join('')}</div>
-    <div class="pt-sub">联系方式</div>
-    <div class="pt-lock"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><div class="rows"><div><span>联系人</span><i>***</i></div><div><span>电话</span><i>1** **** ****</i></div><div><span>邮箱</span><i>****@****.com</i></div></div><small>医疗机构入驻完成后可查看医疗服务商联系方式</small></div><a class="btn btn-line btn-sm" href="#join">医疗机构入驻申请</a></div>
   </div>
 `;
 }
