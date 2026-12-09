@@ -1645,6 +1645,8 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
 .pw-role .ri{width:44px;height:44px;border-radius:12px}
 .pw-role b{font-size:17px}
 .pw-tip{top:auto;bottom:calc(100% + 10px);transform:translateY(4px)}
+.pw-tip::before{top:auto;bottom:-7px;left:34px;border-left:0;border-top:0;border-right:1px solid #e3e9f1;border-bottom:1px solid #e3e9f1}
+.pw-role.med .pw-tip::before{left:34px}
 .pw-cap{margin:0!important;max-width:none;padding:0;border-top:0}
 .pc-h{text-align:left;margin-bottom:10px}
 .pc-h b{font-size:13px;letter-spacing:.2em;text-indent:0;font-weight:400}
@@ -1723,6 +1725,18 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
 @media (max-width:900px){.ar-row{grid-template-columns:1fr;gap:0}.ar-ar{height:18px}.ar-ar::before{left:50%;right:auto;top:2px;bottom:6px;width:2px;height:auto}.ar-ar::after{left:50%;right:auto;top:auto;bottom:0;margin:0 0 0 -5px;border:5px solid transparent;border-top:7px solid #b9c9e2;border-bottom:0}.ar-base small{margin-left:0;flex-basis:100%;text-align:center}}
 @media (max-height:920px) and (min-width:901px){.hv4 .hv4-g{margin-top:18px}.hcase{padding-top:16px;padding-bottom:14px}}
 @media (max-height:820px) and (min-width:901px){.hv4 .hv3-h h2{font-size:26px}.hv4 .hv4-g{margin-top:14px}.hcase{padding:14px 18px 12px}.hcase-k{margin-top:6px}.hcase-k strong{font-size:28px}.hcase-kl{margin-top:4px}.hcase-m{margin-top:8px;padding-top:8px}}
+/* v40 轮播下方区块放松间距 */
+@media (min-width:901px){
+.pw-main{padding-top:28px!important}
+.pw-main>div{gap:26px!important}
+.pw-role{padding:14px 18px!important}.pw-role .ri{width:42px!important;height:42px!important}
+.pw-cap.arch{padding-top:22px!important}
+.arch .pc-h{display:block!important;margin-bottom:14px!important}
+.ar-c{padding:7px 18px!important;gap:1px}
+.ar-c b{font-size:15px!important}.ar-hub b{font-size:17px!important}
+.ar-base{margin-top:12px!important;padding:9px 16px!important}
+.pw-foot{padding-top:10px}
+}
 </style>
 
 <!-- ======= SVG symbols ======= -->
@@ -1831,7 +1845,7 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
       <div class="pw-main"><div>
         <div class="pw-col"><p class="pw-ask">选择您的身份</p><div class="pw-roles">
           <a class="pw-role sp" href="#supply"><span class="ri"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M10.5 12.5v2h3v-2"/></svg></span><span><b>我是医疗服务商</b><small>上架方案 · 对接需求</small></span><span class="ra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            <span class="pw-tip" role="tooltip">AI 技术企业、专科医疗集团、运营服务商、医疗设备企业、医疗与健康 IoT 供应商。方案审核后上架，面向全国非公医疗机构展示。</span></a>
+            <span class="pw-tip" role="tooltip">AI 技术企业、专科医疗集团、运营服务商、医疗与健康 IoT 供应商。方案审核后上架，面向全国非公医疗机构展示。</span></a>
           <a class="pw-role med" href="#med"><span class="ri"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l8-4 8 4v14"/><path d="M12 8v6M9 11h6M3 21h18M10 21v-3h4v3"/></svg></span><span><b>我是医疗机构</b><small>找方案 · 用服务</small></span><span class="ra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
             <span class="pw-tip" role="tooltip">民营医院、专科医院、门诊部、诊所与连锁医疗集团。按专科匹配 AI 方案，入驻后直接对接医疗服务商。</span></a>
         </div></div>
@@ -1898,7 +1912,7 @@ footer.site.f9 .btm{display:flex;flex-direction:column;gap:2px;padding-block:0 2
   <!-- ========== SUPPLY (供给方) ========== -->
   <div class="view" data-view="supply">
     <section class="rhero sp" id="spTop"><div class="wrap">
-      <div><span class="rtag">医疗服务商</span><h1>精准商机 · 降本提效<br><em>标杆落地 · 规模复制</em></h1><p class="lead">面向 AI 技术企业、专科医疗集团、运营服务商、医疗设备企业与医疗健康 IoT 供应商。方案统一审核后上架，直连有真实需求的非公医疗机构。</p><div class="acts"><a class="b-g" href="#join-sp">申请入驻</a><a class="b-o" href="#supply" data-go="prevSec" data-site="supply">体验方案上架</a></div>
+      <div><span class="rtag">医疗服务商</span><h1>精准商机 · 降本提效<br><em>标杆落地 · 规模复制</em></h1><p class="lead">面向 AI 技术企业、专科医疗集团、运营服务商与医疗健康 IoT 供应商。方案统一审核后上架，直连有真实需求的非公医疗机构。</p><div class="acts"><a class="b-g" href="#join-sp">申请入驻</a><a class="b-o" href="#supply" data-go="prevSec" data-site="supply">体验方案上架</a></div>
         <div class="rfacts"><div><b>2.6万<small>家</small></b>可对接非公立医院</div><div><b>6<small>大</small></b>主流专科需求</div><div><b>1<small>套</small></b>统一审核与展示规则</div></div></div>
       <div class="rart"><div class="win"><svg viewBox="0 0 440 300"><rect x="0" y="0" width="440" height="300" rx="14" fill="#fff"/><rect x="0" y="0" width="440" height="34" rx="14" fill="#eef3fb"/><rect x="0" y="20" width="440" height="14" fill="#eef3fb"/><circle cx="20" cy="17" r="4.5" fill="#f3b5b5"/><circle cx="36" cy="17" r="4.5" fill="#f5d9a0"/><circle cx="52" cy="17" r="4.5" fill="#bfe3a0"/><text x="220" y="22" text-anchor="middle" font-size="11" fill="#8a96a8">方案上架</text><rect x="20" y="54" width="400" height="64" rx="10" fill="#f6f9fd" stroke="#e3eaf5"/><rect x="34" y="66" width="40" height="40" rx="10" fill="#3b7ddd" opacity=".9"/><text x="88" y="82" font-size="14" font-weight="600" fill="#1f2d3d">AI 门诊病历生成与质控</text><text x="88" y="102" font-size="11.5" fill="#8a96a8">口腔 · 眼科</text><rect x="344" y="74" width="62" height="24" rx="12" fill="#eaf6dc"/><text x="375" y="90" text-anchor="middle" font-size="11.5" fill="#5f9a1c">已上架</text><rect x="20" y="130" width="400" height="64" rx="10" fill="#f6f9fd" stroke="#e3eaf5"/><rect x="34" y="142" width="40" height="40" rx="10" fill="#7ab928" opacity=".9"/><text x="88" y="158" font-size="14" font-weight="600" fill="#1f2d3d">医保智能审核</text><text x="88" y="178" font-size="11.5" fill="#8a96a8">全专科</text><rect x="344" y="150" width="62" height="24" rx="12" fill="#e8f1fc"/><text x="375" y="166" text-anchor="middle" font-size="11.5" fill="#3b7ddd">审核中</text><rect x="20" y="206" width="400" height="64" rx="10" fill="#f6f9fd" stroke="#e3eaf5"/><rect x="34" y="218" width="40" height="40" rx="10" fill="#3b7ddd" opacity=".9"/><text x="88" y="234" font-size="14" font-weight="600" fill="#1f2d3d">患者随访管理</text><text x="88" y="254" font-size="11.5" fill="#8a96a8">医美 · 辅助生殖</text><rect x="344" y="226" width="62" height="24" rx="12" fill="#eaf6dc"/><text x="375" y="242" text-anchor="middle" font-size="11.5" fill="#5f9a1c">已上架</text></svg></div></div>
     </div></section>
